@@ -73,7 +73,7 @@ async def list_gallery(
 @router.post("", status_code=status.HTTP_201_CREATED)
 async def upload_gallery_photo(
     file: UploadFile = File(...),
-    caption: str = Form(..., min_length=1, max_length=255),
+    caption: str = Form(default="", max_length=255),
     category: str = Form(default="matches"),
     actor: User = Depends(require_roles("TOURNAMENT_ADMIN", "SUPER_ADMIN")),
     db: AsyncSession = Depends(get_db),

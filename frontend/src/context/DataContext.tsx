@@ -365,11 +365,16 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   };
 
   const triageFeedback = async (id: string, status: string, admin_notes?: string) => {
-    const res = await apiRequest(`/feedback/${id}`, {
+    const res = await apiRequest<any>(`/feedback/${id}`, {
       method: "PATCH",
       body: { status, admin_notes },
     });
-    queryClient.invalidateQueries({ queryKey: ["feedback"] });
+    queryClient.setQueryData(["feedback"], (old: any[] | undefined) =>
+      Array.isArray(old)
+        ? old.map((item) => (item.id === id ? { ...item, ...res, status: res?.status ?? status } : item))
+        : old
+    );
+    await queryClient.invalidateQueries({ queryKey: ["feedback"] });
     return res;
   };
 

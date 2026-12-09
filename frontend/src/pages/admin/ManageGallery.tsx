@@ -4,73 +4,109 @@ import { Button } from "@/components/ui/button";
 import { useData } from "@/context/DataContext";
 import { ArrowLeft, Plus, Trash2, Upload, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { resolveMediaUrl } from "@/lib/apiClient";
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB (server converts & optimizes to WebP)
+const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
+interface QueuedFile {
+  id: string;
+  file: File;
+  previewUrl: string;
+}
 
 export default function ManageGallery() {
   const { galleryImages, uploadGalleryPhoto, deleteGalleryPhoto } = useData();
   const navigate = useNavigate();
   const [isAdding, setIsAdding] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState<{ current: number; total: number } | null>(null);
 
-  const [caption, setCaption] = useState("");
   const [category, setCategory] = useState<"opening" | "matches" | "awards">("matches");
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [selectedFiles, setSelectedFiles] = useState<QueuedFile[]>([]);
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      processFile(e.target.files[0]);
+    if (e.target.files && e.target.files.length > 0) {
+      processFiles(e.target.files);
+      e.target.value = "";
     }
   };
 
-  const processFile = (file: File) => {
-    if (file.size > MAX_FILE_SIZE) {
-      toast.error("File size too large. Max 5MB permitted.");
-      return;
-    }
+  const processFiles = (fileList: FileList) => {
+    const validFiles: QueuedFile[] = [];
+    Array.from(fileList).forEach((file) => {
+      if (!ALLOWED_TYPES.includes(file.type)) {
+        toast.error(`${file.name}: Please upload a JPG, PNG, or WebP image.`);
+        return;
+      }
+      validFiles.push({
+        id: `${file.name}-${file.size}-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+        file,
+        previewUrl: URL.createObjectURL(file),
+      });
+    });
 
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-      toast.error("Please upload a JPG, PNG, or WebP image");
-      return;
+    if (validFiles.length > 0) {
+      setSelectedFiles((prev) => [...prev, ...validFiles]);
     }
+  };
 
-    setSelectedFile(file);
-    setPreviewUrl(URL.createObjectURL(file));
+  const removeQueuedFile = (id: string) => {
+    setSelectedFiles((prev) => {
+      const target = prev.find((item) => item.id === id);
+      if (target) URL.revokeObjectURL(target.previewUrl);
+      return prev.filter((item) => item.id !== id);
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedFile) {
-      toast.error("Please select an image first");
+    if (selectedFiles.length === 0) {
+      toast.error("Please select at least one image");
       return;
     }
     if (submitting) return;
     setSubmitting(true);
-    try {
-      await uploadGalleryPhoto(selectedFile, caption, category);
+    setUploadProgress({ current: 0, total: selectedFiles.length });
+
+    let successCount = 0;
+    const failedFiles: string[] = [];
+
+    for (let i = 0; i < selectedFiles.length; i++) {
+      const item = selectedFiles[i];
+      setUploadProgress({ current: i + 1, total: selectedFiles.length });
+      try {
+        await uploadGalleryPhoto(item.file, "", category);
+        successCount++;
+      } catch (err: any) {
+        failedFiles.push(`${item.file.name}: ${err?.message || "Upload failed"}`);
+      }
+    }
+
+    setSubmitting(false);
+    setUploadProgress(null);
+
+    if (successCount > 0) {
+      toast.success(
+        `${successCount} ${successCount === 1 ? "photo" : "photos"} uploaded & optimized to WebP`
+      );
+    }
+    if (failedFiles.length > 0) {
+      failedFiles.forEach((msg) => toast.error(msg));
+    } else {
       resetForm();
-      toast.success("Photo uploaded & optimized to WebP");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to upload photo");
-    } finally {
-      setSubmitting(false);
     }
   };
 
   const resetForm = () => {
     setIsAdding(false);
-    setCaption("");
     setCategory("matches");
-    setSelectedFile(null);
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    setPreviewUrl(null);
+    selectedFiles.forEach((item) => URL.revokeObjectURL(item.previewUrl));
+    setSelectedFiles([]);
+    setUploadProgress(null);
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
@@ -121,9 +157,11 @@ export default function ManageGallery() {
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
-                  <div className="absolute bottom-0 left-0 right-0 bg-black/60 p-2 text-center text-xs text-white truncate px-4">
-                    {img.caption}
-                  </div>
+                  {img.caption && (
+                    <div className="absolute bottom-0 left-0 right-0 bg-black/60 p-2 text-center text-xs text-white truncate px-4">
+                      {img.caption}
+                    </div>
+                  )}
                 </div>
               </Card>
             ))}
@@ -132,15 +170,15 @@ export default function ManageGallery() {
       ) : (
         <Card>
           <CardHeader>
-            <CardTitle>Add Photo</CardTitle>
+            <CardTitle>Add Photos</CardTitle>
             <CardDescription>
-              Upload a JPG, PNG, or WebP image (automatically sanitized and converted to WebP).
+              Upload one or more JPG, PNG, or WebP images (automatically sanitized and converted to WebP).
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div
-                className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors cursor-pointer ${
+                className={`border-2 border-dashed rounded-xl p-6 text-center transition-colors cursor-pointer ${
                   isDragging
                     ? "border-primary bg-primary/5"
                     : "border-border"
@@ -156,83 +194,101 @@ export default function ManageGallery() {
                 onDrop={(e) => {
                   e.preventDefault();
                   setIsDragging(false);
-                  if (e.dataTransfer.files?.[0]) processFile(e.dataTransfer.files[0]);
+                  if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                    processFiles(e.dataTransfer.files);
+                  }
                 }}
                 onClick={() => fileInputRef.current?.click()}
               >
                 <input
                   type="file"
+                  multiple
                   ref={fileInputRef}
                   className="hidden"
                   accept="image/jpeg,image/png,image/webp"
                   onChange={handleFileSelect}
                 />
 
-                {previewUrl ? (
-                  <div className="relative inline-block group">
-                    <img src={previewUrl} alt="Preview" className="max-h-64 rounded-lg shadow-md" />
-                    <Button
-                      type="button"
-                      variant="destructive"
-                      size="icon"
-                      className="absolute -top-2 -right-2 h-6 w-6 rounded-full"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedFile(null);
-                        setPreviewUrl(null);
-                        if (fileInputRef.current) fileInputRef.current.value = "";
-                      }}
-                    >
-                      <X className="h-3 w-3" />
-                    </Button>
+                <div className="flex flex-col items-center gap-2 py-4">
+                  <div className="p-4 bg-primary/10 rounded-full">
+                    <Upload className="h-8 w-8 text-primary" />
                   </div>
-                ) : (
-                  <div className="flex flex-col items-center gap-2 py-4">
-                    <div className="p-4 bg-primary/10 rounded-full">
-                      <Upload className="h-8 w-8 text-primary" />
-                    </div>
-                    <p className="text-lg font-medium text-foreground">
-                      Click to upload or drag and drop
-                    </p>
-                    <p className="text-sm text-muted-foreground">JPG, PNG, WebP (max 5MB)</p>
-                  </div>
-                )}
+                  <p className="text-lg font-medium text-foreground">
+                    Click to upload or drag and drop
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    Select multiple JPG, PNG, or WebP images
+                  </p>
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {selectedFiles.length > 0 && (
                 <div className="space-y-2">
-                  <Label>Category</Label>
-                  <select
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value as any)}
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                  >
-                    <option value="opening">Opening Ceremony</option>
-                    <option value="matches">Matches</option>
-                    <option value="awards">Awards</option>
-                  </select>
+                  <Label>
+                    Selected Photos ({selectedFiles.length})
+                  </Label>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                    {selectedFiles.map((item) => (
+                      <div
+                        key={item.id}
+                        className="relative aspect-square rounded-lg overflow-hidden border border-border bg-muted/30"
+                      >
+                        <img
+                          src={item.previewUrl}
+                          alt={item.file.name}
+                          className="h-full w-full object-cover"
+                        />
+                        <Button
+                          type="button"
+                          variant="destructive"
+                          size="icon"
+                          className="absolute top-1.5 right-1.5 h-6 w-6 rounded-full shadow"
+                          onClick={() => removeQueuedFile(item.id)}
+                          aria-label={`Remove ${item.file.name}`}
+                          disabled={submitting}
+                        >
+                          <X className="h-3 w-3" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div className="space-y-2">
-                  <Label>Caption</Label>
-                  <Input
-                    required
-                    placeholder="Enter image caption..."
-                    value={caption}
-                    onChange={(e) => setCaption(e.target.value)}
-                  />
-                </div>
+              )}
+
+              <div className="space-y-2">
+                <Label>Category</Label>
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value as any)}
+                  disabled={submitting}
+                  className="flex h-10 w-full sm:max-w-xs rounded-md border border-input bg-background px-3 py-2 text-sm"
+                >
+                  <option value="opening">Opening Ceremony</option>
+                  <option value="matches">Matches</option>
+                  <option value="awards">Awards</option>
+                </select>
               </div>
 
               <div className="flex gap-2 pt-2">
-                <Button type="button" variant="outline" className="flex-1" onClick={resetForm}>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="flex-1"
+                  onClick={resetForm}
+                  disabled={submitting}
+                >
                   Cancel
                 </Button>
                 <Button
                   type="submit"
                   className="flex-1"
-                  disabled={!selectedFile || submitting}
+                  disabled={selectedFiles.length === 0 || submitting}
                 >
-                  {submitting ? "Uploading..." : "Save Photo"}
+                  {submitting && uploadProgress
+                    ? `Uploading ${uploadProgress.current}/${uploadProgress.total}...`
+                    : selectedFiles.length > 0
+                      ? `Upload Photos (${selectedFiles.length})`
+                      : "Upload Photos"}
                 </Button>
               </div>
             </form>

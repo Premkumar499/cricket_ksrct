@@ -121,10 +121,20 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   const method = options.method || "GET";
   const timeoutMs = options.timeoutMs ?? (options.formData ? 30_000 : 10_000);
   const timeoutController = new AbortController();
-  const timer = setTimeout(() => timeoutController.abort(), timeoutMs);
+  const timer = setTimeout(
+    () => timeoutController.abort(new DOMException("Request timed out", "TimeoutError")),
+    timeoutMs
+  );
 
-  const onExternalAbort = () => timeoutController.abort();
-  options.signal?.addEventListener("abort", onExternalAbort);
+  const onExternalAbort = () =>
+    timeoutController.abort(
+      options.signal?.reason ?? new DOMException("Request was cancelled", "AbortError")
+    );
+  if (options.signal?.aborted) {
+    onExternalAbort();
+  } else {
+    options.signal?.addEventListener("abort", onExternalAbort);
+  }
 
   const executeFetch = async (token: string | null): Promise<Response> => {
     const headers: Record<string, string> = {};

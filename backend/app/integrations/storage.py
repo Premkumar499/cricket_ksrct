@@ -71,13 +71,6 @@ class LocalMediaStorage:
         (self.root / "thumb").mkdir(parents=True, exist_ok=True)
 
     async def save_image(self, raw_bytes: bytes, subfolder: str = "gallery") -> tuple[str, str, int]:
-        if len(raw_bytes) > self.max_bytes:
-            raise AppError(
-                "FILE_TOO_LARGE",
-                f"Image exceeds maximum allowed size of {self.max_bytes // (1024 * 1024)} MB.",
-                status_code=413,
-            )
-
         async with _IMAGE_SEMAPHORE:
             full_bytes, thumb_bytes, size_bytes = await run_in_threadpool(
                 _sanitize_and_encode_webp, raw_bytes

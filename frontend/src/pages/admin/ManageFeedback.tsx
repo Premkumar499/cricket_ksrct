@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useData } from "@/context/DataContext";
 import {
   Table,
@@ -15,13 +16,24 @@ import { toast } from "sonner";
 
 export default function ManageFeedback() {
   const { feedback, triageFeedback } = useData();
+  const [pendingIds, setPendingIds] = useState<Set<string>>(new Set());
 
   const handleStatus = async (id: string, status: string) => {
+    if (pendingIds.has(id)) return;
+    setPendingIds((prev) => new Set(prev).add(id));
     try {
       await triageFeedback(id, status);
       toast.success(`Feedback marked as ${status}`);
     } catch (err: any) {
-      toast.error(err?.message || "Failed to update status");
+      if (err?.name !== "AbortError") {
+        toast.error(err?.message || "Failed to update status", { id: `feedback-err-${id}` });
+      }
+    } finally {
+      setPendingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
     }
   };
 
@@ -81,17 +93,20 @@ export default function ManageFeedback() {
                         <Button
                           variant="outline"
                           size="sm"
+                          disabled={pendingIds.has(item.id)}
                           onClick={() => handleStatus(item.id, "RESOLVED")}
                         >
-                          <CheckCircle2 className="h-3.5 w-3.5 mr-1" /> Resolve
+                          <CheckCircle2 className="h-3.5 w-3.5 mr-1" />
+                          {pendingIds.has(item.id) ? "Updating..." : "Resolve"}
                         </Button>
                       ) : (
                         <Button
                           variant="ghost"
                           size="sm"
+                          disabled={pendingIds.has(item.id)}
                           onClick={() => handleStatus(item.id, "NEW")}
                         >
-                          Unresolve
+                          {pendingIds.has(item.id) ? "Updating..." : "Unresolve"}
                         </Button>
                       )}
                     </TableCell>
