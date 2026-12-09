@@ -28,7 +28,6 @@ from app.db.registry import (
     Announcement,
     Contact,
     FoodSpot,
-    GalleryItem,
     Match,
     QuickLink,
     RuleSection,
