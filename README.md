@@ -53,4 +53,18 @@ cd backend && .venv/bin/pytest -v
 
 # Frontend (TypeScript + Production Bundle + Vitest)
 cd frontend && npm run build && npx vitest run
+
 ```
+
+### setup db
+
+# 1. Create the database
+createdb -U postgres sziu_cricket
+
+# 2. Apply the standalone SQL schema (creates all 19 tables, constraints, and indexes)
+psql -U postgres -d sziu_cricket -f backend/scripts/schema.sql
+
+# 3. (Optional) Populate the 142 teams, 142 matches, venues, hostels, rules, etc.
+cd backend && .venv/bin/python scripts/seed_tournament_2026.py
+
+
