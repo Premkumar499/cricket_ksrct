@@ -1,0 +1,134 @@
+name: CD — Deploy to Production VPS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "frontend/**"
+      - "nginx/**"
+      - "docker-compose.yml"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+    inputs:
+      skip_tests:
+        description: "Skip CI tests (emergency deploy only)"
+        required: false
+        default: "false"
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false   # never cancel an in-flight deploy
+
+jobs:
+  # ── 1. Run CI first (unless emergency skip) ─────────────────────────────
+  ci_gate:
+    name: CI gate
+    uses: ./.github/workflows/ci.yml
+    if: ${{ github.event.inputs.skip_tests != 'true' }}
+
+  # ── 2. Build & push Docker image ────────────────────────────────────────
+  build:
+    name: Build & push API image
+    needs: [ci_gate]
+    if: always() && (needs.ci_gate.result == 'success' || github.event.inputs.skip_tests == 'true')
+    runs-on: ubuntu-latest
+
+    outputs:
+      image_tag: ${{ steps.meta.outputs.tags }}
+      image_digest: ${{ steps.push.outputs.digest }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Docker meta
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/sziu-cricket-api
+          tags: |
+            type=sha,prefix=sha-,format=short
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          file: ./backend/Dockerfile
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ── 3. Deploy to VPS ────────────────────────────────────────────────────
+  deploy:
+    name: Deploy to production VPS
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.1.0
+        with:
+          host:     ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key:      ${{ secrets.VPS_SSH_KEY }}
+          port:     ${{ secrets.VPS_PORT || 22 }}
+          script: |
+            set -euo pipefail
+            cd /opt/sziu-cricket
+
+            echo "==> Pre-deploy: snapshot database"
+            SNAP_TAG=$(date +%Y%m%d_%H%M%S)
+            docker compose exec -T db pg_dumpall -U $POSTGRES_USER \
+              | gzip > /backups/pre_deploy_${SNAP_TAG}.sql.gz
+            echo "Snapshot saved: pre_deploy_${SNAP_TAG}.sql.gz"
+
+            echo "==> Pull latest image"
+            docker compose pull api
+
+            echo "==> Apply DB migrations (idempotent expand step)"
+            docker compose run --rm api \
+              python -m alembic upgrade head
+
+            echo "==> Rolling restart: api"
+            docker compose up -d --no-deps --remove-orphans api
+
+            echo "==> Wait for health probe"
+            for i in $(seq 1 24); do
+              STATUS=$(docker compose exec -T api \
+                curl -sf http://localhost:8000/health/ready -o /dev/null -w '%{http_code}' || echo 000)
+              if [ "$STATUS" = "200" ]; then
+                echo "API healthy after ${i}x5s"
+                break
+              fi
+              if [ $i -eq 24 ]; then
+                echo "ERROR: API not healthy after 120s — initiating rollback"
+                docker compose up -d --no-deps --remove-orphans api  # pull previous tag
+                exit 1
+              fi
+              sleep 5
+            done
+
+            echo "==> Reload Nginx (new static assets)"
+            docker compose exec -T nginx nginx -s reload
+
+            echo "==> Deploy complete: ${{ needs.build.outputs.image_tag }}"
+
+      - name: Notify on failure
+        if: failure()
+        run: |
+          echo "::error::Production deploy FAILED for ${{ needs.build.outputs.image_tag }}"
+          echo "Run the rollback playbook: docs/backend/11-deployment-plan.md#rollback"

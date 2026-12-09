@@ -7,10 +7,45 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Frontend
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+dist-ssr/
 *.local
+
+# Backend Python
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+backend/media/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Android keystores — NEVER commit signing keys
+*.keystore
+*.jks
+frontend/android/app/release.keystore
+frontend/android/app/debug.keystore
+
+# Docker / deployment secrets
+.env.prod
+.env.production
+docker-compose.override.yml
 
 # Editor directories and files
 .vscode/*

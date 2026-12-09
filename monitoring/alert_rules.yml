@@ -1,0 +1,92 @@
+groups:
+
+  - name: sziu_p1_critical
+    rules:
+
+      - alert: APIDown
+        expr: up{job="sziu_api"} == 0
+        for: 1m
+        labels:
+          severity: P1
+        annotations:
+          summary: "FastAPI backend is down"
+          description: "The /health/live probe has not been reachable for 1 minute."
+
+      - alert: DatabaseDown
+        expr: up{job="postgres_exporter"} == 0
+        for: 2m
+        labels:
+          severity: P1
+        annotations:
+          summary: "PostgreSQL 16 is unreachable"
+          description: "postgres_exporter has been unable to connect for 2 minutes."
+
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(http_requests_total{job="sziu_api",status_code=~"5.."}[5m]))
+          /
+          sum(rate(http_requests_total{job="sziu_api"}[5m])) > 0.05
+        for: 2m
+        labels:
+          severity: P1
+        annotations:
+          summary: "HTTP 5xx error rate above 5%"
+          description: "More than 5% of API requests are returning 5xx over the last 5 minutes."
+
+  - name: sziu_p2_warning
+    rules:
+
+      - alert: SlowAPIResponses
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_request_duration_seconds_bucket{job="sziu_api"}[5m])) by (le)
+          ) > 2.0
+        for: 5m
+        labels:
+          severity: P2
+        annotations:
+          summary: "P95 API latency above 2 s"
+          description: "95th-percentile response time has exceeded 2 seconds for 5 minutes."
+
+      - alert: DBConnectionPoolNearExhaustion
+        expr: |
+          pg_stat_activity_count{datname="sziu_cricket"}
+          / pg_settings_max_connections > 0.80
+        for: 3m
+        labels:
+          severity: P2
+        annotations:
+          summary: "PostgreSQL connection pool above 80%"
+          description: "Active connections are using more than 80% of max_connections."
+
+      - alert: RedisMemoryHigh
+        expr: redis_memory_used_bytes / redis_memory_max_bytes > 0.85
+        for: 5m
+        labels:
+          severity: P2
+        annotations:
+          summary: "Redis memory above 85% of maxmemory"
+          description: "Redis is approaching its 128 MB memory cap."
+
+  - name: sziu_p3_info
+    rules:
+
+      - alert: HighSSEConnections
+        expr: sziu_sse_active_connections > 500
+        for: 10m
+        labels:
+          severity: P3
+        annotations:
+          summary: "SSE connections above 500"
+          description: "More than 500 concurrent SSE subscribers — review scalability plan."
+
+      - alert: DiskUsageHigh
+        expr: |
+          (node_filesystem_size_bytes{mountpoint="/"} - node_filesystem_free_bytes{mountpoint="/"})
+          / node_filesystem_size_bytes{mountpoint="/"} > 0.80
+        for: 15m
+        labels:
+          severity: P3
+        annotations:
+          summary: "Root disk usage above 80%"
+          description: "The VPS root partition is more than 80% full."
