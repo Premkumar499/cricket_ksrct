@@ -15,8 +15,8 @@ const BottomNav = () => {
   const location = useLocation();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 glass safe-area-bottom pb-2">
-      <div className="flex items-center justify-around py-3 px-2 max-w-lg mx-auto">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 glass safe-area-bottom pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      <div className="flex items-center justify-around py-2.5 px-1 sm:px-2 max-w-lg mx-auto">
         {navItems.map((item) => {
           const isActive = location.pathname === item.path;
           return (
@@ -24,7 +24,7 @@ const BottomNav = () => {
               key={item.path}
               to={item.path}
               className={cn(
-                "relative flex flex-col items-center gap-1 p-2 rounded-xl transition-colors duration-300 w-16",
+                "relative flex flex-col items-center gap-1 p-2 rounded-xl transition-colors duration-300 flex-1 max-w-[4.5rem] min-w-0",
                 isActive
                   ? "text-primary"
                   : "text-muted-foreground"

@@ -4,7 +4,7 @@ import { Users, Megaphone, Trophy, MapPin, MessageSquare, Image as ImageIcon } f
 import { useData } from "@/context/DataContext";
 
 export default function AdminDashboard() {
-  const { teams, matches, venues, galleryImages, feedback } = useData();
+  const { teams = [], matches = [], venues = [], galleryImages = [], feedback = [] } = useData();
   const completedCount = matches.filter((m) => m.status === "completed").length;
   const liveCount = matches.filter((m) => m.status === "live").length;
 

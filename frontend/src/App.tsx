@@ -88,6 +88,7 @@ const App = () => {
         },
         duration: 8000,
         position: "top-right",
+        closeButton: true,
       });
     }, 2000);
 

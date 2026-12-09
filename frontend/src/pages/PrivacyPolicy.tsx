@@ -1,17 +1,15 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import AppLayout from "@/components/layout/AppLayout";
-import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function PrivacyPolicy() {
     return (
         <AppLayout>
-            <div className="container mx-auto p-4 max-w-4xl pt-20">
+            <div className="container mx-auto p-4 max-w-4xl py-6 md:py-8">
                 <Card className="bg-white/90 backdrop-blur-sm shadow-xl">
                     <CardHeader>
                         <CardTitle className="text-3xl font-bold text-primary font-serif">Privacy Policy</CardTitle>
                     </CardHeader>
                     <CardContent className="prose max-w-none text-muted-foreground">
-                        <ScrollArea className="h-[70vh] pr-4">
                             <div className="space-y-6">
                                 <section>
                                     <h3 className="text-xl font-semibold text-foreground">1. Introduction</h3>
@@ -79,7 +77,6 @@ export default function PrivacyPolicy() {
                                     <p>Last Updated: January 2027</p>
                                 </div>
                             </div>
-                        </ScrollArea>
                     </CardContent>
                 </Card>
             </div>

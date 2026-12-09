@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { Outlet, useNavigate, Link, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Outlet, useNavigate, Link, useLocation, Navigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import {
@@ -22,6 +22,11 @@ export default function AdminLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, isAuthenticated, isInitializing, logout } = useAuth();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
 
   useEffect(() => {
     if (!isInitializing && !isAuthenticated) {
@@ -42,7 +47,7 @@ export default function AdminLayout() {
     );
   }
 
-  if (!isAuthenticated) return null;
+  if (!isAuthenticated) return <Navigate to="/admin/login" replace />;
 
   const sidebarItems = [
     { icon: LayoutDashboard, label: "Dashboard", path: "/admin/dashboard" },
@@ -54,9 +59,9 @@ export default function AdminLayout() {
     { icon: MessageSquare, label: "Feedback", path: "/admin/feedback" },
   ];
 
-  const renderNavItems = () => (
+  const renderNavItems = (onNavigate?: () => void) => (
     <nav className="flex-1 p-4 space-y-2">
-      <Link to="/">
+      <Link to="/" onClick={onNavigate}>
         <Button
           variant="ghost"
           className="w-full justify-start gap-3 text-gray-600 hover:text-primary hover:bg-primary/5"
@@ -70,7 +75,7 @@ export default function AdminLayout() {
         const Icon = item.icon;
         const isActive = location.pathname === item.path;
         return (
-          <Link key={item.path} to={item.path}>
+          <Link key={item.path} to={item.path} onClick={onNavigate}>
             <Button
               variant={isActive ? "default" : "ghost"}
               className={`w-full justify-start gap-3 ${isActive ? "" : "text-gray-600"}`}
@@ -87,12 +92,8 @@ export default function AdminLayout() {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col md:flex-row">
       {/* Mobile Header */}
-      <div className="md:hidden bg-white border-b p-4 flex items-center justify-between sticky top-0 z-50">
-        <div className="flex items-center gap-2 font-bold text-primary">
-          <CreditCard className="h-6 w-6" />
-          Admin Panel
-        </div>
-        <Sheet>
+      <div className="md:hidden bg-white border-b p-4 flex items-center gap-3 sticky top-0 z-50">
+        <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon">
               <Menu className="h-6 w-6" />
@@ -110,7 +111,7 @@ export default function AdminLayout() {
                 </p>
               )}
             </div>
-            {renderNavItems()}
+            {renderNavItems(() => setMobileOpen(false))}
             <div className="p-4 border-t">
               <Button variant="destructive" className="w-full gap-2" onClick={handleLogout}>
                 <LogOut className="h-4 w-4" /> Logout
@@ -118,6 +119,10 @@ export default function AdminLayout() {
             </div>
           </SheetContent>
         </Sheet>
+        <div className="flex items-center gap-2 font-bold text-primary">
+          <CreditCard className="h-6 w-6" />
+          Admin Panel
+        </div>
       </div>
 
       {/* Sidebar - Desktop */}
@@ -133,7 +138,7 @@ export default function AdminLayout() {
             </p>
           )}
         </div>
-        <NavItems />
+        {renderNavItems()}
         <div className="p-4 border-t">
           <Button variant="destructive" className="w-full gap-2" onClick={handleLogout}>
             <LogOut className="h-4 w-4" />

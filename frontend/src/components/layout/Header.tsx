@@ -82,11 +82,11 @@ const Header = () => {
         </div>
 
         {/* Center: Title (Absolute) */}
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-40 w-full pointer-events-none md:pointer-events-auto flex justify-center px-12">
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-40 w-full pointer-events-none md:pointer-events-auto flex justify-center px-11 sm:px-12">
              <Link to="/" className="text-center group pointer-events-auto w-full">
-              <h1 className="text-xs md:text-lg font-bold font-serif text-primary tracking-tight leading-tight md:leading-normal uppercase">
+              <h1 className="text-sm md:text-[21px] font-bold font-serif text-primary tracking-tight leading-tight md:leading-normal uppercase">
                 South Zone Inter-University
-                <span className="block text-[10px] md:text-xs font-sans font-normal text-muted-foreground tracking-wider transition-colors">
+                <span className="block text-[11px] md:text-[13px] font-sans font-normal text-muted-foreground tracking-wider transition-colors">
                   Cricket Men Tournament - 2026-27
                 </span>
               </h1>
@@ -115,12 +115,12 @@ const Header = () => {
       </div>
       
       {/* Mobile-Only Bottom Row for Logos */}
-      <div className="md:hidden flex items-center justify-center gap-3 py-1.5 border-t border-border/40 bg-background/20 backdrop-blur-sm">
+      <div className="md:hidden flex items-center justify-center gap-3 px-3 py-1.5 border-t border-border/40 bg-background/20 backdrop-blur-sm">
          <img src="/logos/ksrct_logo.webp" alt="KSRCT" className="h-6 w-auto object-contain" />
          <img src="/logos/anna.png" alt="Anna Univ" className="h-6 w-auto object-contain" />
          <img src="/logos/ausb.png" alt="AUSB" className="h-6 w-auto object-contain" />
-         <img src="/logos/gemini.webp" alt="Gemini" className="h-6 w-auto object-contain" />
-         <img src="/logos/banner.webp" alt="Banner" className="h-6 w-auto object-contain" />
+         <img src="/logos/gemini.webp" alt="Gemini" className="h-6 w-auto object-contain mix-blend-multiply" />
+         <img src="/logos/banner.webp" alt="Banner" className="h-6 w-auto object-contain mix-blend-multiply" />
       </div>
     </motion.header>
   );

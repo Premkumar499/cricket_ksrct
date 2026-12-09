@@ -89,7 +89,7 @@ const TournamentQuickLinks = () => {
         </motion.div>
 
         {/* Organizers Section (Centered Row) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
           {organizerLinks.map((link, index) => (
              <motion.div
                 key={link.label}
@@ -100,15 +100,15 @@ const TournamentQuickLinks = () => {
                 className="h-full"
               >
                 <Link to={link.path} className="block h-full group">
-                  <div className={`h-full bg-white/40 dark:bg-black/20 dark: backdrop-blur-md border border-white/20 dark:border-white/10 ${link.border} p-6 rounded-2xl transition-all duration-300 shadow-sm flex flex-row items-center justify-center gap-4 text-left`}>
-                    <div className={`p-4 rounded-full transition-all duration-300 ${link.bg}`}>
-                      <link.icon className={`w-8 h-8 ${link.color}`} />
+                  <div className={`h-full bg-white/40 dark:bg-black/20 dark: backdrop-blur-md border border-white/20 dark:border-white/10 ${link.border} p-3.5 sm:p-4 rounded-xl transition-all duration-300 shadow-sm flex flex-row items-center justify-center gap-3 text-left`}>
+                    <div className={`p-2.5 sm:p-3 rounded-full transition-all duration-300 ${link.bg}`}>
+                      <link.icon className={`w-5 h-5 sm:w-6 sm:h-6 ${link.color}`} />
                     </div>
                     <div>
-                      <span className={`block font-bold text-lg text-foreground/90} transition-colors`}>
+                      <span className={`block font-bold text-sm sm:text-base text-foreground/90 transition-colors`}>
                         {link.label}
                       </span>
-                      <span className="text-xs text-muted-foreground font-medium uppercase tracking-wider">Official Partner</span>
+                      <span className="text-[10px] sm:text-xs text-muted-foreground font-medium uppercase tracking-wider">Official Partner</span>
                     </div>
                   </div>
                 </Link>
