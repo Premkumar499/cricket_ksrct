@@ -40,16 +40,30 @@ jobs:
       - name: Run Alembic migrations & seed tournament
         working-directory: backend
         env:
+          ENVIRONMENT: testing
           DATABASE_URL: postgresql+asyncpg://sziu_user:sziu_dev_password@localhost:5433/sziu_cricket
           REDIS_URL: redis://localhost:6379/0
+          JWT_SECRET_KEY: ci-only-test-secret-key-32-bytes-minimum
+          INITIAL_ADMIN_EMAIL: admin@test.local
+          INITIAL_ADMIN_PASSWORD: TestAdmin@2026
+          INITIAL_SCORER_EMAIL: scorer@test.local
+          INITIAL_SCORER_PASSWORD: TestScorer@2026
+          COOKIE_SECURE: "false"
         run: |
           .venv/bin/alembic upgrade head
           .venv/bin/python scripts/seed_tournament_2026.py
       - name: Run Pytest (Unit, PostgreSQL Integration & Concurrency)
         working-directory: backend
         env:
+          ENVIRONMENT: testing
           DATABASE_URL: postgresql+asyncpg://sziu_user:sziu_dev_password@localhost:5433/sziu_cricket
           REDIS_URL: redis://localhost:6379/0
+          JWT_SECRET_KEY: ci-only-test-secret-key-32-bytes-minimum
+          INITIAL_ADMIN_EMAIL: admin@test.local
+          INITIAL_ADMIN_PASSWORD: TestAdmin@2026
+          INITIAL_SCORER_EMAIL: scorer@test.local
+          INITIAL_SCORER_PASSWORD: TestScorer@2026
+          COOKIE_SECURE: "false"
         run: .venv/bin/pytest -v
 
   frontend-build:
