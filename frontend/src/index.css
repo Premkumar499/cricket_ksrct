@@ -142,3 +142,9 @@
     text-wrap: balance;
   }
 }
+
+*::selection,
+::selection {
+  background-color: rgba(30, 58, 138, 0.99) !important;
+  color: #ffffff !important;
+}

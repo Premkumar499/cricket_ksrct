@@ -86,16 +86,16 @@ const AccommodationCard = ({ acc }: { acc: typeof accommodations[0] }) => {
 
   return (
     <Card
-      className={`glass-card p-5 group transition-all hover:shadow-lg ${isManager
-        ? "border-amber-500/30 bg-amber-500/5 hover:shadow-amber-500/10"
-        : "border-border/60 hover:shadow-primary/5"
+      className={`glass-card p-5 group transition-all ${isManager
+        ? "border-amber-500/30 bg-amber-500/5"
+        : "border-border/60"
         }`}
     >
       <div className="relative h-48 w-full mb-4 overflow-hidden rounded-xl">
         <img
           src={acc.image}
           alt={acc.name}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+          className="h-full w-full object-cover transition-transform duration-500"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         <div className="absolute bottom-3 left-3 right-3">
@@ -142,8 +142,8 @@ const AccommodationCard = ({ acc }: { acc: typeof accommodations[0] }) => {
 
       <div className="flex gap-3">
         <Button variant="outline" className={`flex-1 transition-colors ${isManager
-          ? "hover:bg-amber-500/10 hover:text-amber-700 hover:border-amber-500/30"
-          : "hover:bg-primary/5 hover:text-primary hover:border-primary/30"
+          ? ""
+          : ""
           }`} asChild>
           <a href={`tel:${phoneNumber}`}>
             <Phone className="h-4 w-4 mr-2" />
@@ -152,8 +152,8 @@ const AccommodationCard = ({ acc }: { acc: typeof accommodations[0] }) => {
         </Button>
         <Button
           className={`flex-1 text-white shadow-lg ${isManager
-            ? "bg-amber-600 hover:bg-amber-700 shadow-amber-600/20"
-            : "bg-secondary hover:bg-secondary/90 shadow-secondary/20"
+            ? "bg-amber-600 shadow-amber-600/20"
+            : "bg-secondary shadow-secondary/20"
             }`}
           asChild
         >
@@ -265,7 +265,7 @@ const Accommodation = () => {
                 </div>
                 <div>
                   <p className="font-semibold text-foreground">Dr. A. Karthik</p>
-                  <a href="tel:9789111450" className="text-sm text-muted-foreground hover:text-blue-600">9789111450</a>
+                  <a href="tel:9789111450" className="text-sm text-muted-foreground">9789111450</a>
                 </div>
               </div>
               <div className="flex items-center gap-3 p-3 rounded-lg bg-background/50 border border-border/50">
@@ -274,7 +274,7 @@ const Accommodation = () => {
                 </div>
                 <div>
                   <p className="font-semibold text-foreground">Mr. P.R. Abhinav</p>
-                  <a href="tel:9597957721" className="text-sm text-muted-foreground hover:text-purple-600">9597957721</a>
+                  <a href="tel:9597957721" className="text-sm text-muted-foreground">9597957721</a>
                 </div>
               </div>
               <div className="flex items-center gap-3 p-3 rounded-lg bg-background/50 border border-border/50">
@@ -283,7 +283,7 @@ const Accommodation = () => {
                 </div>
                 <div>
                   <p className="font-semibold text-foreground">Mr. K. Saravanan</p>
-                  <a href="tel:9894887631" className="text-sm text-muted-foreground hover:text-emerald-600">9894887631</a>
+                  <a href="tel:9894887631" className="text-sm text-muted-foreground">9894887631</a>
                 </div>
               </div>
             </div>
@@ -321,7 +321,7 @@ const Accommodation = () => {
                     [10, "26.12.2026", 2, 4, 64, 8, 72],
                     [11, "27.12.2026", 2, 4, 64, 8, 72],
                   ].map((row) => (
-                    <tr key={row[0]} className="hover:bg-primary/5">
+                    <tr key={row[0]} className="">
                       <td className="py-2 px-3">{row[0]}</td>
                       <td className="py-2 px-3 font-medium">{row[1]}</td>
                       <td className="py-2 px-3 text-center">{row[2]}</td>

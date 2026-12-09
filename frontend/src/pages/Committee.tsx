@@ -16,7 +16,7 @@ const MemberCard = ({ name, role, affiliation, icon: Icon, highlight }: MemberPr
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
-    whileHover={{ scale: 1.02 }}
+    
     className={`relative overflow-hidden rounded-xl border ${
       highlight 
         ? "border-primary/40 bg-primary/5 shadow-[0_0_20px_hsl(var(--primary)/0.1)]" 

@@ -14,7 +14,7 @@ const ZoneInfoSection = () => {
             <img
               src={southZoneMap}
               alt="South Zone Map"
-              className="w-full h-auto object-cover transform transition-transform duration-700 hover:scale-105"
+              className="w-full h-auto object-cover transform transition-transform duration-700"
             />
 
             {/* Glowing Border Overlay */}
@@ -181,7 +181,7 @@ const HighlightItem = ({
   title: string;
   description: string;
 }) => (
-  <div className="flex gap-3 p-3 rounded-lg hover:bg-muted/50 transition-colors">
+  <div className="flex gap-3 p-3 rounded-lg transition-colors">
     <div className="mt-1 shrink-0">{icon}</div>
     <div>
       <h4 className="font-semibold text-sm mb-1">{title}</h4>

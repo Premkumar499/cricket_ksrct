@@ -37,7 +37,7 @@ const HeroBanner = () => {
           <Link to="/schedule" className="w-full sm:w-auto">
             <Button
               size="lg"
-              className="w-full sm:w-auto min-h-[44px] bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-7 shadow-md shadow-primary/20 transition-all duration-200 cursor-pointer gap-2"
+              className="w-full sm:w-auto min-h-[44px] bg-primary text-primary-foreground font-semibold px-7 shadow-md shadow-primary/20 transition-all duration-200 cursor-pointer gap-2"
             >
               <CalendarDays className="w-4 h-4" />
               View Schedule
@@ -47,7 +47,7 @@ const HeroBanner = () => {
             <Button
               size="lg"
               variant="outline"
-              className="w-full sm:w-auto min-h-[44px] bg-white hover:bg-slate-50 text-slate-900 font-semibold px-7 border border-slate-200 transition-all duration-200 cursor-pointer gap-2"
+              className="w-full sm:w-auto min-h-[44px] bg-white text-slate-900 font-semibold px-7 border border-slate-200 transition-all duration-200 cursor-pointer gap-2"
             >
               <Users className="w-4 h-4 text-primary" />
               Participating Teams

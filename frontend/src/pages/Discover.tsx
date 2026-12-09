@@ -104,13 +104,13 @@ const Discover = () => {
                 {/* Places List */}
                 <div className="space-y-6">
                     {places.map((place) => (
-                        <Card key={place.id} className="glass-card overflow-hidden flex flex-col md:flex-row hover:shadow-lg transition-shadow bg-white/50 backdrop-blur-md">
+                        <Card key={place.id} className="glass-card overflow-hidden flex flex-col md:flex-row transition-shadow bg-white/50 backdrop-blur-md">
                             {/* Place Image */}
                             <div className="relative w-full md:w-80 lg:w-96 shrink-0 h-64 md:h-auto">
                                 <img
                                     src={place.image}
                                     alt={place.name}
-                                    className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
+                                    className="w-full h-full object-cover transform transition-transform duration-700"
                                     onError={(e) => {
                                         const target = e.target as HTMLImageElement;
                                         if (!target.src.includes("placeholder.svg")) {
@@ -148,7 +148,7 @@ const Discover = () => {
                                 {/* Directions Button */}
                                 <div>
                                     <Button
-                                        className="bg-primary hover:bg-primary/90 text-primary-foreground"
+                                        className="bg-primary text-primary-foreground"
                                         asChild
                                     >
                                         <a

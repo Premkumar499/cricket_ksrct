@@ -22,31 +22,31 @@ import { motion } from "framer-motion";
 const TournamentQuickLinks = () => {
   const quickLinks = [
     // Match Information - Blue/Cyan Theme
-    { label: "Match Schedule", path: "/schedule", icon: CalendarDays, color: "text-blue-600", bg: "bg-blue-100", border: "group-hover:border-blue-500/50" },
-    { label: "Results & Points", path: "/results", icon: Trophy, color: "text-blue-600", bg: "bg-blue-100", border: "group-hover:border-blue-500/50" },
-    { label: "Venue & Ground", path: "/venue", icon: MapPin, color: "text-cyan-600", bg: "bg-cyan-100", border: "group-hover:border-cyan-500/50" },
-    { label: "Teams", path: "/teams", icon: Users, color: "text-indigo-600", bg: "bg-indigo-100", border: "group-hover:border-indigo-500/50" },
+    { label: "Match Schedule", path: "/schedule", icon: CalendarDays, color: "text-blue-600", bg: "bg-blue-100", border: "" },
+    { label: "Results & Points", path: "/results", icon: Trophy, color: "text-blue-600", bg: "bg-blue-100", border: "" },
+    { label: "Venue & Ground", path: "/venue", icon: MapPin, color: "text-cyan-600", bg: "bg-cyan-100", border: "" },
+    { label: "Teams", path: "/teams", icon: Users, color: "text-indigo-600", bg: "bg-indigo-100", border: "" },
 
     // Logistics - Amber/Orange Theme
-    { label: "Accommodation", path: "/accommodation", icon: Hotel, color: "text-amber-600", bg: "bg-amber-100", border: "group-hover:border-amber-500/50" },
-    { label: "Food & Dining", path: "/food", icon: Utensils, color: "text-orange-600", bg: "bg-orange-100", border: "group-hover:border-orange-500/50" },
-    { label: "Transport", path: "/transport", icon: Bus, color: "text-yellow-600", bg: "bg-yellow-100", border: "group-hover:border-yellow-500/50" },
+    { label: "Accommodation", path: "/accommodation", icon: Hotel, color: "text-amber-600", bg: "bg-amber-100", border: "" },
+    { label: "Food & Dining", path: "/food", icon: Utensils, color: "text-orange-600", bg: "bg-orange-100", border: "" },
+    { label: "Transport", path: "/transport", icon: Bus, color: "text-yellow-600", bg: "bg-yellow-100", border: "" },
     
     // Contacts & Emergency - Red/Rose Theme
-    { label: "Contacts", path: "/contacts", icon: Phone, color: "text-rose-600", bg: "bg-rose-100", border: "group-hover:border-rose-500/50" },
-    { label: "Emergency", path: "/emergency", icon: AlertTriangle, color: "text-red-600", bg: "bg-red-100", border: "group-hover:border-red-500/50" },
+    { label: "Contacts", path: "/contacts", icon: Phone, color: "text-rose-600", bg: "bg-rose-100", border: "" },
+    { label: "Emergency", path: "/emergency", icon: AlertTriangle, color: "text-red-600", bg: "bg-red-100", border: "" },
 
     // Info & Gallery - Purple/Pink Theme
-    { label: "Rules & Guidelines", path: "/rules", icon: BookOpen, color: "text-purple-600", bg: "bg-purple-100", border: "group-hover:border-purple-500/50" },
-    { label: "Gallery", path: "/gallery", icon: ImageIcon, color: "text-pink-600", bg: "bg-pink-100", border: "group-hover:border-pink-500/50" },
-    { label: "Feedback", path: "/feedback", icon: MessageSquare, color: "text-fuchsia-600", bg: "bg-fuchsia-100", border: "group-hover:border-fuchsia-500/50" },
+    { label: "Rules & Guidelines", path: "/rules", icon: BookOpen, color: "text-purple-600", bg: "bg-purple-100", border: "" },
+    { label: "Gallery", path: "/gallery", icon: ImageIcon, color: "text-pink-600", bg: "bg-pink-100", border: "" },
+    { label: "Feedback", path: "/feedback", icon: MessageSquare, color: "text-fuchsia-600", bg: "bg-fuchsia-100", border: "" },
   ];
 
   const organizerLinks = [
     // Organizers - Slate/Gray Theme
-    { label: "Anna University", path: "/anna-university", icon: Building2, color: "text-slate-700", bg: "bg-slate-200", border: "group-hover:border-slate-500/50" },
-    { label: "KSRCT", path: "/ksrct", icon: Building2, color: "text-slate-700", bg: "bg-slate-200", border: "group-hover:border-slate-500/50" },
-    { label: "Organizing Committee", path: "/committee", icon: Users, color: "text-slate-700", bg: "bg-slate-200", border: "group-hover:border-slate-500/50" },
+    { label: "Anna University", path: "/anna-university", icon: Building2, color: "text-slate-700", bg: "bg-slate-200", border: "" },
+    { label: "KSRCT", path: "/ksrct", icon: Building2, color: "text-slate-700", bg: "bg-slate-200", border: "" },
+    { label: "Organizing Committee", path: "/committee", icon: Users, color: "text-slate-700", bg: "bg-slate-200", border: "" },
   ];
 
   return (
@@ -79,7 +79,7 @@ const TournamentQuickLinks = () => {
             </div>
             <Button 
               size="lg" 
-              className="bg-green-600 hover:bg-green-700 text-white shadow-lg hover:shadow-green-500/25 transition-all duration-300 min-w-[200px] gap-2 h-12 rounded-xl"
+              className="bg-green-600 text-white shadow-lg transition-all duration-300 min-w-[200px] gap-2 h-12 rounded-xl"
               onClick={() => window.open("https://chat.whatsapp.com/HEJ7diAJAc12i0IzdfeCm7?s=cl&p=a&iam=2", "_blank", "noopener,noreferrer")}
             >
               Join WhatsApp Group
@@ -100,12 +100,12 @@ const TournamentQuickLinks = () => {
                 className="h-full"
               >
                 <Link to={link.path} className="block h-full group">
-                  <div className={`h-full bg-white/40 dark:bg-black/20 hover:bg-white/60 dark:hover:bg-black/30 backdrop-blur-md border border-white/20 dark:border-white/10 ${link.border} p-6 rounded-2xl transition-all duration-300 shadow-sm hover:shadow-md flex flex-row items-center justify-center gap-4 text-left`}>
-                    <div className={`p-4 rounded-full group-hover:scale-110 transition-all duration-300 ${link.bg}`}>
+                  <div className={`h-full bg-white/40 dark:bg-black/20 dark: backdrop-blur-md border border-white/20 dark:border-white/10 ${link.border} p-6 rounded-2xl transition-all duration-300 shadow-sm flex flex-row items-center justify-center gap-4 text-left`}>
+                    <div className={`p-4 rounded-full transition-all duration-300 ${link.bg}`}>
                       <link.icon className={`w-8 h-8 ${link.color}`} />
                     </div>
                     <div>
-                      <span className={`block font-bold text-lg text-foreground/90 group-hover:${link.color} transition-colors`}>
+                      <span className={`block font-bold text-lg text-foreground/90} transition-colors`}>
                         {link.label}
                       </span>
                       <span className="text-xs text-muted-foreground font-medium uppercase tracking-wider">Official Partner</span>
@@ -129,11 +129,11 @@ const TournamentQuickLinks = () => {
                 transition={{ delay: index * 0.05 }}
               >
                 <Link to={link.path} className="block h-full group">
-                  <div className={`h-full bg-white/40 dark:bg-black/20 hover:bg-white/60 dark:hover:bg-black/30 backdrop-blur-md border border-white/20 dark:border-white/10 ${link.border} p-4 rounded-2xl transition-all duration-300 shadow-sm hover:shadow-md flex flex-col items-center justify-center gap-3 text-center min-h-[120px]`}>
-                    <div className={`p-3 rounded-full group-hover:scale-110 transition-all duration-300 ${link.bg}`}>
+                  <div className={`h-full bg-white/40 dark:bg-black/20 dark: backdrop-blur-md border border-white/20 dark:border-white/10 ${link.border} p-4 rounded-2xl transition-all duration-300 shadow-sm flex flex-col items-center justify-center gap-3 text-center min-h-[120px]`}>
+                    <div className={`p-3 rounded-full transition-all duration-300 ${link.bg}`}>
                       <link.icon className={`w-6 h-6 ${link.color}`} />
                     </div>
-                    <span className={`font-semibold text-sm md:text-base text-foreground/80 group-hover:${link.color} transition-colors`}>
+                    <span className={`font-semibold text-sm md:text-base text-foreground/80} transition-colors`}>
                       {link.label}
                     </span>
                   </div>

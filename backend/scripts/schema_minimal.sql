@@ -70,10 +70,6 @@ CREATE TABLE audit_logs (
 CREATE INDEX ix_audit_logs_action ON audit_logs (action);
 CREATE INDEX ix_audit_logs_entity_time ON audit_logs (entity_type, entity_id, created_at);
 
--- ============================================================================
--- 2. DYNAMIC TOURNAMENT DATA (MATCHES, TEAMS, STANDINGS, ALERTS, FEEDBACK)
--- ============================================================================
-
 CREATE TABLE tournaments (
     id UUID PRIMARY KEY,
     slug VARCHAR(80) NOT NULL UNIQUE,
@@ -213,10 +209,6 @@ CREATE TABLE feedback_submissions (
     CONSTRAINT ck_feedback_status CHECK (status IN ('NEW', 'IN_REVIEW', 'RESOLVED', 'SPAM'))
 );
 CREATE INDEX ix_feedback_status_created ON feedback_submissions (status, created_at);
-
--- ============================================================================
--- 3. HEAVY / LARGE FILE METADATA (Binaries stored on Disk / S3 / Cloudflare R2)
--- ============================================================================
 
 CREATE TABLE gallery_items (
     id UUID PRIMARY KEY,

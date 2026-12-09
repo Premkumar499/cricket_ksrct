@@ -57,7 +57,7 @@ const Gallery = () => {
                               src={imgSrc}
                               alt={img.caption}
                               loading="lazy"
-                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              className="w-full h-full object-cover transition-transform duration-500"
                             />
                           ) : (
                             <div className="text-center p-4">

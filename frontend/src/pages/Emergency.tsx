@@ -116,7 +116,7 @@ const Emergency = () => {
           <p className="text-center mb-4 font-bold text-lg">One-Tap Emergency Call</p>
           <Button
             size="lg"
-            className="w-full bg-white text-destructive hover:bg-white/90 text-lg font-black shadow-md"
+            className="w-full bg-white text-destructive text-lg font-black shadow-md"
             asChild
           >
             <a href="tel:+919876500010">
@@ -150,7 +150,7 @@ const Emergency = () => {
 
           <div className="space-y-3">
             {ambulanceServices.map((service) => (
-              <Card key={service.name} className="glass-card p-4 hover:border-destructive/30 transition-all">
+              <Card key={service.name} className="glass-card p-4 transition-all">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 bg-destructive rounded-full flex items-center justify-center shadow-sm text-white">
                     <Ambulance className="h-6 w-6" />
@@ -165,7 +165,7 @@ const Emergency = () => {
                   </div>
                   <Button
                     size="icon"
-                    className="h-12 w-12 rounded-full bg-destructive hover:bg-destructive/90 text-white transition-colors"
+                    className="h-12 w-12 rounded-full bg-destructive text-white transition-colors"
                     asChild
                   >
                     <a href={`tel:${service.phone}`}>
@@ -187,7 +187,7 @@ const Emergency = () => {
 
           <div className="space-y-3">
             {localHospitals.map((hospital) => (
-              <Card key={hospital.name} className="glass-card p-4 hover:border-primary/30 transition-all">
+              <Card key={hospital.name} className="glass-card p-4 transition-all">
                 <div className="space-y-3">
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
@@ -210,7 +210,7 @@ const Emergency = () => {
                   <div className="flex gap-2">
                     <Button
                       size="sm"
-                      className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
+                      className="flex-1 bg-primary text-primary-foreground"
                       asChild
                     >
                       <a href={`tel:${hospital.phone}`}>
@@ -221,7 +221,7 @@ const Emergency = () => {
                     <Button
                       size="sm"
                       variant="outline"
-                      className="flex-1 border-primary/20 hover:bg-primary/10"
+                      className="flex-1 border-primary/20"
                       asChild
                     >
                       <a href={hospital.mapLink} target="_blank" rel="noopener noreferrer">

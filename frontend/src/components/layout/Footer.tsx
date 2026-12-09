@@ -33,11 +33,11 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold mb-4 text-yellow-400">Quick Links</h4>
             <ul className="space-y-2">
-              <li><Link to="/schedule" className="text-blue-200 hover:text-white transition-colors">Match Schedule</Link></li>
-              <li><Link to="/results" className="text-blue-200 hover:text-white transition-colors">Results</Link></li>
-              <li><Link to="/teams" className="text-blue-200 hover:text-white transition-colors">Participating Teams</Link></li>
-              <li><Link to="/gallery" className="text-blue-200 hover:text-white transition-colors">Photo Gallery</Link></li>
-              <li><Link to="/committee" className="text-blue-200 hover:text-white transition-colors">Organizing Committee</Link></li>
+              <li><Link to="/schedule" className="text-blue-200 transition-colors">Match Schedule</Link></li>
+              <li><Link to="/results" className="text-blue-200 transition-colors">Results</Link></li>
+              <li><Link to="/teams" className="text-blue-200 transition-colors">Participating Teams</Link></li>
+              <li><Link to="/gallery" className="text-blue-200 transition-colors">Photo Gallery</Link></li>
+              <li><Link to="/committee" className="text-blue-200 transition-colors">Organizing Committee</Link></li>
             </ul>
           </div>
 
@@ -67,16 +67,16 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold mb-4 text-yellow-400">Connect With Us</h4>
             <div className="flex gap-4">
-              <a href="#" className="bg-blue-800 hover:bg-blue-700 p-2 rounded-full transition-colors">
+              <a href="#" className="bg-blue-800 p-2 rounded-full transition-colors">
                 <Facebook className="h-5 w-5" />
               </a>
-              <a href="#" className="bg-blue-800 hover:bg-blue-700 p-2 rounded-full transition-colors">
+              <a href="#" className="bg-blue-800 p-2 rounded-full transition-colors">
                 <Twitter className="h-5 w-5" />
               </a>
-              <a href="#" className="bg-blue-800 hover:bg-blue-700 p-2 rounded-full transition-colors">
+              <a href="#" className="bg-blue-800 p-2 rounded-full transition-colors">
                 <Instagram className="h-5 w-5" />
               </a>
-              <a href="#" className="bg-blue-800 hover:bg-blue-700 p-2 rounded-full transition-colors">
+              <a href="#" className="bg-blue-800 p-2 rounded-full transition-colors">
                 <Youtube className="h-5 w-5" />
               </a>
             </div>
@@ -88,8 +88,8 @@ const Footer = () => {
             © 2027 South Zone Cricket Tournament. All rights reserved.
           </p>
           <div className="flex gap-6 text-sm text-blue-300">
-            <Link to="/privacy-policy" className="hover:text-white">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-white">Terms of Service</Link>
+            <Link to="/privacy-policy" className="">Privacy Policy</Link>
+            <Link to="/terms" className="">Terms of Service</Link>
           </div>
         </div>
       </div>

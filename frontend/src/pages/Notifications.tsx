@@ -27,14 +27,14 @@ const Notifications = () => {
                   : notification.type === "update"
                   ? "border-l-amber-500"
                   : "border-l-blue-500"
-              } shadow-sm hover:shadow-md transition-shadow`}
+              } shadow-sm transition-shadow`}
             >
               <CardContent className="p-6">
                 <div className="flex justify-between items-start mb-2">
                   <div className="flex gap-2 items-center">
                     <Badge
                       variant="secondary"
-                      className="bg-blue-100 text-blue-700 hover:bg-blue-200 capitalize"
+                      className="bg-blue-100 text-blue-700 capitalize"
                     >
                       {notification.type}
                     </Badge>

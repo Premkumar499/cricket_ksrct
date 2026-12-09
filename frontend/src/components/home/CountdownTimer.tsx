@@ -58,7 +58,7 @@ const CountdownTimer = () => {
         <div className="grid grid-cols-4 gap-4">
           {timeUnits.map((unit) => (
             <div key={unit.label} className="text-center group">
-              <div className="bg-primary/5 rounded-xl py-3 px-1 group-hover:bg-primary/10 transition-colors border border-primary/10">
+              <div className="bg-primary/5 rounded-xl py-3 px-1 transition-colors border border-primary/10">
                 <span className="text-2xl sm:text-3xl font-bold font-mono text-primary tabular-nums tracking-tighter">
                   {String(unit.value).padStart(2, "0")}
                 </span>

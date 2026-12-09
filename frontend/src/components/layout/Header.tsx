@@ -37,7 +37,7 @@ const Header = () => {
         <div className="flex items-center z-50">
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="hover:bg-primary/10 text-primary">
+              <Button variant="ghost" size="icon" className=" text-primary">
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
@@ -56,7 +56,7 @@ const Header = () => {
                   <Link
                     key={item.path}
                     to={item.path}
-                    className="block py-3 px-4 text-foreground/80 hover:text-primary hover:bg-primary/5 rounded-lg transition-all duration-200 font-medium"
+                    className="block py-3 px-4 text-foreground/80 rounded-lg transition-all duration-200 font-medium"
                   >
                     <motion.div
                       initial={{ x: -20, opacity: 0 }}
@@ -67,7 +67,7 @@ const Header = () => {
                     </motion.div>
                   </Link>
                 ))}
-                <Link to="/admin/login" className="block py-3 px-4 text-foreground/80 hover:text-primary hover:bg-primary/5 rounded-lg transition-all duration-200 font-medium mt-4 border-t border-border/50 pt-4">
+                <Link to="/admin/login" className="block py-3 px-4 text-foreground/80 rounded-lg transition-all duration-200 font-medium mt-4 border-t border-border/50 pt-4">
                   <motion.div
                     initial={{ x: -20, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}
@@ -86,7 +86,7 @@ const Header = () => {
              <Link to="/" className="text-center group pointer-events-auto w-full">
               <h1 className="text-xs md:text-lg font-bold font-serif text-primary tracking-tight leading-tight md:leading-normal uppercase">
                 South Zone Inter-University
-                <span className="block text-[10px] md:text-xs font-sans font-normal text-muted-foreground tracking-wider group-hover:text-accent transition-colors">
+                <span className="block text-[10px] md:text-xs font-sans font-normal text-muted-foreground tracking-wider transition-colors">
                   Cricket Men Tournament - 2026-27
                 </span>
               </h1>
@@ -106,7 +106,7 @@ const Header = () => {
           <div className="h-8 w-px bg-border/40 hidden md:block" />
 
           <Link to="/notifications">
-            <Button variant="ghost" size="icon" className="text-primary hover:bg-primary/10 relative">
+            <Button variant="ghost" size="icon" className="text-primary relative">
               <Bell className="h-5 w-5" />
               <span className="absolute top-2 right-2 h-2 w-2 bg-accent rounded-full animate-pulse shadow-[0_0_8px_hsl(var(--accent))]" />
             </Button>

@@ -96,7 +96,7 @@ export default function SpiritOfSouthZone() {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: i * 0.1 }}
-                      className="flex gap-3 items-start p-3 rounded-lg hover:bg-white/40 dark:hover:bg-black/40 transition-colors"
+                      className="flex gap-3 items-start p-3 rounded-lg dark: transition-colors"
                    >
                       <div className="mt-1.5 w-2 h-2 rounded-full bg-accent flex-shrink-0" />
                       <div>

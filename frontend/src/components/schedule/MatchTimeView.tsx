@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -85,7 +84,7 @@ const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: any[] }) => {
                   "flex-shrink-0 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200",
                   selectedDate === date
                     ? "bg-primary text-primary-foreground shadow-md scale-105"
-                    : "bg-background hover:bg-secondary/20 text-muted-foreground hover:text-foreground border border-transparent hover:border-border/50"
+                    : "bg-background text-muted-foreground border border-transparent"
                 )}
               >
                 {date}
@@ -105,7 +104,7 @@ const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: any[] }) => {
               "flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-bold transition-all duration-300",
               selectedSession === session.id
                 ? "bg-white dark:bg-zinc-800 text-primary shadow-sm ring-1 ring-border/50"
-                : "text-muted-foreground hover:bg-white/50 dark:hover:bg-zinc-800/50"
+                : "text-muted-foreground dark:"
             )}
           >
             <session.icon
@@ -135,11 +134,10 @@ const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: any[] }) => {
             const p1 = match.team1_pool || TEAM_POOLS[t1];
             const p2 = match.team2_pool || TEAM_POOLS[t2];
             return (
-              <Link
+              <div
                 key={match.id}
-                to={`/match/${mNum}`}
                 id={`match-card-${mNum}`}
-                className="flex items-center justify-between p-4 rounded-xl bg-card border border-border/50 shadow-sm hover:shadow-md hover:border-primary/30 transition-all duration-300 group"
+                className="flex items-center justify-between p-4 rounded-xl bg-card border border-border/50 shadow-sm transition-all duration-300 group"
               >
                 <div className="flex flex-col gap-2 w-full">
                   <div className="flex justify-between items-start">
@@ -165,7 +163,7 @@ const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: any[] }) => {
                   </div>
                   <div className="flex flex-col items-start gap-1 mt-2">
                     <div className="w-full flex justify-between items-center">
-                      <span className="font-bold text-foreground text-sm sm:text-base group-hover:text-primary transition-colors">
+                      <span className="font-bold text-foreground text-sm sm:text-base transition-colors">
                         {t1}{" "}
                         {p1 && (
                           <span className="text-muted-foreground font-normal text-xs">({p1})</span>
@@ -181,7 +179,7 @@ const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: any[] }) => {
                       vs
                     </span>
                     <div className="w-full flex justify-between items-center">
-                      <span className="font-bold text-foreground text-sm sm:text-base group-hover:text-primary transition-colors">
+                      <span className="font-bold text-foreground text-sm sm:text-base transition-colors">
                         {t2}{" "}
                         {p2 && (
                           <span className="text-muted-foreground font-normal text-xs">({p2})</span>
@@ -198,7 +196,7 @@ const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: any[] }) => {
                     )}
                   </div>
                 </div>
-              </Link>
+              </div>
             );
           })}
         </div>

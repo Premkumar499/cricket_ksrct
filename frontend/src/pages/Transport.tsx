@@ -50,7 +50,7 @@ const Transport = () => {
           <h2 className="text-lg font-bold text-foreground font-serif">Transportation Arrangements</h2>
           <div className="grid gap-4 md:grid-cols-1">
             {transportArrangements.map((item, index) => (
-              <Card key={index} className="glass-card p-4 hover:border-primary/40 transition-colors overflow-hidden">
+              <Card key={index} className="glass-card p-4 transition-colors overflow-hidden">
                 <div className="flex items-start gap-4 z-10 relative">
                   <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                     {item.icon}
@@ -61,11 +61,11 @@ const Transport = () => {
                       {item.description}
                     </p>
                     {item.image && (
-                      <div className="relative h-48 w-full rounded-xl overflow-hidden mt-3 shadow-md hover:shadow-lg transition-shadow">
+                      <div className="relative h-48 w-full rounded-xl overflow-hidden mt-3 shadow-md transition-shadow">
                         <img
                           src={item.image}
                           alt={`${item.title} location`}
-                          className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                          className="w-full h-full object-cover transition-transform duration-500"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
                       </div>
@@ -117,9 +117,9 @@ const Transport = () => {
                   <p className="text-sm text-muted-foreground mb-4">{coordinator.role}</p>
                 </div>
                 {coordinator.phone && (
-                  <Button variant="outline" className="w-full group hover:border-primary/50" asChild>
+                  <Button variant="outline" className="w-full group" asChild>
                     <a href={`tel:+91${coordinator.phone}`}>
-                      <Phone className="h-4 w-4 mr-2 group-hover:text-primary transition-colors" />
+                      <Phone className="h-4 w-4 mr-2 transition-colors" />
                       {coordinator.phone}
                     </a>
                   </Button>

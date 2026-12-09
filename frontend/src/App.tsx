@@ -8,7 +8,6 @@ import Index from "./pages/Index";
 import { AuthProvider } from "./context/AuthContext";
 import { DataProvider } from "./context/DataContext";
 
-const MatchDetails = lazy(() => import("./pages/MatchDetails"));
 const AnnaUniversity = lazy(() => import("./pages/AnnaUniversity"));
 const KsrctPage = lazy(() => import("./pages/KsrctPage"));
 const Schedule = lazy(() => import("./pages/Schedule"));
@@ -38,7 +37,6 @@ const AdminTeams = lazy(() => import("@/pages/admin/ManageTeams"));
 const AdminVenues = lazy(() => import("@/pages/admin/ManageVenues"));
 const AdminAnnouncements = lazy(() => import("@/pages/admin/ManageAnnouncements"));
 const AdminGallery = lazy(() => import("@/pages/admin/ManageGallery"));
-const AdminQuickLinks = lazy(() => import("@/pages/admin/ManageQuickLinks"));
 const AdminFeedback = lazy(() => import("@/pages/admin/ManageFeedback"));
 
 const PageLoader = () => (
@@ -127,7 +125,6 @@ const App = () => {
                   <Route path="/more" element={<More />} />
                   <Route path="/anna-university" element={<AnnaUniversity />} />
                   <Route path="/ksrct" element={<KsrctPage />} />
-                  <Route path="/match/:id" element={<MatchDetails />} />
 
                   {/* Admin Routes */}
                   <Route path="/admin/login" element={<AdminLogin />} />
@@ -138,7 +135,6 @@ const App = () => {
                     <Route path="venues" element={<AdminVenues />} />
                     <Route path="announcements" element={<AdminAnnouncements />} />
                     <Route path="gallery" element={<AdminGallery />} />
-                    <Route path="quick-links" element={<AdminQuickLinks />} />
                     <Route path="feedback" element={<AdminFeedback />} />
                   </Route>
 

@@ -51,7 +51,6 @@ export default function AdminLayout() {
     { icon: MapPin, label: "Venues", path: "/admin/venues" },
     { icon: Megaphone, label: "Announcements", path: "/admin/announcements" },
     { icon: ImageIcon, label: "Gallery", path: "/admin/gallery" },
-    { icon: Menu, label: "Quick Access", path: "/admin/quick-links" },
     { icon: MessageSquare, label: "Feedback", path: "/admin/feedback" },
   ];
 

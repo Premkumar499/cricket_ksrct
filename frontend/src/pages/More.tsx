@@ -53,16 +53,16 @@ const More = () => {
         <div className="space-y-3">
           {menuItems.map((item) => (
             <Link key={item.path} to={item.path}>
-              <Card className="glass-card p-4 hover:shadow-lg hover:shadow-primary/5 transition-all group border-border/60">
+              <Card className="glass-card p-4 transition-all group border-border/60">
                 <div className="flex items-center gap-4">
-                  <div className={`w-12 h-12 ${item.color} rounded-2xl flex items-center justify-center shadow-md group-hover:scale-105 transition-transform`}>
+                  <div className={`w-12 h-12 ${item.color} rounded-2xl flex items-center justify-center shadow-md transition-transform`}>
                     <item.icon className="h-6 w-6 text-white" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-bold text-foreground group-hover:text-primary transition-colors">{item.label}</h3>
+                    <h3 className="font-bold text-foreground transition-colors">{item.label}</h3>
                     <p className="text-sm text-muted-foreground">{item.description}</p>
                   </div>
-                  <ChevronRight className="h-5 w-5 text-muted-foreground/50 group-hover:text-primary group-hover:translate-x-1 transition-all" />
+                  <ChevronRight className="h-5 w-5 text-muted-foreground/50 transition-all" />
                 </div>
               </Card>
             </Link>

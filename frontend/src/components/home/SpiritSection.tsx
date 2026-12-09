@@ -67,7 +67,7 @@ const SpiritSection = () => {
         {/* Image Side with Animation */}
         <div className="relative group">
           {/* Animated Background Blob */}
-          <div className="absolute -inset-4 bg-gradient-to-r from-orange-300 via-indigo-300 to-purple-300 rounded-xl opacity-30 blur-2xl animate-pulse group-hover:opacity-50 transition-opacity duration-1000"></div>
+          <div className="absolute -inset-4 bg-gradient-to-r from-orange-300 via-indigo-300 to-purple-300 rounded-xl opacity-30 blur-2xl animate-pulse transition-opacity duration-1000"></div>
           
           {/* Moving shine effect wrapper */}
           <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
@@ -104,7 +104,7 @@ const SpiritSection = () => {
             <img 
               src={southZoneMap} 
               alt="South Zone Map" 
-              className="w-full h-auto object-cover transform transition-transform duration-700 hover:scale-105"
+              className="w-full h-auto object-cover transform transition-transform duration-700"
             />
             
             {/* Overlay Gradient for depth */}

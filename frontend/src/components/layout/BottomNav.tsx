@@ -27,7 +27,7 @@ const BottomNav = () => {
                 "relative flex flex-col items-center gap-1 p-2 rounded-xl transition-colors duration-300 w-16",
                 isActive
                   ? "text-primary"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                  : "text-muted-foreground"
               )}
             >
               {isActive && (

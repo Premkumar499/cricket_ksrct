@@ -154,14 +154,14 @@ const Venue = () => {
             return (
               <Card
                 key={venue.id}
-                className="glass-card overflow-hidden group hover:border-primary/50 transition-all duration-300 relative"
+                className="glass-card overflow-hidden group transition-all duration-300 relative"
               >
                 {isAdmin && editingId !== venue.id && (
                   <div className="absolute top-2 right-2 z-10 flex gap-2">
                     <Button
                       size="icon"
                       variant="secondary"
-                      className="h-8 w-8 bg-background/80 hover:bg-background"
+                      className="h-8 w-8 bg-background/80"
                       onClick={() => handleStartEdit(venue)}
                     >
                       <Edit2 className="h-4 w-4 text-primary" />
@@ -179,7 +179,7 @@ const Venue = () => {
 
                 <div
                   className={`w-full h-48 bg-secondary/5 border-b border-border/50 flex flex-col items-center justify-center text-muted-foreground transition-colors relative ${
-                    isAdmin ? "cursor-pointer hover:bg-secondary/10" : ""
+                    isAdmin ? "cursor-pointer" : ""
                   }`}
                   onClick={() => handleImageClick(venue.id)}
                 >
@@ -200,7 +200,7 @@ const Venue = () => {
                   )}
 
                   {isAdmin && imgSrc && (
-                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 transition-opacity">
                       <span className="text-white font-medium flex items-center gap-2">
                         <Upload className="h-4 w-4" /> Change Photo
                       </span>
@@ -261,7 +261,7 @@ const Venue = () => {
                       </div>
                       {mapHref && (
                         <Button
-                          className="w-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-md"
+                          className="w-full bg-primary text-primary-foreground shadow-md"
                           asChild
                         >
                           <a href={mapHref} target="_blank" rel="noopener noreferrer">

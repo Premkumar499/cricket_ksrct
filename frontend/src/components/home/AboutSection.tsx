@@ -32,7 +32,7 @@ export default function AboutSection() {
                                     href="https://maps.app.goo.gl/yLzZhXJ23XkQ2CA29" 
                                     target="_blank" 
                                     rel="noopener noreferrer"
-                                    className="font-medium hover:text-emerald-600 hover:underline transition-colors"
+                                    className="font-medium transition-colors"
                                 >
                                     KSRCT, Tiruchengode
                                 </a>

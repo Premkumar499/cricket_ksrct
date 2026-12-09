@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useData } from "@/context/DataContext";
@@ -58,10 +58,9 @@ const Schedule = () => {
               const t1Pool = match.team1_pool || (match.team1 ? TEAM_POOLS[match.team1] : null);
               const t2Pool = match.team2_pool || (match.team2 ? TEAM_POOLS[match.team2] : null);
               return (
-                <Link
+                <div
                   key={match.id}
-                  to={`/match/${mNum}`}
-                  className="block relative overflow-hidden rounded-xl glass-card border border-border/50 shadow-sm hover:shadow-md transition-all duration-300 group"
+                  className="block relative overflow-hidden rounded-xl glass-card border border-border/50 shadow-sm transition-all duration-300 group"
                 >
                   <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
                   <div className="p-4 flex flex-col gap-4">
@@ -135,7 +134,7 @@ const Schedule = () => {
                       )}
                     </div>
                   </div>
-                </Link>
+                </div>
               );
             })}
           </TabsContent>

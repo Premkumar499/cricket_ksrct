@@ -77,13 +77,21 @@ export default function ManageFeedback() {
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right">
-                      {item.status !== "RESOLVED" && (
+                      {item.status !== "RESOLVED" ? (
                         <Button
                           variant="outline"
                           size="sm"
                           onClick={() => handleStatus(item.id, "RESOLVED")}
                         >
                           <CheckCircle2 className="h-3.5 w-3.5 mr-1" /> Resolve
+                        </Button>
+                      ) : (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => handleStatus(item.id, "NEW")}
+                        >
+                          Unresolve
                         </Button>
                       )}
                     </TableCell>

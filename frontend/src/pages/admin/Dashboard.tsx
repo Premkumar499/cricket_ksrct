@@ -67,7 +67,7 @@ export default function AdminDashboard() {
           const Icon = c.icon;
           return (
             <Link key={c.path} to={c.path}>
-              <Card className="hover:shadow-md transition-shadow cursor-pointer h-full">
+              <Card className=" transition-shadow cursor-pointer h-full">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-sm font-medium">{c.title}</CardTitle>
                   <Icon className="h-4 w-4 text-muted-foreground" />

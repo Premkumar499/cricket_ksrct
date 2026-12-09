@@ -101,8 +101,8 @@ const Rules = () => {
                 value={section.id}
                 className="glass-card border border-border/50 rounded-xl overflow-hidden shadow-sm"
               >
-                <div className="flex items-center justify-between pr-4 hover:bg-primary/5 transition-colors">
-                  <AccordionTrigger className="px-5 py-4 hover:no-underline flex-1">
+                <div className="flex items-center justify-between pr-4 transition-colors">
+                  <AccordionTrigger className="px-5 py-4 flex-1">
                     <div className="flex items-center gap-3 text-left">
                       <div className="p-2 bg-secondary/10 rounded-lg">
                         <IconComp className="h-5 w-5 text-secondary" />
@@ -117,7 +117,7 @@ const Rules = () => {
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="h-8 w-8 hover:bg-secondary/20"
+                      className="h-8 w-8"
                       onClick={(e) => {
                         e.stopPropagation();
                         handleStartEdit(section);

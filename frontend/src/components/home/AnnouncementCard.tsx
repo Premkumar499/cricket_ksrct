@@ -32,7 +32,7 @@ const AnnouncementCard = () => {
             <Button
               variant="ghost"
               size="icon"
-              className="text-blue-500 hover:text-blue-700 -mt-1 -mr-2"
+              className="text-blue-500 -mt-1 -mr-2"
               onClick={() => setIsVisible(false)}
             >
               <X className="h-4 w-4" />

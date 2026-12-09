@@ -58,7 +58,7 @@ const Food = () => {
             {officialMeals.map((meal: any) => (
               <Card
                 key={meal.id || meal.name}
-                className="glass-card p-4 hover:border-primary/40 transition-colors"
+                className="glass-card p-4 transition-colors"
               >
                 <div className="flex items-center justify-between mb-2">
                   <h3 className="font-bold text-foreground font-serif">
@@ -84,40 +84,6 @@ const Food = () => {
                 </div>
               </Card>
             ))}
-
-            <Card className="glass-card p-4 border-primary/20 bg-primary/5">
-              <h3 className="font-bold text-foreground font-serif mb-2">
-                Food & Refreshment Committee
-              </h3>
-              <p className="text-sm text-foreground/80 mb-3">
-                <strong>Incharge:</strong> Dr. Ayyappadasan G (HoD - FT) & Dr. Mugilan D (HoD -
-                VLSI)
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-muted-foreground">
-                <div>
-                  <p className="font-semibold text-foreground mb-1">Faculty Coordinators</p>
-                  <ul className="space-y-0.5">
-                    <li>1. Dr. Venkatesan T – EEE</li>
-                    <li>2. Mr. Jayamani S – ECE</li>
-                    <li>3. Mr. Baskar S – VLSI</li>
-                    <li>4. Dr. Balasubramani K – FT</li>
-                    <li>5. Mr. Kalai Rajan P – FT</li>
-                    <li>6. Mr. Ahamed Ibrahim S – FT</li>
-                    <li>7. Dr. Nandagopal K R – TXT</li>
-                    <li>8. Dr. Tamizharasan D – Maths</li>
-                  </ul>
-                </div>
-                <div>
-                  <p className="font-semibold text-foreground mb-1">Staff Members</p>
-                  <ul className="space-y-0.5">
-                    <li>1. Mr. Manikandan P – Mech</li>
-                    <li>2. Mr. Murugesan N – Mech</li>
-                    <li>3. Mr. Mohankumar C – Civil</li>
-                    <li>4. Mr. Ramasamy P – EEE</li>
-                  </ul>
-                </div>
-              </div>
-            </Card>
           </TabsContent>
 
           <TabsContent value="nearby" className="space-y-3">
@@ -129,10 +95,10 @@ const Food = () => {
                 rel="noopener noreferrer"
                 className="block group"
               >
-                <Card className="glass-card p-4 hover:border-secondary/40 transition-colors group-hover:bg-secondary/5">
+                <Card className="glass-card p-4 transition-colors">
                   <div className="flex items-start justify-between mb-2">
                     <div>
-                      <h3 className="font-bold text-foreground font-serif group-hover:text-primary transition-colors">
+                      <h3 className="font-bold text-foreground font-serif transition-colors">
                         {restaurant.name}
                       </h3>
                       <p className="text-sm text-muted-foreground">{restaurant.cuisine}</p>
@@ -149,11 +115,11 @@ const Food = () => {
                     </span>
                   </div>
                   <div className="flex items-center justify-between text-sm mt-3">
-                    <div className="flex items-center gap-1 text-muted-foreground group-hover:text-foreground transition-colors">
+                    <div className="flex items-center gap-1 text-muted-foreground transition-colors">
                       <MapPin className="h-4 w-4 text-secondary" />
                       <span>{restaurant.distance}</span>
                     </div>
-                    <div className="flex items-center gap-1 text-primary group-hover:text-primary/80 transition-colors font-medium bg-primary/5 px-3 py-1.5 rounded-md">
+                    <div className="flex items-center gap-1 text-primary transition-colors font-medium bg-primary/5 px-3 py-1.5 rounded-md">
                       <Navigation className="h-4 w-4" />
                       <span>Open Map</span>
                     </div>

@@ -28,7 +28,7 @@ const MatchCell = ({ match, className }: { match?: any; className?: string }) =>
       onClick={handleClick}
       className={cn(
         "text-center",
-        isClickable && "cursor-pointer hover:bg-primary/10 text-primary font-bold transition-colors",
+        isClickable && "cursor-pointer text-primary font-bold transition-colors",
         !isClickable && "text-muted-foreground",
         className
       )}
@@ -75,7 +75,7 @@ const MatchScheduleTable = () => {
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-muted/50 hover:bg-muted/50">
+              <TableRow className="bg-muted/50">
                 <TableHead className="hf-cell min-w-[110px] font-bold text-primary">
                   Dates
                 </TableHead>

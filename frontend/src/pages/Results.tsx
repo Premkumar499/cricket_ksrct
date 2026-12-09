@@ -72,7 +72,7 @@ const Results = () => {
               <div className="overflow-x-auto">
                 <Table>
                   <TableHeader>
-                    <TableRow className="bg-secondary hover:bg-secondary border-none">
+                    <TableRow className="bg-secondary border-none">
                       <TableHead className="text-white font-bold">#</TableHead>
                       <TableHead className="text-white font-bold">Team</TableHead>
                       <TableHead className="text-white font-bold text-center">Pool</TableHead>
@@ -89,7 +89,7 @@ const Results = () => {
                         key={row.team_id || row.teamId || index}
                         className={`${
                           index % 2 === 0 ? "bg-background/30" : "bg-transparent"
-                        } hover:bg-primary/5 transition-colors border-border/50`}
+                        } border-border/50`}
                       >
                         <TableCell className="font-medium">{row.position ?? index + 1}</TableCell>
                         <TableCell className="font-bold text-foreground">{row.team}</TableCell>

@@ -29,7 +29,7 @@ const statusStyles = {
 
 const MatchCard = ({ match }: MatchCardProps) => {
   return (
-    <Card className="glass-card p-4 hover:bg-card/70 transition-colors border-border/60">
+    <Card className="glass-card p-4 transition-colors border-border/60">
       <div className="flex items-center justify-between mb-3">
         <span className="text-xs font-semibold text-secondary/70 tracking-wide uppercase">
           Match #{match.matchNumber}

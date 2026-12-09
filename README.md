@@ -68,3 +68,11 @@ psql -U postgres -d sziu_cricket -f backend/scripts/schema.sql
 cd backend && .venv/bin/python scripts/seed_tournament_2026.py
 
 
+
+
+### start backend and frontend 
+(cd backend && .venv/bin/uvicorn app.main:app --reload --port 8000) & \
+(cd frontend && npm run dev)
+
+### kill 
+fuser -k 8000/tcp 5173/tcp 5174/tcp 2>/dev/null || true

@@ -79,7 +79,7 @@ const Contacts = () => {
               href="https://chat.whatsapp.com/HEJ7diAJAc12i0IzdfeCm7?s=cl&p=a&iam=2"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition-colors"
+              className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium transition-colors"
             >
               Join WhatsApp Group
             </a>
@@ -90,7 +90,7 @@ const Contacts = () => {
           <h2 className="text-lg font-bold text-foreground mb-4 font-serif">Organizing Committee</h2>
           <div className="space-y-3">
             {organizingCommittee.map((contact) => (
-              <div key={contact.phone} className="glass-card p-4 hover:border-primary/40 transition-colors">
+              <div key={contact.phone} className="glass-card p-4 transition-colors">
                 <ContactCard contact={contact} />
               </div>
             ))}
@@ -101,7 +101,7 @@ const Contacts = () => {
           <h2 className="text-lg font-bold text-foreground mb-4 font-serif">Support Services</h2>
           <div className="space-y-3">
             {supportServices.map((contact) => (
-              <div key={contact.phone} className="glass-card p-4 hover:border-secondary/40 transition-colors">
+              <div key={contact.phone} className="glass-card p-4 transition-colors">
                 <ContactCard contact={contact} />
               </div>
             ))}

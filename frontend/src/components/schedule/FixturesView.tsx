@@ -34,7 +34,7 @@ const PoolTeamList = ({
           {teams.map((team, index) => (
             <div
               key={`${poolName}-${index}`}
-              className="flex items-center gap-3 p-3 rounded-lg bg-card/60 border border-border/50 hover:bg-primary/5 transition-colors"
+              className="flex items-center gap-3 p-3 rounded-lg bg-card/60 border border-border/50"
             >
               <span className="flex items-center justify-center min-w-[1.5rem] h-6 rounded-full bg-secondary/10 text-secondary font-bold text-xs font-mono px-1">
                 {startIndex + index}
@@ -70,7 +70,7 @@ const FixturesView = () => {
     <div className="space-y-6 animate-in fade-in duration-500 pb-20">
       <Accordion type="single" collapsible className="w-full">
         <AccordionItem value="rules" className="border-border/50">
-          <AccordionTrigger className="hover:no-underline py-2">
+          <AccordionTrigger className=" py-2">
             <div className="flex items-center gap-2 text-primary">
               <FileText className="h-4 w-4" />
               <span className="font-semibold">Important Rules</span>

@@ -58,7 +58,7 @@ const AnnaUniversity = () => {
                   transition={{ duration: 0.5, delay: 0.4 }}
                   className="flex flex-wrap justify-center md:justify-start gap-3"
                 >
-                  <Button className="bg-blue-600 hover:bg-blue-700" onClick={() => window.open('https://www.annauniv.edu', '_blank', 'noopener,noreferrer')}>
+                  <Button className="bg-blue-600" onClick={() => window.open('https://www.annauniv.edu', '_blank', 'noopener,noreferrer')}>
                     <Globe className="mr-2 h-4 w-4" /> Visit Official Website
                   </Button>
                 </motion.div>
