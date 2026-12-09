@@ -9,13 +9,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/context/AuthContext";
-import { Edit2, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { TEAM_POOLS } from "@/data/teamsData";
 
 const Schedule = () => {
   const { matches } = useData();
-  const { isAuthenticated } = useAuth();
-  const navigate = useNavigate();
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 

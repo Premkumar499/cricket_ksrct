@@ -216,8 +216,8 @@ const Accommodation = () => {
             </h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {displayAccommodations
-                .filter((acc: any) => acc.type.includes("Managers"))
-                .map((acc: any) => (
+                .filter((acc) => acc.type.includes("Managers"))
+                .map((acc) => (
                   <AccommodationCard key={acc.id} acc={acc} />
                 ))}
             </div>
@@ -229,8 +229,8 @@ const Accommodation = () => {
             </h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {displayAccommodations
-                .filter((acc: any) => !acc.type.includes("Managers"))
-                .map((acc: any) => (
+                .filter((acc) => !acc.type.includes("Managers"))
+                .map((acc) => (
                   <AccommodationCard key={acc.id} acc={acc} />
                 ))}
             </div>

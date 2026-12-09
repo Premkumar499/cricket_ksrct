@@ -10,6 +10,7 @@ COPY --from=ghcr.io/astral-sh/uv:0.5.11 /uv /usr/local/bin/uv
 
 WORKDIR /app
 COPY pyproject.toml uv.lock* ./
+ENV UV_HTTP_TIMEOUT=120
 RUN uv sync --no-dev --no-install-project
 
 FROM python:3.12-slim-bookworm AS runtime

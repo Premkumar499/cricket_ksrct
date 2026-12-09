@@ -10,7 +10,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { useData } from "@/context/DataContext";
 
-const MatchCell = ({ match, className }: { match?: any; className?: string }) => {
+const MatchCell = ({ match, className }: { match?: Record<string, unknown>; className?: string }) => {
   const isClickable = Boolean(match);
   const mNum = match?.matchNumber ?? match?.id;
 

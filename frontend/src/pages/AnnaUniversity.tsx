@@ -1,6 +1,6 @@
 import AppLayout from "@/components/layout/AppLayout";
 import { motion } from "framer-motion";
-import { ExternalLink, MapPin, Globe, Phone, Mail } from "lucide-react";
+import { MapPin, Globe, Phone, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const AnnaUniversity = () => {

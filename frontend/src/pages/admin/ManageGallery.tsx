@@ -81,8 +81,8 @@ export default function ManageGallery() {
       try {
         await uploadGalleryPhoto(item.file, "", category);
         successCount++;
-      } catch (err: any) {
-        failedFiles.push(`${item.file.name}: ${err?.message || "Upload failed"}`);
+      } catch (err: unknown) {
+        failedFiles.push(`${item.file.name}: ${(err instanceof Error ? err.message : undefined) || "Upload failed"}`);
       }
     }
 
@@ -115,8 +115,8 @@ export default function ManageGallery() {
     try {
       await deleteGalleryPhoto(id);
       toast.success("Photo deleted");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to delete photo");
+    } catch (err: unknown) {
+      toast.error((err instanceof Error ? err.message : undefined) || "Failed to delete photo");
     }
   };
 
@@ -136,7 +136,7 @@ export default function ManageGallery() {
           </Button>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {galleryImages.map((img: any) => (
+            {galleryImages.map((img) => (
               <Card
                 key={img.id}
                 className="overflow-hidden group relative bg-background border-border/60"
@@ -259,7 +259,7 @@ export default function ManageGallery() {
                 <Label>Category</Label>
                 <select
                   value={category}
-                  onChange={(e) => setCategory(e.target.value as any)}
+                  onChange={(e) => setCategory(e.target.value as Record<string, unknown>)}
                   disabled={submitting}
                   className="flex h-10 w-full sm:max-w-xs rounded-md border border-input bg-background px-3 py-2 text-sm"
                 >

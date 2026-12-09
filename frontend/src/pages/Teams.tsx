@@ -10,7 +10,7 @@ const Teams = () => {
   const [searchQuery, setSearchQuery] = useState("");
 
   const filteredTeams = teams.filter(
-    (team: any) =>
+    (team) =>
       team.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       (team.shortName && team.shortName.toLowerCase().includes(searchQuery.toLowerCase())) ||
       (team.state_name && team.state_name.toLowerCase().includes(searchQuery.toLowerCase()))
@@ -34,7 +34,7 @@ const Teams = () => {
         </div>
 
         <div className="flex flex-col gap-4">
-          {filteredTeams.map((team: any) => (
+          {filteredTeams.map((team) => (
             <TeamCard
               key={team.id}
               team={{

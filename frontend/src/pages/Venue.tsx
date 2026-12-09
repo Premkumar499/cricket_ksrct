@@ -18,7 +18,6 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { useData } from "@/context/DataContext";
-import { useAuth } from "@/context/AuthContext";
 import { resolveMediaUrl } from "@/lib/apiClient";
 
 const Venue = () => {
@@ -26,7 +25,7 @@ const Venue = () => {
   const isAdmin = false;
 
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [editForm, setEditForm] = useState<any>({});
+  const [editForm, setEditForm] = useState<Record<string, unknown>>({});
   const [uploadingVenueId, setUploadingVenueId] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -43,8 +42,8 @@ const Venue = () => {
         setEditForm(created);
       }
       toast.success("Venue created");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to add venue");
+    } catch (err: unknown) {
+      toast.error((err instanceof Error ? err.message : undefined) || "Failed to add venue");
     }
   };
 
@@ -53,12 +52,12 @@ const Venue = () => {
     try {
       await deleteVenue(id);
       toast.success("Venue deleted");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to delete venue");
+    } catch (err: unknown) {
+      toast.error((err instanceof Error ? err.message : undefined) || "Failed to delete venue");
     }
   };
 
-  const handleStartEdit = (venue: any) => {
+  const handleStartEdit = (venue) => {
     setEditingId(venue.id);
     setEditForm({
       name: venue.name,
@@ -79,8 +78,8 @@ const Venue = () => {
       });
       setEditingId(null);
       toast.success("Venue updated");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to update venue");
+    } catch (err: unknown) {
+      toast.error((err instanceof Error ? err.message : undefined) || "Failed to update venue");
     }
   };
 
@@ -96,8 +95,8 @@ const Venue = () => {
       try {
         await uploadVenuePhoto(uploadingVenueId, file);
         toast.success("Ground photo uploaded");
-      } catch (err: any) {
-        toast.error(err?.message || "Failed to upload ground photo");
+      } catch (err: unknown) {
+        toast.error((err instanceof Error ? err.message : undefined) || "Failed to upload ground photo");
       } finally {
         setUploadingVenueId(null);
       }
@@ -148,7 +147,7 @@ const Venue = () => {
         )}
 
         <div className="space-y-6">
-          {venues.map((venue: any) => {
+          {venues.map((venue) => {
             const imgSrc = resolveMediaUrl(venue.image_url || venue.image);
             const mapHref = venue.mapLink || venue.map_link;
             return (

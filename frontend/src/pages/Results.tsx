@@ -84,7 +84,7 @@ const Results = () => {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {pointsTable.map((row: any, index: number) => (
+                    {pointsTable.map((row: Record<string, unknown>, index: number) => (
                       <TableRow
                         key={row.team_id || row.teamId || index}
                         className={`${

@@ -28,7 +28,7 @@ export default function ManageTeams() {
   const [isOpen, setIsOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [currentTeam, setCurrentTeam] = useState<any>({
+  const [currentTeam, setCurrentTeam] = useState<Record<string, unknown>>({
     name: "",
     shortName: "",
     pool: "A",
@@ -69,14 +69,14 @@ export default function ManageTeams() {
       }
       setIsOpen(false);
       resetForm();
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to save team");
+    } catch (err: unknown) {
+      toast.error((err instanceof Error ? err.message : undefined) || "Failed to save team");
     } finally {
       setSubmitting(false);
     }
   };
 
-  const handleEdit = (team: any) => {
+  const handleEdit = (team) => {
     setCurrentTeam({
       ...team,
       shortName: team.shortName || team.short_name || "",
@@ -96,8 +96,8 @@ export default function ManageTeams() {
     try {
       await deleteTeam(id);
       toast.success("Team deleted");
-    } catch (err: any) {
-      toast.error(err?.message || "Cannot delete team");
+    } catch (err: unknown) {
+      toast.error((err instanceof Error ? err.message : undefined) || "Cannot delete team");
     }
   };
 
@@ -242,7 +242,7 @@ export default function ManageTeams() {
                 </TableCell>
               </TableRow>
             ) : (
-              teams.map((team: any) => (
+              teams.map((team) => (
                 <TableRow key={team.id}>
                   <TableCell>
                     {isImageUrl(team.logo_url || team.logo) ? (

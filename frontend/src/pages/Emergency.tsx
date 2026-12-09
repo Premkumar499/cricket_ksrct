@@ -1,46 +1,8 @@
 import AppLayout from "@/components/layout/AppLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { AlertTriangle, Phone, Shield, Heart, MapPin, Search, Navigation, Building2, Info, Ambulance } from "lucide-react";
+import { AlertTriangle, Phone, MapPin, Navigation, Building2, Info, Ambulance } from "lucide-react";
 
-const emergencyContacts = [
-  {
-    icon: Heart,
-    title: "Medical Emergency",
-    subtitle: "Campus Medical Center",
-    phone: "+91 98765 00010",
-    color: "bg-destructive",
-  },
-  {
-    icon: Phone,
-    title: "Ambulance",
-    subtitle: "24/7 Emergency Service",
-    phone: "+91 98765 00011",
-    color: "bg-destructive",
-  },
-  {
-    icon: Shield,
-    title: "Women Safety Officer",
-    subtitle: "Dr. S. Vasanthi",
-    phone: "+91 98765 00020",
-    color: "bg-secondary",
-  },
-  {
-    icon: Shield,
-    title: "Campus Security",
-    subtitle: "Main Gate Security",
-    phone: "+91 98765 00012",
-    color: "bg-primary",
-  },
-
-  {
-    icon: Search,
-    title: "Lost & Found",
-    subtitle: "Help Desk",
-    phone: "+91 98765 00013",
-    color: "bg-muted-foreground",
-  },
-];
 
 const localHospitals = [
   {

@@ -6,9 +6,9 @@ import { useData } from "@/context/DataContext";
 
 const Food = () => {
   const { foodSpots } = useData();
-  const officialMeals = foodSpots.filter((f: any) => f.category === "OFFICIAL_MEAL");
+  const officialMeals = foodSpots.filter((f) => f.category === "OFFICIAL_MEAL");
   const nearbyPlaces = foodSpots.filter(
-    (f: any) => !f.category || f.category === "NEARBY_RESTAURANT"
+    (f) => !f.category || f.category === "NEARBY_RESTAURANT"
   );
 
   return (
@@ -55,7 +55,7 @@ const Food = () => {
               </ul>
             </Card>
 
-            {officialMeals.map((meal: any) => (
+            {officialMeals.map((meal) => (
               <Card
                 key={meal.id || meal.name}
                 className="glass-card p-4 transition-colors"
@@ -87,7 +87,7 @@ const Food = () => {
           </TabsContent>
 
           <TabsContent value="nearby" className="space-y-3">
-            {nearbyPlaces.map((restaurant: any) => (
+            {nearbyPlaces.map((restaurant) => (
               <a
                 key={restaurant.id}
                 href={restaurant.mapLink || "https://maps.google.com"}

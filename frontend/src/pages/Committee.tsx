@@ -7,7 +7,7 @@ interface MemberProps {
   name: string;
   role: string;
   affiliation?: string;
-  icon?: any;
+  icon?: Record<string, unknown>;
   highlight?: boolean;
 }
 

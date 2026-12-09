@@ -42,8 +42,8 @@ export default function Feedback() {
       setMessage("");
       setSubmitted(true);
       toast.success("Feedback submitted to Organizing Committee!");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to submit feedback. Please try again.");
+    } catch (err: unknown) {
+      toast.error((err instanceof Error ? err.message : undefined) || "Failed to submit feedback. Please try again.");
     } finally {
       setSubmitting(false);
     }

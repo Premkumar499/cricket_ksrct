@@ -25,9 +25,9 @@ export default function ManageFeedback() {
     try {
       await deleteFeedback(id);
       toast.success("Feedback deleted");
-    } catch (err: any) {
+    } catch (err: unknown) {
       if (err?.name !== "AbortError") {
-        toast.error(err?.message || "Failed to delete feedback", { id: `feedback-del-${id}` });
+        toast.error((err instanceof Error ? err.message : undefined) || "Failed to delete feedback", { id: `feedback-del-${id}` });
       }
     } finally {
       setPendingIds((prev) => {
@@ -44,9 +44,9 @@ export default function ManageFeedback() {
     try {
       await triageFeedback(id, status);
       toast.success(`Feedback marked as ${status}`);
-    } catch (err: any) {
+    } catch (err: unknown) {
       if (err?.name !== "AbortError") {
-        toast.error(err?.message || "Failed to update status", { id: `feedback-err-${id}` });
+        toast.error((err instanceof Error ? err.message : undefined) || "Failed to update status", { id: `feedback-err-${id}` });
       }
     } finally {
       setPendingIds((prev) => {
@@ -93,7 +93,7 @@ export default function ManageFeedback() {
                   </TableCell>
                 </TableRow>
               ) : (
-                feedback.map((item: any) => (
+                feedback.map((item) => (
                   <TableRow key={item.id}>
                     <TableCell className="font-medium text-xs text-muted-foreground">
                       {new Date(item.date || item.created_at).toLocaleString()}

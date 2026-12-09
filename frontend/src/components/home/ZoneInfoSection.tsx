@@ -133,10 +133,24 @@ const ZoneInfoSection = () => {
   );
 };
 
+const HORIZONTAL_LINES = [
+  { duration: 4.2, delay: 0.3 },
+  { duration: 5.5, delay: 1.1 },
+  { duration: 3.8, delay: 0.7 },
+  { duration: 6.1, delay: 1.6 },
+  { duration: 4.9, delay: 0.2 },
+];
+
+const VERTICAL_LINES = [
+  { duration: 5.2, delay: 0.4 },
+  { duration: 4.6, delay: 1.3 },
+  { duration: 6.3, delay: 0.8 },
+];
+
 const MovingLines = () => {
   return (
     <>
-      {[...Array(5)].map((_, i) => (
+      {HORIZONTAL_LINES.map((line, i) => (
         <motion.div
           key={i}
           className="absolute h-[2px] bg-gradient-to-r from-transparent via-white/80 to-transparent w-full"
@@ -146,13 +160,13 @@ const MovingLines = () => {
           }}
           transition={{
             repeat: Infinity,
-            duration: 3 + Math.random() * 4,
+            duration: line.duration,
             ease: "linear",
-            delay: Math.random() * 2,
+            delay: line.delay,
           }}
         />
       ))}
-      {[...Array(3)].map((_, i) => (
+      {VERTICAL_LINES.map((line, i) => (
         <motion.div
           key={`v-${i}`}
           className="absolute w-[2px] bg-gradient-to-b from-transparent via-yellow-400/60 to-transparent h-full"
@@ -162,9 +176,9 @@ const MovingLines = () => {
           }}
           transition={{
             repeat: Infinity,
-            duration: 4 + Math.random() * 3,
+            duration: line.duration,
             ease: "linear",
-            delay: Math.random() * 2,
+            delay: line.delay,
           }}
         />
       ))}

@@ -28,8 +28,8 @@ export default function ManageAnnouncements() {
       setTitle("");
       setMessage("");
       toast.success("Announcement published to all users!");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to publish announcement");
+    } catch (err: unknown) {
+      toast.error((err instanceof Error ? err.message : undefined) || "Failed to publish announcement");
     } finally {
       setSubmitting(false);
     }
@@ -39,8 +39,8 @@ export default function ManageAnnouncements() {
     try {
       await deleteAnnouncement(id);
       toast.success("Announcement deleted");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to delete announcement");
+    } catch (err: unknown) {
+      toast.error((err instanceof Error ? err.message : undefined) || "Failed to delete announcement");
     }
   };
 

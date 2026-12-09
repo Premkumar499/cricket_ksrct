@@ -53,8 +53,8 @@ const FixturesView = () => {
 
   const getPoolTeams = (letter: string) => {
     const fromApi = teams
-      .filter((t: any) => t.pool === letter || t.pool === `Pool ${letter}`)
-      .map((t: any) => t.name);
+      .filter((t) => t.pool === letter || t.pool === `Pool ${letter}`)
+      .map((t) => t.name);
     if (fromApi.length > 0) return fromApi;
     return Object.entries(TEAM_POOLS)
       .filter(([, pool]) => pool === `Pool ${letter}`)

@@ -68,8 +68,8 @@ export default function ManageVenues() {
       setFormData({ name: "", address: "", description: "", mapLink: "" });
       clearSelectedFile();
       toast.success("Venue added successfully");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to add venue");
+    } catch (err: unknown) {
+      toast.error((err instanceof Error ? err.message : undefined) || "Failed to add venue");
     } finally {
       setSubmitting(false);
     }
@@ -80,8 +80,8 @@ export default function ManageVenues() {
     try {
       await deleteVenue(id);
       toast.success("Venue deleted");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to delete venue");
+    } catch (err: unknown) {
+      toast.error((err instanceof Error ? err.message : undefined) || "Failed to delete venue");
     }
   };
 
@@ -101,7 +101,7 @@ export default function ManageVenues() {
           </Button>
 
           <div className="grid gap-4">
-            {venues.map((venue: any) => (
+            {venues.map((venue) => (
               <Card key={venue.id}>
                 <CardContent className="flex items-center justify-between p-4">
                   <div>

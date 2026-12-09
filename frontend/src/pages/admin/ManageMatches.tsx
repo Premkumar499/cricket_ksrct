@@ -66,17 +66,17 @@ export default function ManageMatches() {
     setIsEditOpen(true);
   };
 
-  const formatApiError = (err: any, fallback: string) => {
+  const formatApiError = (err: Record<string, unknown>, fallback: string) => {
     const details = err?.details;
     if (Array.isArray(details) && details.length > 0) {
       return details
-        .map((d: any) => {
+        .map((d) => {
           const loc = Array.isArray(d.loc) ? d.loc.slice(1).join(".") : "";
           return loc ? `${loc}: ${d.msg}` : d.msg;
         })
         .join("; ");
     }
-    return err?.message || fallback;
+    return (err instanceof Error ? err.message : undefined) || fallback;
   };
 
   const handleCreateSubmit = async (e: React.FormEvent) => {
@@ -106,7 +106,7 @@ export default function ManageMatches() {
       });
       setIsAdding(false);
       toast.success("Match scheduled successfully");
-    } catch (err: any) {
+    } catch (err: unknown) {
       toast.error(formatApiError(err, "Failed to schedule match"));
     } finally {
       setSubmitting(false);
@@ -149,7 +149,7 @@ export default function ManageMatches() {
       );
       setIsEditOpen(false);
       setEditingMatch(null);
-    } catch (err: any) {
+    } catch (err: unknown) {
       toast.error(formatApiError(err, "Failed to update match"));
     } finally {
       setSubmitting(false);
@@ -161,8 +161,8 @@ export default function ManageMatches() {
     try {
       await deleteMatch(id);
       toast.success("Match deleted");
-    } catch (err: any) {
-      toast.error(err?.message || "Cannot delete match");
+    } catch (err: unknown) {
+      toast.error((err instanceof Error ? err.message : undefined) || "Cannot delete match");
     }
   };
 
@@ -320,7 +320,7 @@ export default function ManageMatches() {
                       <SelectValue placeholder="Select Team 1" />
                     </SelectTrigger>
                     <SelectContent>
-                      {teams.map((t: any) => (
+                      {teams.map((t) => (
                         <SelectItem key={t.id} value={t.id} disabled={t.id === formData.team2_id}>
                           {t.name}
                         </SelectItem>
@@ -338,7 +338,7 @@ export default function ManageMatches() {
                       <SelectValue placeholder="Select Team 2" />
                     </SelectTrigger>
                     <SelectContent>
-                      {teams.map((t: any) => (
+                      {teams.map((t) => (
                         <SelectItem key={t.id} value={t.id} disabled={t.id === formData.team1_id}>
                           {t.name}
                         </SelectItem>
@@ -359,7 +359,7 @@ export default function ManageMatches() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="tbd">TBD (Assign Later)</SelectItem>
-                    {venues.map((v: any) => (
+                    {venues.map((v) => (
                       <SelectItem key={v.id} value={v.id}>
                         {v.name}
                       </SelectItem>
@@ -425,7 +425,7 @@ export default function ManageMatches() {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="tbd">TBD</SelectItem>
-                      {venues.map((v: any) => (
+                      {venues.map((v) => (
                         <SelectItem key={v.id} value={v.id}>
                           {v.name}
                         </SelectItem>

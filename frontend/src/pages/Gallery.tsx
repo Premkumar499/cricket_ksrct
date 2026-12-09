@@ -37,12 +37,12 @@ const Gallery = () => {
 
           {galleryCategories.map((cat) => {
             const catImages = galleryImages.filter(
-              (img: any) => (img.category || "matches") === cat.id
+              (img) => (img.category || "matches") === cat.id
             );
             return (
               <TabsContent key={cat.id} value={cat.id}>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                  {catImages.map((img: any) => {
+                  {catImages.map((img) => {
                     const imgSrc = resolveMediaUrl(
                       img.thumbnail_url || img.image_url || img.src
                     );

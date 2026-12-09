@@ -29,10 +29,11 @@ export async function loginStaff(
     });
     setAuthTokens(res.access_token, res.refresh_token, res.user);
     return { ok: true, user: res.user };
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : undefined;
     return {
       ok: false,
-      error: err?.message || "Invalid email or password",
+      error: message || "Invalid email or password",
     };
   }
 }

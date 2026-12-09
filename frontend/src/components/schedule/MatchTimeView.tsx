@@ -7,7 +7,7 @@ import { SESSIONS } from "@/data/scheduleData";
 import { TEAM_POOLS } from "@/data/teamsData";
 import { useData } from "@/context/DataContext";
 
-const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: any[] }) => {
+const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: Record<string, unknown>[] }) => {
   const { matches: ctxMatches } = useData();
   const allMatches = scheduleMatches || ctxMatches;
 
@@ -30,11 +30,7 @@ const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: any[] }) => {
   const [selectedDate, setSelectedDate] = useState(dates[0] || "17 Dec 2026");
   const [selectedSession, setSelectedSession] = useState("Morning");
 
-  useEffect(() => {
-    if (dates.length > 0 && !dates.includes(selectedDate)) {
-      setSelectedDate(dates[0]);
-    }
-  }, [dates, selectedDate]);
+  const activeDate = dates.includes(selectedDate) ? selectedDate : (dates[0] ?? "");
 
   const matches = allMatches.filter(
     (m) => m.date === selectedDate && m.session === selectedSession

@@ -54,7 +54,7 @@ export default function AdminLayout() {
     { icon: MessageSquare, label: "Feedback", path: "/admin/feedback" },
   ];
 
-  const NavItems = () => (
+  const renderNavItems = () => (
     <nav className="flex-1 p-4 space-y-2">
       <Link to="/">
         <Button
@@ -110,7 +110,7 @@ export default function AdminLayout() {
                 </p>
               )}
             </div>
-            <NavItems />
+            {renderNavItems()}
             <div className="p-4 border-t">
               <Button variant="destructive" className="w-full gap-2" onClick={handleLogout}>
                 <LogOut className="h-4 w-4" /> Logout

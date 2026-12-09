@@ -17,6 +17,18 @@ import {
   type PointEntry,
 } from "@/data/mockData";
 import { MATCHES as STATIC_SCHEDULE_MATCHES } from "@/data/scheduleData";
+import type {
+  VenueItem,
+  AccommodationItem,
+  FoodSpotItem,
+  TransportItem,
+  ContactItem,
+  GalleryItem,
+  RuleSectionItem,
+  TouristPlaceItem,
+  QuickLinkItem,
+  FeedbackItem,
+} from "@/types/api";
 
 export interface ApiMatch extends Match {
   match_number?: number;
@@ -40,64 +52,71 @@ export interface ApiMatch extends Match {
   version?: number;
 }
 
+export interface TournamentInfo {
+  total_teams?: number;
+  states_represented?: number;
+  state_breakdown?: { state: string; count: number }[];
+  [key: string]: unknown;
+}
+
 interface DataContextType {
-  tournament: any;
-  teams: any[];
+  tournament: TournamentInfo | null;
+  teams: Team[];
   matches: ApiMatch[];
-  pointsTable: any[];
-  venues: any[];
-  accommodation: any[];
-  foodSpots: any[];
-  transport: any[];
-  contacts: any[];
-  galleryImages: any[];
+  pointsTable: PointEntry[];
+  venues: VenueItem[];
+  accommodation: AccommodationItem[];
+  foodSpots: FoodSpotItem[];
+  transport: TransportItem[];
+  contacts: ContactItem[];
+  galleryImages: GalleryItem[];
   rules: string[];
-  ruleSections: any[];
-  touristPlaces: any[];
-  quickLinks: any[];
-  feedback: any[];
+  ruleSections: RuleSectionItem[];
+  touristPlaces: TouristPlaceItem[];
+  quickLinks: QuickLinkItem[];
+  feedback: FeedbackItem[];
   isLoading: boolean;
 
   // Match mutations
-  addMatch: (match: any) => Promise<any>;
-  updateMatch: (match: any) => Promise<any>;
-  updateMatchScore: (matchId: string, payload: any) => Promise<any>;
+  addMatch: (match: Record<string, unknown>) => Promise<unknown>;
+  updateMatch: (match: Record<string, unknown>) => Promise<{ version?: number }>;
+  updateMatchScore: (matchId: string, payload: Record<string, unknown>) => Promise<{ advanced_downstream_matches?: unknown[] }>;
   deleteMatch: (id: string) => Promise<void>;
 
   // Team mutations
-  createTeam: (payload: any) => Promise<any>;
-  updateTeam: (id: string, payload: any) => Promise<any>;
+  createTeam: (payload: Record<string, unknown>) => Promise<unknown>;
+  updateTeam: (id: string, payload: Record<string, unknown>) => Promise<unknown>;
   deleteTeam: (id: string) => Promise<void>;
 
   // Venue mutations
-  createVenue: (payload: any) => Promise<any>;
-  updateVenue: (id: string, payload: any) => Promise<any>;
-  uploadVenuePhoto: (id: string, file: File) => Promise<any>;
+  createVenue: (payload: Record<string, unknown>) => Promise<{ id: string }>;
+  updateVenue: (id: string, payload: Record<string, unknown>) => Promise<unknown>;
+  uploadVenuePhoto: (id: string, file: File) => Promise<unknown>;
   deleteVenue: (id: string) => Promise<void>;
 
   // Gallery mutations
-  uploadGalleryPhoto: (file: File, caption: string, category?: string) => Promise<any>;
+  uploadGalleryPhoto: (file: File, caption: string, category?: string) => Promise<unknown>;
   deleteGalleryPhoto: (id: string) => Promise<void>;
 
   // Logistics & Content mutations
-  saveAccommodation: (payload: any, id?: string) => Promise<any>;
+  saveAccommodation: (payload: Record<string, unknown>, id?: string) => Promise<unknown>;
   deleteAccommodation: (id: string) => Promise<void>;
-  saveFoodSpot: (payload: any, id?: string) => Promise<any>;
+  saveFoodSpot: (payload: Record<string, unknown>, id?: string) => Promise<unknown>;
   deleteFoodSpot: (id: string) => Promise<void>;
-  saveTransport: (payload: any, id?: string) => Promise<any>;
+  saveTransport: (payload: Record<string, unknown>, id?: string) => Promise<unknown>;
   deleteTransport: (id: string) => Promise<void>;
-  saveRuleSection: (slug: string, items: string[], title?: string) => Promise<any>;
-  saveQuickLink: (id: string, payload: { label: string; path: string }) => Promise<any>;
+  saveRuleSection: (slug: string, items: string[], title?: string) => Promise<unknown>;
+  saveQuickLink: (id: string, payload: { label: string; path: string }) => Promise<unknown>;
 
   // Feedback mutations
-  addFeedback: (item: { name: string; role: string; message: string }) => Promise<any>;
-  triageFeedback: (id: string, status: string, admin_notes?: string) => Promise<any>;
+  addFeedback: (item: { name: string; role: string; message: string }) => Promise<unknown>;
+  triageFeedback: (id: string, status: string, admin_notes?: string) => Promise<unknown>;
   deleteFeedback: (id: string) => Promise<void>;
 }
 
 const DataContext = createContext<DataContextType | undefined>(undefined);
 
-const FALLBACK_MATCHES: ApiMatch[] = STATIC_SCHEDULE_MATCHES.map((m: any) => ({
+const FALLBACK_MATCHES: ApiMatch[] = STATIC_SCHEDULE_MATCHES.map((m) => ({
   id: String(m.id),
   matchNumber: m.id,
   match_number: m.id,
@@ -123,12 +142,12 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
 
   const tournamentQuery = useQuery({
     queryKey: ["tournament", "current"],
-    queryFn: ({ signal }) => apiRequest<any>("/tournament/current", { signal }),
+    queryFn: ({ signal }) => apiRequest<TournamentInfo>("/tournament/current", { signal }),
   });
 
   const teamsQuery = useQuery({
     queryKey: ["teams"],
-    queryFn: ({ signal }) => apiRequest<any[]>("/teams?limit=250", { signal }),
+    queryFn: ({ signal }) => apiRequest<Team[]>("/teams?limit=250", { signal }),
   });
 
   const matchesQuery = useQuery({
@@ -145,52 +164,52 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
 
   const venuesQuery = useQuery({
     queryKey: ["venues"],
-    queryFn: ({ signal }) => apiRequest<any[]>("/venues", { signal }),
+    queryFn: ({ signal }) => apiRequest<VenueItem[]>("/venues", { signal }),
   });
 
   const accQuery = useQuery({
     queryKey: ["logistics", "accommodations"],
-    queryFn: ({ signal }) => apiRequest<any[]>("/logistics/accommodations", { signal }),
+    queryFn: ({ signal }) => apiRequest<AccommodationItem[]>("/logistics/accommodations", { signal }),
   });
 
   const foodQuery = useQuery({
     queryKey: ["logistics", "food-spots"],
-    queryFn: ({ signal }) => apiRequest<any[]>("/logistics/food-spots", { signal }),
+    queryFn: ({ signal }) => apiRequest<FoodSpotItem[]>("/logistics/food-spots", { signal }),
   });
 
   const transportQuery = useQuery({
     queryKey: ["logistics", "transport"],
-    queryFn: ({ signal }) => apiRequest<any[]>("/logistics/transport", { signal }),
+    queryFn: ({ signal }) => apiRequest<TransportItem[]>("/logistics/transport", { signal }),
   });
 
   const contactsQuery = useQuery({
     queryKey: ["logistics", "contacts"],
-    queryFn: ({ signal }) => apiRequest<any[]>("/logistics/contacts", { signal }),
+    queryFn: ({ signal }) => apiRequest<Record<string, unknown>[]>("/logistics/contacts", { signal }),
   });
 
   const galleryQuery = useQuery({
     queryKey: ["gallery"],
-    queryFn: ({ signal }) => apiRequest<any[]>("/gallery?limit=100", { signal }),
+    queryFn: ({ signal }) => apiRequest<Record<string, unknown>[]>("/gallery?limit=100", { signal }),
   });
 
   const rulesQuery = useQuery({
     queryKey: ["content", "rules"],
-    queryFn: ({ signal }) => apiRequest<any[]>("/content/rules", { signal }),
+    queryFn: ({ signal }) => apiRequest<RuleSectionItem[]>("/content/rules", { signal }),
   });
 
   const quickLinksQuery = useQuery({
     queryKey: ["content", "quick-links"],
-    queryFn: ({ signal }) => apiRequest<any[]>("/content/quick-links", { signal }),
+    queryFn: ({ signal }) => apiRequest<QuickLinkItem[]>("/content/quick-links", { signal }),
   });
 
   const placesQuery = useQuery({
     queryKey: ["content", "places"],
-    queryFn: ({ signal }) => apiRequest<any[]>("/content/places", { signal }),
+    queryFn: ({ signal }) => apiRequest<Record<string, unknown>[]>("/content/places", { signal }),
   });
 
   const feedbackQuery = useQuery({
     queryKey: ["feedback"],
-    queryFn: ({ signal }) => apiRequest<any[]>("/feedback?limit=200", { signal }),
+    queryFn: ({ signal }) => apiRequest<Record<string, unknown>[]>("/feedback?limit=200", { signal }),
     enabled: isAuthenticated,
   });
 
@@ -202,19 +221,19 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
 
   // --- Match Actions ---
   const addMatchMut = useMutation({
-    mutationFn: (payload: any) => apiRequest("/matches", { method: "POST", body: payload }),
+    mutationFn: (payload) => apiRequest("/matches", { method: "POST", body: payload }),
     onSuccess: invalidateMatches,
   });
 
   const updateMatchMut = useMutation({
-    mutationFn: ({ id, payload }: { id: string; payload: any }) =>
-      apiRequest(`/matches/${id}`, { method: "PATCH", body: payload }),
+    mutationFn: ({ id, payload }: { id: string; payload: Record<string, unknown> }) =>
+      apiRequest<{ version?: number }>(`/matches/${id}`, { method: "PATCH", body: payload }),
     onSuccess: invalidateMatches,
   });
 
   const updateScoreMut = useMutation({
-    mutationFn: ({ id, payload }: { id: string; payload: any }) =>
-      apiRequest(`/matches/${id}/score`, { method: "PATCH", body: payload }),
+    mutationFn: ({ id, payload }: { id: string; payload: Record<string, unknown> }) =>
+      apiRequest<{ advanced_downstream_matches?: unknown[] }>(`/matches/${id}/score`, { method: "PATCH", body: payload }),
     onSuccess: invalidateMatches,
   });
 
@@ -230,13 +249,13 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     queryClient.invalidateQueries({ queryKey: ["standings"] });
   };
 
-  const createTeam = async (payload: any) => {
+  const createTeam = async (payload) => {
     const res = await apiRequest("/teams", { method: "POST", body: payload });
     invalidateTeams();
     return res;
   };
 
-  const updateTeam = async (id: string, payload: any) => {
+  const updateTeam = async (id: string, payload: Record<string, unknown>) => {
     const res = await apiRequest(`/teams/${id}`, { method: "PATCH", body: payload });
     invalidateTeams();
     invalidateMatches();
@@ -254,13 +273,13 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     queryClient.invalidateQueries({ queryKey: ["matches"] });
   };
 
-  const createVenue = async (payload: any) => {
-    const res = await apiRequest("/venues", { method: "POST", body: payload });
+  const createVenue = async (payload: Record<string, unknown>) => {
+    const res = await apiRequest<{ id: string }>("/venues", { method: "POST", body: payload });
     invalidateVenues();
     return res;
   };
 
-  const updateVenue = async (id: string, payload: any) => {
+  const updateVenue = async (id: string, payload: Record<string, unknown>) => {
     const res = await apiRequest(`/venues/${id}`, { method: "PATCH", body: payload });
     invalidateVenues();
     return res;
@@ -296,7 +315,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   };
 
   // --- Logistics & Content Actions ---
-  const saveAccommodation = async (payload: any, id?: string) => {
+  const saveAccommodation = async (payload: Record<string, unknown>, id?: string) => {
     const res = id
       ? await apiRequest(`/logistics/accommodations/${id}`, { method: "PATCH", body: payload })
       : await apiRequest("/logistics/accommodations", { method: "POST", body: payload });
@@ -309,7 +328,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     queryClient.invalidateQueries({ queryKey: ["logistics", "accommodations"] });
   };
 
-  const saveFoodSpot = async (payload: any, id?: string) => {
+  const saveFoodSpot = async (payload: Record<string, unknown>, id?: string) => {
     const res = id
       ? await apiRequest(`/logistics/food-spots/${id}`, { method: "PATCH", body: payload })
       : await apiRequest("/logistics/food-spots", { method: "POST", body: payload });
@@ -322,7 +341,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     queryClient.invalidateQueries({ queryKey: ["logistics", "food-spots"] });
   };
 
-  const saveTransport = async (payload: any, id?: string) => {
+  const saveTransport = async (payload: Record<string, unknown>, id?: string) => {
     const res = id
       ? await apiRequest(`/logistics/transport/${id}`, { method: "PATCH", body: payload })
       : await apiRequest("/logistics/transport", { method: "POST", body: payload });
@@ -366,11 +385,11 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   };
 
   const triageFeedback = async (id: string, status: string, admin_notes?: string) => {
-    const res = await apiRequest<any>(`/feedback/${id}`, {
+    const res = await apiRequest<Record<string, unknown>>(`/feedback/${id}`, {
       method: "PATCH",
       body: { status, admin_notes },
     });
-    queryClient.setQueryData(["feedback"], (old: any[] | undefined) =>
+    queryClient.setQueryData(["feedback"], (old: Record<string, unknown>[] | undefined) =>
       Array.isArray(old)
         ? old.map((item) => (item.id === id ? { ...item, ...res, status: res?.status ?? status } : item))
         : old
@@ -381,7 +400,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
 
   const deleteFeedback = async (id: string) => {
     await apiRequest(`/feedback/${id}`, { method: "DELETE" });
-    queryClient.setQueryData(["feedback"], (old: any[] | undefined) =>
+    queryClient.setQueryData(["feedback"], (old: Record<string, unknown>[] | undefined) =>
       Array.isArray(old) ? old.filter((item) => item.id !== id) : old
     );
     await queryClient.invalidateQueries({ queryKey: ["feedback"] });
@@ -408,7 +427,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         isLoading: matchesQuery.isLoading || teamsQuery.isLoading,
 
         addMatch: (payload) => addMatchMut.mutateAsync(payload),
-        updateMatch: (match) => updateMatchMut.mutateAsync({ id: match.id, payload: match }),
+        updateMatch: (match: Record<string, unknown>) => updateMatchMut.mutateAsync({ id: match.id, payload: match }),
         updateMatchScore: (id, payload) => updateScoreMut.mutateAsync({ id, payload }),
         deleteMatch: (id) => deleteMatchMut.mutateAsync(id),
 

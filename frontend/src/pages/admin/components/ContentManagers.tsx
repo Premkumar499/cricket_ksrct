@@ -1,3 +1,4 @@
+import type { AccommodationItem, FoodSpotItem, TransportItem } from "@/types/api";
 import { useState } from "react";
 import { useData } from "@/context/DataContext";
 import { Button } from "@/components/ui/button";
@@ -24,7 +25,7 @@ import { toast } from "sonner";
 
 export function AccommodationManager() {
   const { accommodation, saveAccommodation, deleteAccommodation } = useData();
-  const [editingItem, setEditingItem] = useState<any>(null);
+  const [editingItem, setEditingItem] = useState<AccommodationItem | null>(null);
   const [isOpen, setIsOpen] = useState(false);
 
   const [name, setName] = useState("");
@@ -32,7 +33,7 @@ export function AccommodationManager() {
   const [address, setAddress] = useState("");
   const [contact, setContact] = useState("");
 
-  const handleEdit = (item: any) => {
+  const handleEdit = (item) => {
     setEditingItem(item);
     setName(item.name);
     setType(item.type);
@@ -65,8 +66,8 @@ export function AccommodationManager() {
       );
       toast.success(editingItem ? "Updated successfully" : "Added successfully");
       setIsOpen(false);
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to save accommodation");
+    } catch (err: unknown) {
+      toast.error((err instanceof Error ? err.message : undefined) || "Failed to save accommodation");
     }
   };
 
@@ -75,8 +76,8 @@ export function AccommodationManager() {
     try {
       await deleteAccommodation(id);
       toast.success("Deleted");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to delete");
+    } catch (err: unknown) {
+      toast.error((err instanceof Error ? err.message : undefined) || "Failed to delete");
     }
   };
 
@@ -98,7 +99,7 @@ export function AccommodationManager() {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {accommodation.map((item: any) => (
+          {accommodation.map((item) => (
             <TableRow key={item.id}>
               <TableCell className="font-medium">{item.name}</TableCell>
               <TableCell>{item.type}</TableCell>
@@ -159,7 +160,7 @@ export function AccommodationManager() {
 
 export function FoodManager() {
   const { foodSpots, saveFoodSpot, deleteFoodSpot } = useData();
-  const [editingItem, setEditingItem] = useState<any>(null);
+  const [editingItem, setEditingItem] = useState<FoodSpotItem | null>(null);
   const [isOpen, setIsOpen] = useState(false);
 
   const [name, setName] = useState("");
@@ -167,7 +168,7 @@ export function FoodManager() {
   const [distance, setDistance] = useState("");
   const [mapLink, setMapLink] = useState("");
 
-  const handleEdit = (item: any) => {
+  const handleEdit = (item) => {
     setEditingItem(item);
     setName(item.name);
     setCuisine(item.cuisine);
@@ -202,8 +203,8 @@ export function FoodManager() {
       );
       setIsOpen(false);
       toast.success("Saved");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to save food spot");
+    } catch (err: unknown) {
+      toast.error((err instanceof Error ? err.message : undefined) || "Failed to save food spot");
     }
   };
 
@@ -211,8 +212,8 @@ export function FoodManager() {
     try {
       await deleteFoodSpot(id);
       toast.success("Deleted");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to delete");
+    } catch (err: unknown) {
+      toast.error((err instanceof Error ? err.message : undefined) || "Failed to delete");
     }
   };
 
@@ -234,7 +235,7 @@ export function FoodManager() {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {foodSpots.map((item: any) => (
+          {foodSpots.map((item) => (
             <TableRow key={item.id}>
               <TableCell className="font-medium">{item.name}</TableCell>
               <TableCell>{item.cuisine}</TableCell>
@@ -291,14 +292,14 @@ export function FoodManager() {
 
 export function TransportManager() {
   const { transport, saveTransport, deleteTransport } = useData();
-  const [editingItem, setEditingItem] = useState<any>(null);
+  const [editingItem, setEditingItem] = useState<TransportItem | null>(null);
   const [isOpen, setIsOpen] = useState(false);
 
   const [route, setRoute] = useState("");
   const [mode, setMode] = useState("");
   const [contact, setContact] = useState("");
 
-  const handleEdit = (item: any) => {
+  const handleEdit = (item) => {
     setEditingItem(item);
     setRoute(item.route || item.title);
     setMode(item.mode);
@@ -328,8 +329,8 @@ export function TransportManager() {
       );
       setIsOpen(false);
       toast.success("Saved");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to save transport");
+    } catch (err: unknown) {
+      toast.error((err instanceof Error ? err.message : undefined) || "Failed to save transport");
     }
   };
 
@@ -351,7 +352,7 @@ export function TransportManager() {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {transport.map((item: any) => (
+          {transport.map((item) => (
             <TableRow key={item.id}>
               <TableCell className="font-medium">{item.route || item.title}</TableCell>
               <TableCell>{item.mode}</TableCell>

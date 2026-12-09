@@ -24,9 +24,8 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { useData } from "@/context/DataContext";
-import { useAuth } from "@/context/AuthContext";
 
-const ICON_MAP: Record<string, any> = {
+const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   BookOpen,
   Home,
   Bus,
@@ -57,7 +56,7 @@ const Rules = () => {
 
   const sections = ruleSections.length > 0 ? ruleSections : FALLBACK_RULES;
 
-  const handleStartEdit = (section: any) => {
+  const handleStartEdit = (section) => {
     setEditingId(section.id);
     setEditContent((section.items || []).join("\n"));
   };
@@ -72,8 +71,8 @@ const Rules = () => {
       await saveRuleSection(editingId, items);
       setEditingId(null);
       toast.success("Rules section updated");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to update rules");
+    } catch (err: unknown) {
+      toast.error((err instanceof Error ? err.message : undefined) || "Failed to update rules");
     }
   };
 
@@ -93,7 +92,7 @@ const Rules = () => {
         </Card>
 
         <Accordion type="single" collapsible className="w-full space-y-3">
-          {sections.map((section: any) => {
+          {sections.map((section) => {
             const IconComp = ICON_MAP[section.icon_name] || BookOpen;
             return (
               <AccordionItem
