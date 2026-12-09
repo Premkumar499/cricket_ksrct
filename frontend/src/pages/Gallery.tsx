@@ -57,6 +57,12 @@ const Gallery = () => {
                               src={imgSrc}
                               alt={img.caption}
                               loading="lazy"
+                              onError={(e) => {
+                                const target = e.currentTarget;
+                                if (!target.src.includes("placeholder.svg")) {
+                                  target.src = "/placeholder.svg";
+                                }
+                              }}
                               className="w-full h-full object-cover transition-transform duration-500"
                             />
                           ) : (
@@ -78,7 +84,7 @@ const Gallery = () => {
                 {catImages.length === 0 && (
                   <div className="text-center py-12">
                     <Image className="h-12 w-12 text-muted-foreground/30 mx-auto mb-4" />
-                    <p className="text-muted-foreground">No photos available in this category yet</p>
+                    <p className="text-muted-foreground">No photos available yet</p>
                   </div>
                 )}
               </TabsContent>

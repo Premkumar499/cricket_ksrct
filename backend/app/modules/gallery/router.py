@@ -67,7 +67,7 @@ async def list_gallery(
         }
 
     cached = await cache.get_or_set_json(cache_key, 120, _load)
-    return respond_with_etag(request, cached["items"], pagination=cached["pagination"], max_age=30)
+    return respond_with_etag(request, cached["items"], pagination=cached["pagination"], max_age=0)
 
 
 @router.post("", status_code=status.HTTP_201_CREATED)

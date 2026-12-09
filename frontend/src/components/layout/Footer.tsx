@@ -7,7 +7,7 @@ const Footer = () => {
       {/* Background Image Overlay */}
       <div className="absolute inset-0 opacity-10">
         <img 
-          src="/images/footer_bg.webp" 
+          src="/images/footer_bg.png" 
           alt="Background" 
           loading="lazy"
           decoding="async"

@@ -354,12 +354,7 @@ export const CONTACTS = [
     }
 ];
 
-export const GALLERY_IMAGES = [
-    { id: 'g1', src: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800&q=80', caption: 'Opening Ceremony' },
-    { id: 'g2', src: 'https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?w=800&q=80', caption: 'Match Day 1' },
-    { id: 'g3', src: 'https://images.unsplash.com/photo-1593341646782-e0b495cffd32?w=800&q=80', caption: 'Prize Distribution' },
-    { id: 'g4', src: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=800&q=80', caption: 'Team Captains' },
-];
+export const GALLERY_IMAGES: { id: string; src: string; caption: string; category?: string }[] = [];
 
 export const RULES = [
     'All matches will be played as per ICC T20 rules.',

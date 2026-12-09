@@ -477,7 +477,7 @@ async def seed_all(session: AsyncSession) -> dict[str, int]:
                 )
             )
 
-    # 13. Initial Announcements & Gallery Defaults
+    # 13. Initial Announcements
     if not await session.scalar(select(Announcement.id).limit(1)):
         session.add_all(
             [
@@ -495,15 +495,6 @@ async def seed_all(session: AsyncSession) -> dict[str, int]:
                     is_pinned=False,
                     is_published=True,
                 ),
-            ]
-        )
-
-    if not await session.scalar(select(GalleryItem.id).limit(1)):
-        session.add_all(
-            [
-                GalleryItem(category="opening", caption="Opening Ceremony & March Past", image_url="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800&q=80", thumbnail_url="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=400&q=80", display_order=1),
-                GalleryItem(category="matches", caption="Match Day Action", image_url="https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?w=800&q=80", thumbnail_url="https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?w=400&q=80", display_order=1),
-                GalleryItem(category="awards", caption="Championship Trophy Presentation", image_url="https://images.unsplash.com/photo-1593341646782-e0b495cffd32?w=800&q=80", thumbnail_url="https://images.unsplash.com/photo-1593341646782-e0b495cffd32?w=400&q=80", display_order=1),
             ]
         )
 
