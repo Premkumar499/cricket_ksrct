@@ -1,14 +1,6 @@
 name: CD — Deploy to Production VPS
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "backend/**"
-      - "frontend/**"
-      - "nginx/**"
-      - "docker-compose.yml"
-      - ".github/workflows/deploy.yml"
   workflow_dispatch:
     inputs:
       skip_tests:

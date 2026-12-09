@@ -1,6 +1,8 @@
 from collections.abc import AsyncGenerator
-import pytest_asyncio
+
 import httpx
+import pytest_asyncio
+
 from app.core.config import get_settings
 from app.main import create_app
 

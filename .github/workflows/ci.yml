@@ -1,6 +1,7 @@
 name: CI — Backend Tests & Lint
 
 on:
+  workflow_call:
   push:
     branches: [main, develop]
     paths:

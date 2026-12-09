@@ -1,8 +1,10 @@
 import asyncio
 from decimal import Decimal
 from io import BytesIO
-from PIL import Image
+
 import pytest
+from PIL import Image
+
 from app.core.exceptions import AppError, ValidationDomainError
 from app.integrations.cache import CacheService
 from app.integrations.storage import _sanitize_and_encode_webp

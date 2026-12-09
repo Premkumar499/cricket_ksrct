@@ -1,7 +1,8 @@
-from io import BytesIO
 import uuid
-from PIL import Image
+from io import BytesIO
+
 import httpx
+from PIL import Image
 
 
 async def test_health_and_correlation_headers(client: httpx.AsyncClient):
