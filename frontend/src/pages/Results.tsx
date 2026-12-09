@@ -35,23 +35,23 @@ const Results = () => {
 
   return (
     <AppLayout>
-      <div className="p-4 space-y-4">
+      <div className="p-4 pb-8 space-y-4">
         <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
           <Trophy className="h-6 w-6 text-primary" />
           Results & Standings
         </h1>
 
         <Tabs defaultValue="results" className="w-full">
-          <TabsList className="w-full grid grid-cols-2 mb-6 h-auto p-1 bg-secondary/5 border border-border/40 backdrop-blur-sm rounded-xl">
+          <TabsList className="relative z-10 w-full grid grid-cols-2 mb-6 h-auto p-1 bg-secondary/5 border border-border/40 backdrop-blur-sm rounded-xl">
             <TabsTrigger
               value="results"
-              className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground py-2.5 rounded-lg font-semibold transition-all"
+              className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground py-2.5 rounded-lg font-semibold"
             >
               Match Results ({resultMatches.length})
             </TabsTrigger>
             <TabsTrigger
               value="points"
-              className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground py-2.5 rounded-lg font-semibold transition-all"
+              className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground py-2.5 rounded-lg font-semibold"
             >
               Standings & NRR
             </TabsTrigger>
@@ -67,8 +67,8 @@ const Results = () => {
             )}
           </TabsContent>
 
-          <TabsContent value="points">
-            <Card className="glass-card overflow-hidden">
+          <TabsContent value="points" className="mt-4">
+            <Card className="bg-card/80 backdrop-blur-lg border border-border/50 shadow-sm overflow-hidden">
               <div className="overflow-x-auto">
                 <Table>
                   <TableHeader>

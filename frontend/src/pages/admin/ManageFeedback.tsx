@@ -11,12 +11,32 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MessageSquare, CheckCircle2 } from "lucide-react";
+import { MessageSquare, CheckCircle2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 export default function ManageFeedback() {
-  const { feedback, triageFeedback } = useData();
+  const { feedback, triageFeedback, deleteFeedback } = useData();
   const [pendingIds, setPendingIds] = useState<Set<string>>(new Set());
+
+  const handleDelete = async (id: string) => {
+    if (pendingIds.has(id)) return;
+    if (!confirm("Are you sure you want to delete this feedback?")) return;
+    setPendingIds((prev) => new Set(prev).add(id));
+    try {
+      await deleteFeedback(id);
+      toast.success("Feedback deleted");
+    } catch (err: any) {
+      if (err?.name !== "AbortError") {
+        toast.error(err?.message || "Failed to delete feedback", { id: `feedback-del-${id}` });
+      }
+    } finally {
+      setPendingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+    }
+  };
 
   const handleStatus = async (id: string, status: string) => {
     if (pendingIds.has(id)) return;
@@ -89,26 +109,39 @@ export default function ManageFeedback() {
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right">
-                      {item.status !== "RESOLVED" ? (
+                      <div className="flex items-center justify-end gap-1.5">
+                        {item.status !== "RESOLVED" ? (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            disabled={pendingIds.has(item.id)}
+                            onClick={() => handleStatus(item.id, "RESOLVED")}
+                          >
+                            <CheckCircle2 className="h-3.5 w-3.5 mr-1" />
+                            {pendingIds.has(item.id) ? "Updating..." : "Resolve"}
+                          </Button>
+                        ) : (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            disabled={pendingIds.has(item.id)}
+                            onClick={() => handleStatus(item.id, "NEW")}
+                          >
+                            {pendingIds.has(item.id) ? "Updating..." : "Unresolve"}
+                          </Button>
+                        )}
                         <Button
-                          variant="outline"
-                          size="sm"
+                          variant="destructive"
+                          size="icon"
+                          className="h-8 w-8"
                           disabled={pendingIds.has(item.id)}
-                          onClick={() => handleStatus(item.id, "RESOLVED")}
+                          onClick={() => handleDelete(item.id)}
+                          aria-label="Delete feedback"
+                          title="Delete feedback"
                         >
-                          <CheckCircle2 className="h-3.5 w-3.5 mr-1" />
-                          {pendingIds.has(item.id) ? "Updating..." : "Resolve"}
+                          <Trash2 className="h-3.5 w-3.5" />
                         </Button>
-                      ) : (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          disabled={pendingIds.has(item.id)}
-                          onClick={() => handleStatus(item.id, "NEW")}
-                        >
-                          {pendingIds.has(item.id) ? "Updating..." : "Unresolve"}
-                        </Button>
-                      )}
+                      </div>
                     </TableCell>
                   </TableRow>
                 ))

@@ -100,12 +100,6 @@ const Schedule = () => {
                 </button>
               </div>
             )}
-            {isAuthenticated && (
-              <Button onClick={() => navigate("/admin/matches")} className="gap-2 shrink-0 h-10">
-                <Edit2 className="h-4 w-4" />
-                <span className="hidden sm:inline">Manage Matches</span>
-              </Button>
-            )}
           </div>
         </div>
 
@@ -136,89 +130,89 @@ const Schedule = () => {
               <p className="text-center text-muted-foreground py-10">No matches found</p>
             ) : (
               filteredMatches.map((match) => {
-              const mNum = match.matchNumber || match.match_number;
-              const t1Pool = match.team1_pool || (match.team1 ? TEAM_POOLS[match.team1] : null);
-              const t2Pool = match.team2_pool || (match.team2 ? TEAM_POOLS[match.team2] : null);
-              return (
-                <div
-                  key={match.id}
-                  className="block relative overflow-hidden rounded-xl glass-card border border-border/50 shadow-sm transition-all duration-300 group"
-                >
-                  <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
-                  <div className="p-4 flex flex-col gap-4">
-                    <div className="flex justify-between items-center text-xs text-muted-foreground">
-                      <div className="flex items-center gap-2">
-                        <span className="font-bold text-primary">
-                          MATCH {mNum}
-                          {match.stage ? ` (${match.stage})` : ""}
-                        </span>
-                        {match.status === "live" && (
-                          <Badge variant="destructive" className="animate-pulse text-[10px]">
-                            LIVE
-                          </Badge>
-                        )}
-                        {match.status === "completed" && (
-                          <Badge variant="secondary" className="text-[10px]">
-                            Completed
-                          </Badge>
-                        )}
+                const mNum = match.matchNumber || match.match_number;
+                const t1Pool = match.team1_pool || (match.team1 ? TEAM_POOLS[match.team1] : null);
+                const t2Pool = match.team2_pool || (match.team2 ? TEAM_POOLS[match.team2] : null);
+                return (
+                  <div
+                    key={match.id}
+                    className="block relative overflow-hidden rounded-xl glass-card border border-border/50 shadow-sm transition-all duration-300 group"
+                  >
+                    <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
+                    <div className="p-4 flex flex-col gap-4">
+                      <div className="flex justify-between items-center text-xs text-muted-foreground">
+                        <div className="flex items-center gap-2">
+                          <span className="font-bold text-primary">
+                            MATCH {mNum}
+                            {match.stage ? ` (${match.stage})` : ""}
+                          </span>
+                          {match.status === "live" && (
+                            <Badge variant="destructive" className="animate-pulse text-[10px]">
+                              LIVE
+                            </Badge>
+                          )}
+                          {match.status === "completed" && (
+                            <Badge variant="secondary" className="text-[10px]">
+                              Completed
+                            </Badge>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span>{match.date}</span>
+                          <span>•</span>
+                          <span>{match.venue}</span>
+                        </div>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <span>{match.date}</span>
-                        <span>•</span>
-                        <span>{match.venue}</span>
-                      </div>
-                    </div>
 
-                    <div className="flex flex-col gap-3">
-                      <div className="flex justify-between items-center">
-                        <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-lg shadow-inner">
-                            🏏
+                      <div className="flex flex-col gap-3">
+                        <div className="flex justify-between items-center">
+                          <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-lg shadow-inner">
+                              🏏
+                            </div>
+                            <span className="font-bold text-foreground">
+                              {match.team1}
+                              {t1Pool && (
+                                <span className="text-muted-foreground font-normal text-xs ml-1">
+                                  ({t1Pool})
+                                </span>
+                              )}
+                            </span>
                           </div>
-                          <span className="font-bold text-foreground">
-                            {match.team1}
-                            {t1Pool && (
-                              <span className="text-muted-foreground font-normal text-xs ml-1">
-                                ({t1Pool})
-                              </span>
-                            )}
+                          <span className="font-mono font-bold text-primary">
+                            {match.team1Score || "-"}
                           </span>
                         </div>
-                        <span className="font-mono font-bold text-primary">
-                          {match.team1Score || "-"}
-                        </span>
-                      </div>
 
-                      <div className="flex justify-between items-center">
-                        <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-lg shadow-inner">
-                            🏏
+                        <div className="flex justify-between items-center">
+                          <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-lg shadow-inner">
+                              🏏
+                            </div>
+                            <span className="font-bold text-foreground">
+                              {match.team2}
+                              {t2Pool && (
+                                <span className="text-muted-foreground font-normal text-xs ml-1">
+                                  ({t2Pool})
+                                </span>
+                              )}
+                            </span>
                           </div>
-                          <span className="font-bold text-foreground">
-                            {match.team2}
-                            {t2Pool && (
-                              <span className="text-muted-foreground font-normal text-xs ml-1">
-                                ({t2Pool})
-                              </span>
-                            )}
+                          <span className="font-mono font-bold text-primary">
+                            {match.team2Score || "-"}
                           </span>
                         </div>
-                        <span className="font-mono font-bold text-primary">
-                          {match.team2Score || "-"}
-                        </span>
-                      </div>
 
-                      {match.result && (
-                        <p className="text-xs font-semibold text-secondary pt-1 border-t border-border/40">
-                          🏆 {match.result}
-                        </p>
-                      )}
+                        {match.result && (
+                          <p className="text-xs font-semibold text-secondary pt-1 border-t border-border/40">
+                            🏆 {match.result}
+                          </p>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
-            })
+                );
+              })
             )}
           </TabsContent>
 

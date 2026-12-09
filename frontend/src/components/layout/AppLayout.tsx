@@ -15,10 +15,10 @@ import { PremiumBackground } from "./PremiumBackground";
 
 const AppLayout = ({ children, hideHeader = false, hideNav = false, hideGlobalBackground = false, fullWidth = false }: AppLayoutProps) => {
   return (
-    <div className="min-h-screen relative">
+    <div className={`min-h-[100dvh] flex flex-col relative ${!hideNav ? "pb-16" : ""}`}>
       {!hideGlobalBackground && <PremiumBackground />}
       {!hideHeader && <Header />}
-      <main className={`${!hideNav ? "pb-20" : ""} ${fullWidth ? "md:mx-4 md:w-auto" : "mx-auto w-full max-w-7xl"}`}>
+      <main className={`flex-auto shrink-0 w-full ${fullWidth ? "md:mx-4 md:w-auto" : "mx-auto max-w-7xl"}`}>
         {children}
       </main>
       <Footer />

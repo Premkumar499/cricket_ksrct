@@ -92,6 +92,7 @@ interface DataContextType {
   // Feedback mutations
   addFeedback: (item: { name: string; role: string; message: string }) => Promise<any>;
   triageFeedback: (id: string, status: string, admin_notes?: string) => Promise<any>;
+  deleteFeedback: (id: string) => Promise<void>;
 }
 
 const DataContext = createContext<DataContextType | undefined>(undefined);
@@ -378,6 +379,14 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     return res;
   };
 
+  const deleteFeedback = async (id: string) => {
+    await apiRequest(`/feedback/${id}`, { method: "DELETE" });
+    queryClient.setQueryData(["feedback"], (old: any[] | undefined) =>
+      Array.isArray(old) ? old.filter((item) => item.id !== id) : old
+    );
+    await queryClient.invalidateQueries({ queryKey: ["feedback"] });
+  };
+
   return (
     <DataContext.Provider
       value={{
@@ -426,6 +435,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
 
         addFeedback,
         triageFeedback,
+        deleteFeedback,
       }}
     >
       {children}

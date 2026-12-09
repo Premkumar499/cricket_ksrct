@@ -66,9 +66,34 @@ export default function ManageMatches() {
     setIsEditOpen(true);
   };
 
+  const formatApiError = (err: any, fallback: string) => {
+    const details = err?.details;
+    if (Array.isArray(details) && details.length > 0) {
+      return details
+        .map((d: any) => {
+          const loc = Array.isArray(d.loc) ? d.loc.slice(1).join(".") : "";
+          return loc ? `${loc}: ${d.msg}` : d.msg;
+        })
+        .join("; ");
+    }
+    return err?.message || fallback;
+  };
+
   const handleCreateSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
+    if (!formData.match_number || formData.match_number < 1 || formData.match_number > 999) {
+      toast.error("Match number must be between 1 and 999");
+      return;
+    }
+    if (!formData.scheduled_date) {
+      toast.error("Please select a match date");
+      return;
+    }
+    if (formData.team1_id && formData.team2_id && formData.team1_id === formData.team2_id) {
+      toast.error("Team 1 and Team 2 cannot be the same team");
+      return;
+    }
     setSubmitting(true);
     try {
       await addMatch({
@@ -82,7 +107,7 @@ export default function ManageMatches() {
       setIsAdding(false);
       toast.success("Match scheduled successfully");
     } catch (err: any) {
-      toast.error(err?.message || "Failed to schedule match");
+      toast.error(formatApiError(err, "Failed to schedule match"));
     } finally {
       setSubmitting(false);
     }
@@ -125,7 +150,7 @@ export default function ManageMatches() {
       setIsEditOpen(false);
       setEditingMatch(null);
     } catch (err: any) {
-      toast.error(err?.message || "Failed to update match");
+      toast.error(formatApiError(err, "Failed to update match"));
     } finally {
       setSubmitting(false);
     }
@@ -296,7 +321,7 @@ export default function ManageMatches() {
                     </SelectTrigger>
                     <SelectContent>
                       {teams.map((t: any) => (
-                        <SelectItem key={t.id} value={t.id}>
+                        <SelectItem key={t.id} value={t.id} disabled={t.id === formData.team2_id}>
                           {t.name}
                         </SelectItem>
                       ))}
@@ -314,7 +339,7 @@ export default function ManageMatches() {
                     </SelectTrigger>
                     <SelectContent>
                       {teams.map((t: any) => (
-                        <SelectItem key={t.id} value={t.id}>
+                        <SelectItem key={t.id} value={t.id} disabled={t.id === formData.team1_id}>
                           {t.name}
                         </SelectItem>
                       ))}

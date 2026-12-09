@@ -1,41 +1,72 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useData } from "@/context/DataContext";
-import { ArrowLeft, Plus, Trash2, MapPin } from "lucide-react";
+import { ArrowLeft, Plus, Trash2, MapPin, Upload, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { apiRequest } from "@/lib/apiClient";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function ManageVenues() {
   const { venues, createVenue, deleteVenue } = useData();
+  const queryClient = useQueryClient();
   const navigate = useNavigate();
   const [isAdding, setIsAdding] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [formData, setFormData] = useState({
     name: "",
     address: "",
     description: "",
-    image: "",
     mapLink: "",
   });
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      toast.error("Please upload a JPG, PNG, or WebP image");
+      return;
+    }
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setSelectedFile(file);
+    setPreviewUrl(URL.createObjectURL(file));
+  };
+
+  const clearSelectedFile = () => {
+    setSelectedFile(null);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
     setSubmitting(true);
     try {
-      await createVenue({
+      const created = await createVenue({
         name: formData.name,
         address: formData.address,
         description: formData.description || null,
-        image_url: formData.image || null,
+        image_url: null,
         map_link: formData.mapLink || "https://maps.google.com",
       });
+      if (selectedFile && created?.id) {
+        const fd = new FormData();
+        fd.append("file", selectedFile);
+        await apiRequest(`/venues/${created.id}/image`, { method: "POST", formData: fd });
+        await queryClient.invalidateQueries({ queryKey: ["venues"] });
+      }
       setIsAdding(false);
-      setFormData({ name: "", address: "", description: "", image: "", mapLink: "" });
+      setFormData({ name: "", address: "", description: "", mapLink: "" });
+      clearSelectedFile();
       toast.success("Venue added successfully");
     } catch (err: any) {
       toast.error(err?.message || "Failed to add venue");
@@ -124,11 +155,38 @@ export default function ManageVenues() {
                 />
               </div>
               <div className="space-y-2">
-                <Label>Image URL (Optional)</Label>
-                <Input
-                  value={formData.image}
-                  onChange={(e) => setFormData({ ...formData, image: e.target.value })}
+                <Label>Venue Image (Optional)</Label>
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  className="hidden"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={handleFileSelect}
                 />
+                {previewUrl ? (
+                  <div className="relative inline-block">
+                    <img src={previewUrl} alt="Venue preview" className="h-32 w-48 object-cover rounded-lg border" />
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      size="icon"
+                      className="absolute -top-2 -right-2 h-6 w-6 rounded-full"
+                      onClick={clearSelectedFile}
+                    >
+                      <X className="h-3 w-3" />
+                    </Button>
+                  </div>
+                ) : (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full justify-start gap-2"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    <Upload className="h-4 w-4" />
+                    Upload Venue Image (JPG, PNG, WebP)
+                  </Button>
+                )}
               </div>
               <div className="space-y-2">
                 <Label>Map Link (Optional)</Label>

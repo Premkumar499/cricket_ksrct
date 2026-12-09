@@ -3,7 +3,7 @@ import { Facebook, Twitter, Instagram, Youtube, Mail, Phone, MapPin } from "luci
 
 const Footer = () => {
   return (
-    <footer className="relative bg-blue-900 text-white pt-16 pb-8 overflow-hidden">
+    <footer className="relative shrink-0 bg-blue-900 text-white pt-16 pb-8 overflow-hidden">
       {/* Background Image Overlay */}
       <div className="absolute inset-0 opacity-10">
         <img 

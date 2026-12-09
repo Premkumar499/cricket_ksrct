@@ -140,3 +140,25 @@ async def triage_feedback(
     await db.commit()
     await db.refresh(fb)
     return envelope(_serialize_fb(fb))
+
+
+@router.delete("/{feedback_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_feedback(
+    feedback_id: uuid.UUID,
+    actor: User = Depends(require_roles("TOURNAMENT_ADMIN", "SUPER_ADMIN")),
+    db: AsyncSession = Depends(get_db),
+) -> None:
+    fb = await db.scalar(select(FeedbackSubmission).where(FeedbackSubmission.id == feedback_id))
+    if fb is None:
+        raise NotFoundError("Feedback item not found")
+
+    add_audit_log(
+        db,
+        action="FEEDBACK_DELETED",
+        entity_type="feedback_submission",
+        entity_id=str(fb.id),
+        actor_user_id=actor.id,
+        before_state={"submitter_name": fb.submitter_name, "status": fb.status},
+    )
+    await db.delete(fb)
+    await db.commit()

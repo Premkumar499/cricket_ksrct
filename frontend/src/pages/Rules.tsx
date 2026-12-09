@@ -51,7 +51,7 @@ const FALLBACK_RULES = [
 
 const Rules = () => {
   const { ruleSections, saveRuleSection } = useData();
-  const { isAuthenticated: isAdmin } = useAuth();
+  const isAdmin = false;
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editContent, setEditContent] = useState<string>("");
 

@@ -85,7 +85,8 @@ const App = () => {
               "noopener,noreferrer"
             ),
         },
-        duration: 10000,
+        duration: 8000,
+        position: "top-right",
       });
     }, 2000);
 

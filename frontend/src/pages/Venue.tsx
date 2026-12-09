@@ -23,7 +23,7 @@ import { resolveMediaUrl } from "@/lib/apiClient";
 
 const Venue = () => {
   const { venues, createVenue, updateVenue, uploadVenuePhoto, deleteVenue } = useData();
-  const { isAuthenticated: isAdmin } = useAuth();
+  const isAdmin = false;
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editForm, setEditForm] = useState<any>({});
