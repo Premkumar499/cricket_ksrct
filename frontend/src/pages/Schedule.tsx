@@ -1,3 +1,4 @@
+import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -5,24 +6,102 @@ import { useData } from "@/context/DataContext";
 import FixturesView from "@/components/schedule/FixturesView";
 import MatchTimeView from "@/components/schedule/MatchTimeView";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/context/AuthContext";
-import { Edit2 } from "lucide-react";
+import { Edit2, Search, X } from "lucide-react";
 import { TEAM_POOLS } from "@/data/teamsData";
 
 const Schedule = () => {
   const { matches } = useData();
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredMatches = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return matches;
+    return matches.filter((m) => {
+      const mNum = String(m.matchNumber ?? m.match_number ?? m.id ?? "");
+      const t1 = (m.team1 || "").toLowerCase();
+      const t2 = (m.team2 || "").toLowerCase();
+      const p1 = (m.team1_pool || (m.team1 ? TEAM_POOLS[m.team1] : "") || "").toLowerCase();
+      const p2 = (m.team2_pool || (m.team2 ? TEAM_POOLS[m.team2] : "") || "").toLowerCase();
+      return (
+        t1.includes(q) ||
+        t2.includes(q) ||
+        mNum.includes(q) ||
+        `match ${mNum}`.includes(q) ||
+        `#${mNum}`.includes(q) ||
+        p1.includes(q) ||
+        p2.includes(q)
+      );
+    });
+  }, [matches, searchQuery]);
 
   return (
     <AppLayout>
       <div className="p-4 space-y-4 pb-20">
-        <div className="flex justify-between items-center gap-2">
-          <h1 className="text-2xl font-bold text-foreground">Match Schedule</h1>
-          <div className="flex gap-2 items-center">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <h1 className="text-2xl font-bold text-foreground">Match Schedule</h1>
+            {!searchOpen && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setSearchOpen(true)}
+                aria-label="Search matches"
+                className="sm:hidden rounded-full border-primary/25 bg-white/80 text-primary hover:bg-primary/10 hover:text-primary shadow-sm gap-1.5 px-3"
+              >
+                <Search className="h-4 w-4" />
+                <span className="text-xs font-medium">Search</span>
+              </Button>
+            )}
+          </div>
+
+          <div className="flex gap-2 items-center sm:justify-end">
+            {!searchOpen ? (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setSearchOpen(true)}
+                aria-label="Search matches"
+                className="hidden sm:inline-flex rounded-full border-primary/25 bg-white/80 text-primary hover:bg-primary/10 hover:text-primary shadow-sm gap-1.5 h-10 px-4"
+              >
+                <Search className="h-4 w-4" />
+                <span className="text-sm font-medium">Search</span>
+              </Button>
+            ) : (
+              <div className="relative flex-1 sm:w-72 sm:flex-initial">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-primary/70 pointer-events-none" />
+                <Input
+                  autoFocus
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="University, match #, or pool..."
+                  className="pl-9 pr-9 h-10 rounded-full bg-white/95 border-primary/30 shadow-sm focus-visible:ring-primary/40 text-sm"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (searchQuery) {
+                      setSearchQuery("");
+                    } else {
+                      setSearchOpen(false);
+                    }
+                  }}
+                  aria-label={searchQuery ? "Clear search" : "Close search"}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
             {isAuthenticated && (
-              <Button onClick={() => navigate("/admin/matches")} className="gap-2">
+              <Button onClick={() => navigate("/admin/matches")} className="gap-2 shrink-0 h-10">
                 <Edit2 className="h-4 w-4" />
                 <span className="hidden sm:inline">Manage Matches</span>
               </Button>
@@ -53,7 +132,10 @@ const Schedule = () => {
           </TabsList>
 
           <TabsContent value="upcoming" className="space-y-4">
-            {matches.map((match) => {
+            {filteredMatches.length === 0 ? (
+              <p className="text-center text-muted-foreground py-10">No matches found</p>
+            ) : (
+              filteredMatches.map((match) => {
               const mNum = match.matchNumber || match.match_number;
               const t1Pool = match.team1_pool || (match.team1 ? TEAM_POOLS[match.team1] : null);
               const t2Pool = match.team2_pool || (match.team2 ? TEAM_POOLS[match.team2] : null);
@@ -136,11 +218,12 @@ const Schedule = () => {
                   </div>
                 </div>
               );
-            })}
+            })
+            )}
           </TabsContent>
 
           <TabsContent value="match-time" className="space-y-3">
-            <MatchTimeView scheduleMatches={matches} />
+            <MatchTimeView scheduleMatches={filteredMatches} />
           </TabsContent>
 
           <TabsContent value="pools">
