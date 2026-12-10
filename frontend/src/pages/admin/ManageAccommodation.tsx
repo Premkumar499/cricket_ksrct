@@ -29,12 +29,12 @@ export default function ManageAccommodation() {
   const [form, setForm] = useState({
     name: "",
     type: "Participants Accommodation",
-    address: "K.S. Rangasamy College of Technology Campus",
+    address: "",
     distance: "",
     checkIn: "12:00 PM",
     checkOut: "11:00 AM",
     contact: "",
-    image: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&q=80&w=800",
+    image: "",
     mapQuery: "K.S. Rangasamy College of Technology, Tiruchengode",
   });
 
@@ -48,12 +48,12 @@ export default function ManageAccommodation() {
     setForm({
       name: "",
       type: "Participants Accommodation",
-      address: "K.S. Rangasamy College of Technology Campus",
+      address: "",
       distance: "",
       checkIn: "12:00 PM",
       checkOut: "11:00 AM",
       contact: "",
-      image: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&q=80&w=800",
+      image: "",
       mapQuery: "K.S. Rangasamy College of Technology, Tiruchengode",
     });
     setIsFormOpen(true);
@@ -104,18 +104,18 @@ export default function ManageAccommodation() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" onClick={() => navigate("/admin/dashboard")}>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <Button variant="ghost" size="icon" className="shrink-0" onClick={() => navigate("/admin/dashboard")}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
-          <h1 className="text-2xl font-bold flex items-center gap-2">
-            <Building className="h-6 w-6 text-primary" />
-            Manage Accommodation ({items.length})
+          <h1 className="text-xl sm:text-2xl font-bold flex items-center gap-2 truncate">
+            <Building className="h-5 w-5 sm:h-6 sm:w-6 text-primary shrink-0" />
+            <span className="truncate">Manage Accommodation ({items.length})</span>
           </h1>
         </div>
         {!isFormOpen && (
-          <Button onClick={openAdd} className="gap-2">
+          <Button onClick={openAdd} className="gap-2 w-full sm:w-auto shrink-0">
             <Plus className="h-4 w-4" />
             Add Accommodation
           </Button>
