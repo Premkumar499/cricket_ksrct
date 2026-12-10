@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/table";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { useData, type ApiMatch } from "@/context/DataContext";
+import { useData, type ApiMatch } from "@/context/data-context";
 
 const MatchCell = ({ match, className }: { match?: ApiMatch; className?: string }) => {
   const isClickable = Boolean(match);

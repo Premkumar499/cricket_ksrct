@@ -2,7 +2,7 @@ import { useState } from "react";
 import { DeleteConfirmModal } from "@/components/ui/delete-confirm-modal";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { useData, type ApiMatch } from "@/context/DataContext";
+import { useData, type ApiMatch } from "@/context/data-context";
 import { ArrowLeft, Plus, Search, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Input } from "@/components/ui/input";
@@ -24,6 +24,8 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export default function ManageMatches() {
   const { matches, teams, venues, addMatch, deleteMatch, updateMatch, updateMatchScore } =
     useData();
@@ -36,18 +38,23 @@ export default function ManageMatches() {
   const [editingMatch, setEditingMatch] = useState<ApiMatch | null>(null);
   const [isEditOpen, setIsEditOpen] = useState(false);
 
+  const nextMatchNumber =
+    matches.reduce((max, m) => (m.matchNumber > max ? m.matchNumber : max), 0) + 1;
+
   const [formData, setFormData] = useState({
     team1_id: "",
     team2_id: "",
     scheduled_date: "2026-12-17",
     session: "FN",
     venue_id: "",
-    match_number: matches.length + 1,
+    match_number: nextMatchNumber,
   });
 
   const [scoreForm, setScoreForm] = useState({
     status: "upcoming",
     venue_id: "",
+    team1_id: "tbd",
+    team2_id: "tbd",
     winner_team_id: "none",
     player_of_match: "",
     result_summary: "",
@@ -60,6 +67,8 @@ export default function ManageMatches() {
     setScoreForm({
       status: match.status || "upcoming",
       venue_id: match.venue_id || "tbd",
+      team1_id: match.team1_id || "tbd",
+      team2_id: match.team2_id || "tbd",
       winner_team_id: match.winner_team_id || "none",
       player_of_match: match.playerOfMatch || "",
       result_summary: match.result || match.result_summary || "",
@@ -69,8 +78,11 @@ export default function ManageMatches() {
     setIsEditOpen(true);
   };
 
-  const formatApiError = (err: Record<string, unknown>, fallback: string) => {
-    const details = err?.details;
+  const formatApiError = (err: unknown, fallback: string) => {
+    const details =
+      typeof err === "object" && err !== null && "details" in err
+        ? (err as { details?: Array<{ loc?: unknown[]; msg?: string }> }).details
+        : undefined;
     if (Array.isArray(details) && details.length > 0) {
       return details
         .map((d) => {
@@ -118,14 +130,33 @@ export default function ManageMatches() {
 
   const handleSaveScoreAndVenue = async () => {
     if (!editingMatch || submitting) return;
+    if (!UUID_RE.test(editingMatch.id)) {
+      toast.error("Cannot update match: live backend match data is not loaded (invalid match UUID).");
+      return;
+    }
     setSubmitting(true);
     try {
       let currentVersion = editingMatch.version;
       const desiredVenueId = scoreForm.venue_id === "tbd" ? null : scoreForm.venue_id || null;
-      if (desiredVenueId !== (editingMatch.venue_id || null)) {
+      const desiredTeam1Id = scoreForm.team1_id === "tbd" ? null : scoreForm.team1_id || null;
+      const desiredTeam2Id = scoreForm.team2_id === "tbd" ? null : scoreForm.team2_id || null;
+      if (desiredTeam1Id && desiredTeam2Id && desiredTeam1Id === desiredTeam2Id) {
+        toast.error("Team 1 and Team 2 cannot be the same team");
+        setSubmitting(false);
+        return;
+      }
+
+      const scheduleChanged =
+        desiredVenueId !== (editingMatch.venue_id || null) ||
+        desiredTeam1Id !== (editingMatch.team1_id || null) ||
+        desiredTeam2Id !== (editingMatch.team2_id || null);
+
+      if (scheduleChanged) {
         const updatedSchedule = await updateMatch({
           id: editingMatch.id,
           venue_id: desiredVenueId,
+          team1_id: desiredTeam1Id,
+          team2_id: desiredTeam2Id,
           version: currentVersion,
         });
         currentVersion = updatedSchedule?.version ?? currentVersion;
@@ -445,6 +476,47 @@ export default function ManageMatches() {
                 </div>
               </div>
 
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label>Team 1</Label>
+                  <Select
+                    value={scoreForm.team1_id}
+                    onValueChange={(val) => setScoreForm({ ...scoreForm, team1_id: val })}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="tbd">TBD</SelectItem>
+                      {teams.map((t) => (
+                        <SelectItem key={t.id} value={t.id}>
+                          {t.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label>Team 2</Label>
+                  <Select
+                    value={scoreForm.team2_id}
+                    onValueChange={(val) => setScoreForm({ ...scoreForm, team2_id: val })}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="tbd">TBD</SelectItem>
+                      {teams.map((t) => (
+                        <SelectItem key={t.id} value={t.id}>
+                          {t.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
               <div className="space-y-2">
                 <Label>Match Winner (Auto-advances Knockout Bracket on Completed)</Label>
                 <Select
@@ -457,10 +529,14 @@ export default function ManageMatches() {
                   <SelectContent>
                     <SelectItem value="none">Pending / Draw / No Result</SelectItem>
                     {editingMatch.team1_id && (
-                      <SelectItem value={editingMatch.team1_id}>{editingMatch.team1}</SelectItem>
+                      <SelectItem value={editingMatch.team1_id}>
+                        {editingMatch.team1 || editingMatch.teamA}
+                      </SelectItem>
                     )}
                     {editingMatch.team2_id && (
-                      <SelectItem value={editingMatch.team2_id}>{editingMatch.team2}</SelectItem>
+                      <SelectItem value={editingMatch.team2_id}>
+                        {editingMatch.team2 || editingMatch.teamB}
+                      </SelectItem>
                     )}
                   </SelectContent>
                 </Select>

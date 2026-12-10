@@ -2,7 +2,7 @@ import AppLayout from "@/components/layout/AppLayout";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Image, Camera } from "lucide-react";
-import { useData } from "@/context/DataContext";
+import { useData } from "@/context/data-context";
 import { resolveMediaUrl } from "@/lib/apiClient";
 
 const galleryCategories = [

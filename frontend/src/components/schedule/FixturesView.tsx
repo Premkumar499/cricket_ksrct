@@ -2,7 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileText } from "lucide-react";
 import { TEAM_POOLS } from "@/data/teamsData";
-import { useData } from "@/context/DataContext";
+import { useData } from "@/context/data-context";
 import {
   Accordion,
   AccordionContent,

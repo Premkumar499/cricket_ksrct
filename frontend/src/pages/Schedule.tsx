@@ -1,14 +1,12 @@
 import { useState, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useData } from "@/context/DataContext";
+import { useData } from "@/context/data-context";
 import FixturesView from "@/components/schedule/FixturesView";
 import MatchTimeView from "@/components/schedule/MatchTimeView";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { useAuth } from "@/context/AuthContext";
 import { Search, X } from "lucide-react";
 import { TEAM_POOLS } from "@/data/teamsData";
 

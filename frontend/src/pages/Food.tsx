@@ -2,9 +2,10 @@ import AppLayout from "@/components/layout/AppLayout";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Utensils, Clock, MapPin, Leaf, AlertCircle, Navigation } from "lucide-react";
-import { useData } from "@/context/DataContext";
+import { useData } from "@/context/data-context";
+import type { FoodSpotItem } from "@/types/api";
 
-const DEFAULT_OFFICIAL_MEALS = [
+const DEFAULT_OFFICIAL_MEALS: FoodSpotItem[] = [
   {
     id: "meal-breakfast",
     meal: "Breakfast",

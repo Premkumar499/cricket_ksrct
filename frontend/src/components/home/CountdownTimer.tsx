@@ -9,32 +9,31 @@ interface TimeLeft {
   seconds: number;
 }
 
-const CountdownTimer = () => {
-  const targetDate = new Date("2026-12-17T08:00:00");
-  
-  const calculateTimeLeft = (): TimeLeft => {
-    const difference = targetDate.getTime() - new Date().getTime();
-    
-    if (difference > 0) {
-      return {
-        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-        minutes: Math.floor((difference / 1000 / 60) % 60),
-        seconds: Math.floor((difference / 1000) % 60),
-      };
-    }
-    return { days: 0, hours: 0, minutes: 0, seconds: 0 };
-  };
+function getTimeLeft(targetTime: number): TimeLeft {
+  const difference = targetTime - new Date().getTime();
+  if (difference > 0) {
+    return {
+      days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+      hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+      minutes: Math.floor((difference / 1000 / 60) % 60),
+      seconds: Math.floor((difference / 1000) % 60),
+    };
+  }
+  return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+}
 
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>(calculateTimeLeft());
+const CountdownTimer = () => {
+  const targetTime = new Date("2026-12-17T08:00:00").getTime();
+
+  const [timeLeft, setTimeLeft] = useState<TimeLeft>(() => getTimeLeft(targetTime));
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft());
+      setTimeLeft(getTimeLeft(targetTime));
     }, 1000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [targetTime]);
 
   const timeUnits = [
     { label: "Days", value: timeLeft.days },

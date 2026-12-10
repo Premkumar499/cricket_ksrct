@@ -16,17 +16,15 @@ import {
   Image as ImageIcon,
 } from "lucide-react";
 import { Toaster } from "@/components/ui/toaster";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/context/auth-context";
 
 export default function AdminLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, isAuthenticated, isInitializing, logout } = useAuth();
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [location.pathname]);
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const mobileOpen = openPath === location.pathname;
+  const setMobileOpen = (open: boolean) => setOpenPath(open ? location.pathname : null);
 
   useEffect(() => {
     if (!isInitializing && !isAuthenticated) {

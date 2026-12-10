@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useData } from "@/context/DataContext";
+import { useData } from "@/context/data-context";
 import {
   Table,
   TableBody,
@@ -36,7 +36,7 @@ export default function ManageFeedback() {
       await deleteFeedback(id);
       toast.success("Feedback deleted");
     } catch (err: unknown) {
-      if (err?.name !== "AbortError") {
+      if (!(err instanceof Error && err.name === "AbortError")) {
         toast.error((err instanceof Error ? err.message : undefined) || "Failed to delete feedback", { id: `feedback-del-${id}` });
       }
     } finally {
@@ -55,7 +55,7 @@ export default function ManageFeedback() {
       await triageFeedback(id, status);
       toast.success(`Feedback marked as ${status}`);
     } catch (err: unknown) {
-      if (err?.name !== "AbortError") {
+      if (!(err instanceof Error && err.name === "AbortError")) {
         toast.error((err instanceof Error ? err.message : undefined) || "Failed to update status", { id: `feedback-err-${id}` });
       }
     } finally {
@@ -106,7 +106,7 @@ export default function ManageFeedback() {
                 feedback.map((item) => (
                   <TableRow key={item.id}>
                     <TableCell className="font-medium text-xs text-muted-foreground">
-                      {new Date(item.date || item.created_at).toLocaleString()}
+                      {item.created_at ? new Date(item.created_at).toLocaleString() : "—"}
                     </TableCell>
                     <TableCell className="font-medium">{item.name}</TableCell>
                     <TableCell>

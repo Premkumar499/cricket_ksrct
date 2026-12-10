@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users, Megaphone, Trophy, MapPin, MessageSquare, Image as ImageIcon } from "lucide-react";
-import { useData } from "@/context/DataContext";
+import { useData } from "@/context/data-context";
 
 export default function AdminDashboard() {
   const { teams = [], matches = [], venues = [], galleryImages = [], feedback = [] } = useData();

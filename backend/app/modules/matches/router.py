@@ -1,3 +1,4 @@
+import logging
 import uuid
 from datetime import date, time
 from decimal import Decimal
@@ -23,7 +24,41 @@ from app.modules.tournaments.models import Tournament
 from app.modules.users.models import User
 from app.utils.etag import envelope, respond_with_etag
 
+logger = logging.getLogger(__name__)
 router = APIRouter(tags=["Matches & Standings"])
+
+
+def _raise_match_integrity_error(exc: IntegrityError, match_number: int | None = None) -> None:
+    """Map PostgreSQL/SQLite IntegrityError constraints to truthful domain errors."""
+    orig = exc.orig
+    constraint_name = getattr(orig, "constraint_name", None) or ""
+    err_text = str(orig) if orig else str(exc)
+    logger.warning("Match integrity error (constraint=%s): %s", constraint_name or "unknown", err_text)
+
+    if constraint_name == "uq_matches_active_venue_slot" or "uq_matches_active_venue_slot" in err_text:
+        raise ConflictError(
+            "VENUE_SLOT_OCCUPIED",
+            "Selected venue is already booked for another active match on this date and session.",
+        ) from exc
+    if constraint_name == "uq_matches_tournament_number" or "uq_matches_tournament_number" in err_text:
+        msg = (
+            f"Match #{match_number} already exists in this tournament."
+            if match_number is not None
+            else "A match with this number already exists in this tournament."
+        )
+        raise ConflictError("DUPLICATE_MATCH", msg) from exc
+    if "venue_id" in constraint_name or "matches_venue_id_fkey" in err_text:
+        raise NotFoundError("Referenced venue was not found.") from exc
+    if (
+        "team1_id" in constraint_name
+        or "team2_id" in constraint_name
+        or "matches_team1_id_fkey" in err_text
+        or "matches_team2_id_fkey" in err_text
+    ):
+        raise NotFoundError("Referenced team was not found.") from exc
+    if "tournament_id" in constraint_name or "matches_tournament_id_fkey" in err_text:
+        raise NotFoundError("Referenced tournament was not found.") from exc
+    raise ValidationDomainError("Match could not be saved due to a database constraint.") from exc
 
 # ---------------------------------------------------------------------------
 # Pydantic schemas
@@ -48,10 +83,6 @@ class MatchCreateInput(BaseModel):
 class MatchAdminUpdateInput(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    stage: str | None = Field(default=None, max_length=16)
-    scheduled_date: date | None = None
-    session: str | None = Field(default=None, pattern="^(FN|AN|Morning|Afternoon)$")
-    scheduled_time: time | None = None
     overs_per_side: int | None = Field(default=None, ge=5, le=50)
     venue_id: uuid.UUID | None = None
     team1_id: uuid.UUID | None = None
@@ -311,16 +342,7 @@ async def create_match(
         await db.flush()
     except IntegrityError as exc:
         await db.rollback()
-        err_text = str(exc.orig) if exc.orig else str(exc)
-        if "uq_matches_active_venue_slot" in err_text:
-            raise ConflictError(
-                "VENUE_SLOT_OCCUPIED",
-                "Selected venue is already booked for another active match on this date and session.",
-            ) from exc
-        raise ConflictError(
-            "DUPLICATE_MATCH",
-            f"Match #{payload.match_number} already exists in this tournament.",
-        ) from exc
+        _raise_match_integrity_error(exc, match_number=payload.match_number)
 
     add_audit_log(
         db,
@@ -364,14 +386,6 @@ async def update_match_schedule(
             details={"expected_version": payload.version, "current_version": m.version},
         )
 
-    if payload.stage is not None:
-        m.stage = payload.stage.upper()
-    if payload.scheduled_date is not None:
-        m.scheduled_date = payload.scheduled_date
-    if payload.session is not None:
-        m.session = _norm_session(payload.session)
-    if "scheduled_time" in payload.model_fields_set:
-        m.scheduled_time = payload.scheduled_time
     if payload.overs_per_side is not None:
         m.overs_per_side = payload.overs_per_side
     if "venue_id" in payload.model_fields_set:
@@ -409,10 +423,7 @@ async def update_match_schedule(
         ) from exc
     except IntegrityError as exc:
         await db.rollback()
-        raise ConflictError(
-            "VENUE_SLOT_OCCUPIED",
-            "Selected venue is already assigned to another active match on this date and session.",
-        ) from exc
+        _raise_match_integrity_error(exc, match_number=m.match_number)
 
     # Re-fetch with relationships after commit — lazy="select" won't auto-load them.
     m = await db.scalar(

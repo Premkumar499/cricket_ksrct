@@ -1,7 +1,7 @@
 import AppLayout from "@/components/layout/AppLayout";
 import { Trophy } from "lucide-react";
 import MatchCard from "@/components/matches/MatchCard";
-import { useData } from "@/context/DataContext";
+import { useData } from "@/context/data-context";
 
 const Results = () => {
   const { matches } = useData();

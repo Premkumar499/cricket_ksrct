@@ -23,7 +23,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { useData } from "@/context/DataContext";
+import { useData } from "@/context/data-context";
+import type { RuleSectionItem } from "@/types/api";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   BookOpen,
@@ -36,7 +37,7 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Users,
 };
 
-const FALLBACK_RULES = [
+const FALLBACK_RULES: RuleSectionItem[] = [
   {
     id: "general",
     icon_name: "BookOpen",
@@ -104,8 +105,8 @@ const Rules = () => {
 
   const sections = ruleSections.length > 0 ? ruleSections : FALLBACK_RULES;
 
-  const handleStartEdit = (section) => {
-    setEditingId(section.id);
+  const handleStartEdit = (section: RuleSectionItem) => {
+    setEditingId(section.id ?? section.slug ?? null);
     setEditContent((section.items || []).join("\n"));
   };
 
@@ -141,11 +142,12 @@ const Rules = () => {
 
         <Accordion type="single" collapsible className="w-full space-y-3">
           {sections.map((section) => {
-            const IconComp = ICON_MAP[section.icon_name] || BookOpen;
+            const IconComp = (section.icon_name ? ICON_MAP[section.icon_name] : undefined) || BookOpen;
+            const sectionKey = section.id ?? section.slug ?? section.title;
             return (
               <AccordionItem
-                key={section.id}
-                value={section.id}
+                key={sectionKey}
+                value={sectionKey}
                 className="glass-card border border-border/50 rounded-xl overflow-hidden shadow-sm"
               >
                 <div className="flex items-center justify-between pr-4 transition-colors">

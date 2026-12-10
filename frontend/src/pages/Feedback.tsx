@@ -13,7 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
-import { useData } from "@/context/DataContext";
+import { useData } from "@/context/data-context";
 import { Send, CheckCircle2 } from "lucide-react";
 
 export default function Feedback() {

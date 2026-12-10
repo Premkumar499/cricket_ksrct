@@ -3,7 +3,7 @@ import TeamCard from "@/components/teams/TeamCard";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 import { useState } from "react";
-import { useData } from "@/context/DataContext";
+import { useData } from "@/context/data-context";
 
 const Teams = () => {
   const { teams } = useData();

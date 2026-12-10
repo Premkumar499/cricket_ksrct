@@ -1,13 +1,13 @@
 import { motion } from "framer-motion";
 import AppLayout from "@/components/layout/AppLayout";
-import { User, Award, Shield, BookOpen, Star, Crown } from "lucide-react";
+import { User, Award, Shield, BookOpen, Star, Crown, type LucideIcon } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
 interface MemberProps {
   name: string;
   role: string;
   affiliation?: string;
-  icon?: Record<string, unknown>;
+  icon?: LucideIcon;
   highlight?: boolean;
 }
 

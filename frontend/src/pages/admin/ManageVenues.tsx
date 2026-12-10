@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { DeleteConfirmModal } from "@/components/ui/delete-confirm-modal";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { useData } from "@/context/DataContext";
+import { useData } from "@/context/data-context";
 import { ArrowLeft, Plus, Trash2, MapPin, Upload, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Input } from "@/components/ui/input";

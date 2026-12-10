@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   getCachedAuthUser,
   subscribeAuthChanges,
@@ -6,16 +6,7 @@ import {
   type ApiUser,
 } from "@/lib/apiClient";
 import { clearAdminSession, loginStaff } from "@/lib/adminAuth";
-
-interface AuthContextValue {
-  user: ApiUser | null;
-  isAuthenticated: boolean;
-  isInitializing: boolean;
-  login: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
-  logout: () => Promise<void>;
-}
-
-const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+import { AuthContext } from "./auth-context";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<ApiUser | null>(() => getCachedAuthUser());
@@ -59,12 +50,4 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) {
-    throw new Error("useAuth must be used within an AuthProvider");
-  }
-  return ctx;
 }

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import MatchScheduleTable from "@/components/schedule/MatchScheduleTable";
 import { SESSIONS } from "@/data/scheduleData";
 import { TEAM_POOLS } from "@/data/teamsData";
-import { useData, type ApiMatch } from "@/context/DataContext";
+import { useData, type ApiMatch } from "@/context/data-context";
 
 const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: ApiMatch[] }) => {
   const { matches: ctxMatches } = useData();
@@ -30,8 +30,6 @@ const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: ApiMatch[] }) =>
   const [selectedDate, setSelectedDate] = useState(dates[0] || "17 Dec 2026");
   const [selectedSession, setSelectedSession] = useState("Morning");
 
-  const activeDate = dates.includes(selectedDate) ? selectedDate : (dates[0] ?? "");
-
   const matches = allMatches.filter(
     (m) => m.date === selectedDate && m.session === selectedSession
   );
@@ -45,7 +43,7 @@ const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: ApiMatch[] }) =>
 
       if (targetMatch) {
         setSelectedDate(targetMatch.date);
-        setSelectedSession(targetMatch.session);
+        setSelectedSession(targetMatch.session ?? "Morning");
 
         setTimeout(() => {
           const element = document.getElementById(`match-card-${matchId}`);
@@ -125,8 +123,8 @@ const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: ApiMatch[] }) =>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {matches.map((match) => {
             const mNum = match.matchNumber ?? match.id;
-            const t1 = resolveTeamName(match.team1);
-            const t2 = resolveTeamName(match.team2);
+            const t1 = resolveTeamName(match.team1 ?? match.teamA);
+            const t2 = resolveTeamName(match.team2 ?? match.teamB);
             const p1 = match.team1_pool || TEAM_POOLS[t1];
             const p2 = match.team2_pool || TEAM_POOLS[t2];
             return (

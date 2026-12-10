@@ -1,7 +1,8 @@
-import React, { createContext, useContext } from "react";
+import React from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/apiClient";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth } from "@/context/auth-context";
+import { DataContext, type ApiMatch, type TournamentInfo } from "@/context/data-context";
 import { useTournamentLiveStream } from "@/hooks/useTournamentLiveStream";
 import {
   TEAMS,
@@ -13,7 +14,6 @@ import {
   GALLERY_IMAGES,
   RULES,
   type Team,
-  type Match,
   type PointEntry,
 } from "@/data/mockData";
 import { MATCHES as STATIC_SCHEDULE_MATCHES } from "@/data/scheduleData";
@@ -29,92 +29,6 @@ import type {
   QuickLinkItem,
   FeedbackItem,
 } from "@/types/api";
-
-export interface ApiMatch extends Match {
-  match_number?: number;
-  stage?: string | null;
-  scheduled_date?: string;
-  session?: string;
-  session_code?: string;
-  overs_per_side?: number;
-  venue_id?: string | null;
-  team1_id?: string | null;
-  team2_id?: string | null;
-  team1?: string;
-  team2?: string;
-  team1_pool?: string | null;
-  team2_pool?: string | null;
-  team1Score?: string | null;
-  team2Score?: string | null;
-  winner?: string | null;
-  winner_team_id?: string | null;
-  result_summary?: string | null;
-  version?: number;
-}
-
-export interface TournamentInfo {
-  total_teams?: number;
-  states_represented?: number;
-  state_breakdown?: { state: string; count: number }[];
-  [key: string]: unknown;
-}
-
-interface DataContextType {
-  tournament: TournamentInfo | null;
-  teams: Team[];
-  matches: ApiMatch[];
-  pointsTable: PointEntry[];
-  venues: VenueItem[];
-  accommodation: AccommodationItem[];
-  foodSpots: FoodSpotItem[];
-  transport: TransportItem[];
-  contacts: ContactItem[];
-  galleryImages: GalleryItem[];
-  rules: string[];
-  ruleSections: RuleSectionItem[];
-  touristPlaces: TouristPlaceItem[];
-  quickLinks: QuickLinkItem[];
-  feedback: FeedbackItem[];
-  isLoading: boolean;
-
-  // Match mutations
-  addMatch: (match: Record<string, unknown>) => Promise<unknown>;
-  updateMatch: (match: Record<string, unknown>) => Promise<{ version?: number }>;
-  updateMatchScore: (matchId: string, payload: Record<string, unknown>) => Promise<{ advanced_downstream_matches?: unknown[] }>;
-  deleteMatch: (id: string) => Promise<void>;
-
-  // Team mutations
-  createTeam: (payload: Record<string, unknown>) => Promise<unknown>;
-  updateTeam: (id: string, payload: Record<string, unknown>) => Promise<unknown>;
-  deleteTeam: (id: string) => Promise<void>;
-
-  // Venue mutations
-  createVenue: (payload: Record<string, unknown>) => Promise<{ id: string }>;
-  updateVenue: (id: string, payload: Record<string, unknown>) => Promise<unknown>;
-  uploadVenuePhoto: (id: string, file: File) => Promise<unknown>;
-  deleteVenue: (id: string) => Promise<void>;
-
-  // Gallery mutations
-  uploadGalleryPhoto: (file: File, caption: string, category?: string) => Promise<unknown>;
-  deleteGalleryPhoto: (id: string) => Promise<void>;
-
-  // Logistics & Content mutations
-  saveAccommodation: (payload: Record<string, unknown>, id?: string) => Promise<unknown>;
-  deleteAccommodation: (id: string) => Promise<void>;
-  saveFoodSpot: (payload: Record<string, unknown>, id?: string) => Promise<unknown>;
-  deleteFoodSpot: (id: string) => Promise<void>;
-  saveTransport: (payload: Record<string, unknown>, id?: string) => Promise<unknown>;
-  deleteTransport: (id: string) => Promise<void>;
-  saveRuleSection: (slug: string, items: string[], title?: string) => Promise<unknown>;
-  saveQuickLink: (id: string, payload: { label: string; path: string }) => Promise<unknown>;
-
-  // Feedback mutations
-  addFeedback: (item: { name: string; role: string; message: string }) => Promise<unknown>;
-  triageFeedback: (id: string, status: string, admin_notes?: string) => Promise<unknown>;
-  deleteFeedback: (id: string) => Promise<void>;
-}
-
-const DataContext = createContext<DataContextType | undefined>(undefined);
 
 const FALLBACK_MATCHES: ApiMatch[] = STATIC_SCHEDULE_MATCHES.map((m) => ({
   id: String(m.id),
@@ -184,12 +98,12 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
 
   const contactsQuery = useQuery({
     queryKey: ["logistics", "contacts"],
-    queryFn: ({ signal }) => apiRequest<Record<string, unknown>[]>("/logistics/contacts", { signal }),
+    queryFn: ({ signal }) => apiRequest<ContactItem[]>("/logistics/contacts", { signal }),
   });
 
   const galleryQuery = useQuery({
     queryKey: ["gallery"],
-    queryFn: ({ signal }) => apiRequest<Record<string, unknown>[]>("/gallery?limit=100", { signal }),
+    queryFn: ({ signal }) => apiRequest<GalleryItem[]>("/gallery?limit=100", { signal }),
   });
 
   const rulesQuery = useQuery({
@@ -204,12 +118,12 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
 
   const placesQuery = useQuery({
     queryKey: ["content", "places"],
-    queryFn: ({ signal }) => apiRequest<Record<string, unknown>[]>("/content/places", { signal }),
+    queryFn: ({ signal }) => apiRequest<TouristPlaceItem[]>("/content/places", { signal }),
   });
 
   const feedbackQuery = useQuery({
     queryKey: ["feedback"],
-    queryFn: ({ signal }) => apiRequest<Record<string, unknown>[]>("/feedback?limit=200", { signal }),
+    queryFn: ({ signal }) => apiRequest<FeedbackItem[]>("/feedback?limit=200", { signal }),
     enabled: isAuthenticated,
   });
 
@@ -221,7 +135,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
 
   // --- Match Actions ---
   const addMatchMut = useMutation({
-    mutationFn: (payload) => apiRequest("/matches", { method: "POST", body: payload }),
+    mutationFn: (payload: Record<string, unknown>) => apiRequest("/matches", { method: "POST", body: payload }),
     onSuccess: invalidateMatches,
   });
 
@@ -249,7 +163,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     queryClient.invalidateQueries({ queryKey: ["standings"] });
   };
 
-  const createTeam = async (payload) => {
+  const createTeam = async (payload: Record<string, unknown>) => {
     const res = await apiRequest("/teams", { method: "POST", body: payload });
     invalidateTeams();
     return res;
@@ -385,11 +299,11 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   };
 
   const triageFeedback = async (id: string, status: string, admin_notes?: string) => {
-    const res = await apiRequest<Record<string, unknown>>(`/feedback/${id}`, {
+    const res = await apiRequest<Partial<FeedbackItem>>(`/feedback/${id}`, {
       method: "PATCH",
       body: { status, admin_notes },
     });
-    queryClient.setQueryData(["feedback"], (old: Record<string, unknown>[] | undefined) =>
+    queryClient.setQueryData<FeedbackItem[]>(["feedback"], (old) =>
       Array.isArray(old)
         ? old.map((item) => (item.id === id ? { ...item, ...res, status: res?.status ?? status } : item))
         : old
@@ -400,7 +314,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
 
   const deleteFeedback = async (id: string) => {
     await apiRequest(`/feedback/${id}`, { method: "DELETE" });
-    queryClient.setQueryData(["feedback"], (old: Record<string, unknown>[] | undefined) =>
+    queryClient.setQueryData<FeedbackItem[]>(["feedback"], (old) =>
       Array.isArray(old) ? old.filter((item) => item.id !== id) : old
     );
     await queryClient.invalidateQueries({ queryKey: ["feedback"] });
@@ -417,7 +331,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         accommodation: accQuery.data ?? ACCOMMODATION,
         foodSpots: foodQuery.data ?? FOOD_SPOTS,
         transport: transportQuery.data ?? TRANSPORT,
-        contacts: contactsQuery.data ?? CONTACTS,
+        contacts: contactsQuery.data ?? CONTACTS.flatMap((g) => g.members.map((m) => ({ ...m, category: g.category }))),
         galleryImages: galleryQuery.data ?? GALLERY_IMAGES,
         rules: RULES,
         ruleSections: rulesQuery.data ?? [],
@@ -427,7 +341,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         isLoading: matchesQuery.isLoading || teamsQuery.isLoading,
 
         addMatch: (payload) => addMatchMut.mutateAsync(payload),
-        updateMatch: (match: Record<string, unknown>) => updateMatchMut.mutateAsync({ id: match.id, payload: match }),
+        updateMatch: ({ id, ...payload }) => updateMatchMut.mutateAsync({ id, payload }),
         updateMatchScore: (id, payload) => updateScoreMut.mutateAsync({ id, payload }),
         deleteMatch: (id) => deleteMatchMut.mutateAsync(id),
 
@@ -460,12 +374,4 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
       {children}
     </DataContext.Provider>
   );
-}
-
-export function useData() {
-  const context = useContext(DataContext);
-  if (context === undefined) {
-    throw new Error("useData must be used within a DataProvider");
-  }
-  return context;
 }

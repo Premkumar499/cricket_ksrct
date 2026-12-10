@@ -1,7 +1,7 @@
 import type { AccommodationItem, FoodSpotItem, TransportItem } from "@/types/api";
 import { useState } from "react";
 import { DeleteConfirmModal } from "@/components/ui/delete-confirm-modal";
-import { useData } from "@/context/DataContext";
+import { useData } from "@/context/data-context";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -34,12 +34,12 @@ export function AccommodationManager() {
   const [address, setAddress] = useState("");
   const [contact, setContact] = useState("");
 
-  const handleEdit = (item) => {
+  const handleEdit = (item: AccommodationItem) => {
     setEditingItem(item);
     setName(item.name);
-    setType(item.type);
-    setAddress(item.address);
-    setContact(item.contact);
+    setType(item.type || "");
+    setAddress(item.address || "");
+    setContact(item.contact || "");
     setIsOpen(true);
   };
 
@@ -189,11 +189,11 @@ export function FoodManager() {
   const [distance, setDistance] = useState("");
   const [mapLink, setMapLink] = useState("");
 
-  const handleEdit = (item) => {
+  const handleEdit = (item: FoodSpotItem) => {
     setEditingItem(item);
-    setName(item.name);
-    setCuisine(item.cuisine);
-    setDistance(item.distance);
+    setName(item.name || "");
+    setCuisine(item.cuisine || "");
+    setDistance(item.distance || "");
     setMapLink(item.mapLink || "");
     setIsOpen(true);
   };
@@ -322,11 +322,11 @@ export function TransportManager() {
   const [mode, setMode] = useState("");
   const [contact, setContact] = useState("");
 
-  const handleEdit = (item) => {
+  const handleEdit = (item: TransportItem) => {
     setEditingItem(item);
-    setRoute(item.route || item.title);
-    setMode(item.mode);
-    setContact(item.contact);
+    setRoute(item.route || item.title || "");
+    setMode(item.mode || "");
+    setContact(item.contact || "");
     setIsOpen(true);
   };
 

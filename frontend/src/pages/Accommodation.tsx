@@ -2,7 +2,8 @@ import AppLayout from "@/components/layout/AppLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Building, MapPin, Clock, Phone, Navigation, Info } from "lucide-react";
-import { useData } from "@/context/DataContext";
+import { useData } from "@/context/data-context";
+import type { AccommodationItem } from "@/types/api";
 
 const accommodations = [
   {
@@ -72,16 +73,16 @@ const accommodations = [
   },
 ];
 
-const getDirectionsUrl = (acc: typeof accommodations[0]) => {
+const getDirectionsUrl = (acc: AccommodationItem) => {
   const destination = acc.coordinates
     ? `${acc.coordinates.lat},${acc.coordinates.lng}`
     : encodeURIComponent(acc.mapQuery || `${acc.name}, ${acc.address}`);
   return `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
 };
 
-const AccommodationCard = ({ acc }: { acc: typeof accommodations[0] }) => {
-  const isManager = acc.type.includes("Managers");
-  const phoneNumber = acc.contact.replace(/[^+\d]/g, "");
+const AccommodationCard = ({ acc }: { acc: AccommodationItem }) => {
+  const isManager = (acc.type ?? "").includes("Managers");
+  const phoneNumber = (acc.contact ?? "").replace(/[^+\d]/g, "");
   const directionsUrl = getDirectionsUrl(acc);
 
   return (
@@ -129,7 +130,7 @@ const AccommodationCard = ({ acc }: { acc: typeof accommodations[0] }) => {
       <div className="mb-5">
         <p className="text-sm font-semibold text-foreground mb-2">Facilities</p>
         <div className="flex flex-wrap gap-2">
-          {acc.facilities.map((facility) => (
+          {(acc.facilities ?? []).map((facility) => (
             <span
               key={facility}
               className="text-xs bg-background/50 border border-border/50 text-foreground px-2 py-1 rounded-md"
@@ -216,7 +217,7 @@ const Accommodation = () => {
             </h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {displayAccommodations
-                .filter((acc) => acc.type.includes("Managers"))
+                .filter((acc) => (acc.type ?? "").includes("Managers"))
                 .map((acc) => (
                   <AccommodationCard key={acc.id} acc={acc} />
                 ))}
@@ -229,7 +230,7 @@ const Accommodation = () => {
             </h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {displayAccommodations
-                .filter((acc) => !acc.type.includes("Managers"))
+                .filter((acc) => !(acc.type ?? "").includes("Managers"))
                 .map((acc) => (
                   <AccommodationCard key={acc.id} acc={acc} />
                 ))}

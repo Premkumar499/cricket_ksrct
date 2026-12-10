@@ -17,6 +17,11 @@ export interface Team {
     };
     manager?: string;
     coach?: string;
+    state_name?: string | null;
+    pool_label?: string | null;
+    manager_name?: string | null;
+    coach_name?: string | null;
+    player_count?: number;
 }
 
 export interface Match {

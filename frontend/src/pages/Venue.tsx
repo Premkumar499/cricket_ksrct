@@ -18,7 +18,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { useData } from "@/context/DataContext";
+import { useData } from "@/context/data-context";
+import type { VenueItem } from "@/types/api";
 import { resolveMediaUrl } from "@/lib/apiClient";
 
 const Venue = () => {
@@ -26,7 +27,12 @@ const Venue = () => {
   const isAdmin = false;
 
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [editForm, setEditForm] = useState<Record<string, unknown>>({});
+  const [editForm, setEditForm] = useState<{
+    name: string;
+    description: string;
+    address: string;
+    mapLink: string;
+  }>({ name: "", description: "", address: "", mapLink: "" });
   const [uploadingVenueId, setUploadingVenueId] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -40,7 +46,12 @@ const Venue = () => {
       });
       if (created?.id) {
         setEditingId(created.id);
-        setEditForm(created);
+        setEditForm({
+          name: "New Match Ground",
+          description: "Tournament match ground",
+          address: "Tiruchengode / Erode",
+          mapLink: "https://maps.google.com",
+        });
       }
       toast.success("Venue created");
     } catch (err: unknown) {
@@ -69,12 +80,12 @@ const Venue = () => {
     }
   };
 
-  const handleStartEdit = (venue) => {
+  const handleStartEdit = (venue: VenueItem) => {
     setEditingId(venue.id);
     setEditForm({
       name: venue.name,
       description: venue.description || "",
-      address: venue.address,
+      address: venue.address || "",
       mapLink: venue.mapLink || venue.map_link || "",
     });
   };

@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { useData } from "@/context/DataContext";
+import { useData } from "@/context/data-context";
 import { ArrowLeft, Check, Plus, Trash2, Upload, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Label } from "@/components/ui/label";
@@ -35,10 +35,6 @@ export default function ManageGallery() {
 
   const selectAll = () => {
     setSelectedIds(new Set(galleryImages.map((img) => img.id)));
-  };
-
-  const clearSelection = () => {
-    setSelectedIds(new Set());
   };
   const navigate = useNavigate();
   const [isAdding, setIsAdding] = useState(false);
@@ -363,7 +359,7 @@ export default function ManageGallery() {
                 <Label>Category</Label>
                 <select
                   value={category}
-                  onChange={(e) => setCategory(e.target.value as Record<string, unknown>)}
+                  onChange={(e) => setCategory(e.target.value as "matches" | "opening" | "awards")}
                   disabled={submitting}
                   className="flex h-10 w-full sm:max-w-xs rounded-md border border-input bg-background px-3 py-2 text-sm"
                 >

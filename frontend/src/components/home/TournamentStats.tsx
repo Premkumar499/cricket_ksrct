@@ -1,6 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Users, MapPin } from "lucide-react";
-import { useData } from "@/context/DataContext";
+import { useData } from "@/context/data-context";
 
 const defaultStateBreakdown = [
   { state: "Karnataka", count: 47 },

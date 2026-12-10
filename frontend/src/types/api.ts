@@ -1,14 +1,18 @@
 export interface VenueItem {
   id: string;
   name: string;
+  description?: string;
   location?: string;
   address?: string;
   capacity?: string;
   pitch_type?: string;
   facilities?: string[];
   photo_url?: string | null;
+  image_url?: string | null;
   image?: string;
   map_url?: string;
+  mapLink?: string;
+  map_link?: string;
   [key: string]: unknown;
 }
 
@@ -21,14 +25,27 @@ export interface AccommodationItem {
   capacity?: string;
   address?: string;
   notes?: string;
+  checkIn?: string;
+  checkOut?: string;
+  facilities?: string[];
+  image?: string;
+  mapQuery?: string;
+  coordinates?: { lat: number; lng: number };
   [key: string]: unknown;
 }
 
 export interface FoodSpotItem {
   id: string;
-  name: string;
+  name?: string;
+  meal?: string;
+  category?: string;
   type?: string;
   timing?: string;
+  time?: string;
+  venue?: string;
+  cost?: string;
+  cuisine?: string;
+  mapLink?: string;
   location?: string;
   distance?: string;
   specialty?: string;
@@ -59,6 +76,8 @@ export interface GalleryItem {
   id: string;
   url?: string;
   image_url?: string;
+  thumbnail_url?: string | null;
+  src?: string;
   caption?: string;
   category?: string;
   created_at?: string;
@@ -67,9 +86,10 @@ export interface GalleryItem {
 
 export interface RuleSectionItem {
   id?: string;
-  slug: string;
+  slug?: string;
   title: string;
   items: string[];
+  icon_name?: string;
   [key: string]: unknown;
 }
 

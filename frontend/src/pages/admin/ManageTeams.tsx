@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { useData } from "@/context/DataContext";
+import { useData } from "@/context/data-context";
+import type { Team } from "@/data/mockData";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import {
   Table,
   TableBody,
@@ -16,13 +16,24 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { Plus, Trash2, Edit } from "lucide-react";
+import { Trash2, Edit } from "lucide-react";
 import { toast } from "sonner";
 import { resolveMediaUrl } from "@/lib/apiClient";
 import { DeleteConfirmModal } from "@/components/ui/delete-confirm-modal";
+
+interface TeamFormState {
+  id?: string;
+  name: string;
+  shortName: string;
+  pool: string;
+  logo: string;
+  captain: string;
+  manager: string;
+  coach: string;
+  players: string[];
+}
 
 export default function ManageTeams() {
   const { teams, createTeam, updateTeam, deleteTeam } = useData();
@@ -31,7 +42,7 @@ export default function ManageTeams() {
   const [submitting, setSubmitting] = useState(false);
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [currentTeam, setCurrentTeam] = useState<Record<string, unknown>>({
+  const [currentTeam, setCurrentTeam] = useState<TeamFormState>({
     name: "",
     shortName: "",
     pool: "A",
@@ -79,7 +90,7 @@ export default function ManageTeams() {
     }
   };
 
-  const handleEdit = (team) => {
+  const handleEdit = (team: Team & { captain_name?: string | null }) => {
     setCurrentTeam({
       ...team,
       shortName: team.shortName || team.short_name || "",

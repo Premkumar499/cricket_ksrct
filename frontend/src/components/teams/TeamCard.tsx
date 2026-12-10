@@ -1,5 +1,4 @@
 import { Card } from "@/components/ui/card";
-import { Users, User } from "lucide-react";
 
 interface Team {
   id: string;
