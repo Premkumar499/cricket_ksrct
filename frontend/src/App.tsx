@@ -35,6 +35,7 @@ const AdminDashboard = lazy(() => import("@/pages/admin/Dashboard"));
 const AdminMatches = lazy(() => import("@/pages/admin/ManageMatches"));
 const AdminTeams = lazy(() => import("@/pages/admin/ManageTeams"));
 const AdminVenues = lazy(() => import("@/pages/admin/ManageVenues"));
+const AdminAccommodation = lazy(() => import("@/pages/admin/ManageAccommodation"));
 const AdminAnnouncements = lazy(() => import("@/pages/admin/ManageAnnouncements"));
 const AdminGallery = lazy(() => import("@/pages/admin/ManageGallery"));
 const AdminFeedback = lazy(() => import("@/pages/admin/ManageFeedback"));
@@ -136,6 +137,7 @@ const App = () => {
                     <Route path="matches" element={<AdminMatches />} />
                     <Route path="teams" element={<AdminTeams />} />
                     <Route path="venues" element={<AdminVenues />} />
+              <Route path="accommodation" element={<AdminAccommodation />} />
                     <Route path="announcements" element={<AdminAnnouncements />} />
                     <Route path="gallery" element={<AdminGallery />} />
                     <Route path="feedback" element={<AdminFeedback />} />

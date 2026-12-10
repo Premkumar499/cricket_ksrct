@@ -1,77 +1,11 @@
+import { useState } from "react";
 import AppLayout from "@/components/layout/AppLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Building, MapPin, Clock, Phone, Navigation, Info } from "lucide-react";
-import { useData } from "@/context/data-context";
 import type { AccommodationItem } from "@/types/api";
 
-const accommodations = [
-  {
-    id: "5",
-    name: "Tanjore House",
-    type: "Managers Accommodation",
-    address: "VIP Guest Complex, KSRCT",
-    distance: "Adjacent to Principal's Bungalow",
-    checkIn: "12:00 PM",
-    checkOut: "12:00 PM",
-    facilities: ["Wi-Fi", "Attached Bathroom", "Hot Water", "Common Room"],
-    contact: "Reception: +91 98765 43214",
-    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800",
-    mapQuery: "K.S. Rangasamy College of Technology, Tiruchengode",
-  },
-  {
-    id: "1",
-    name: "Trichy House",
-    type: "Players Accommodation",
-    address: "K.S. Rangasamy College of Technology Campus",
-    distance: "Near Synthetic Track",
-    checkIn: "12:00 PM",
-    checkOut: "11:00 AM",
-    facilities: ["Wi-Fi", "Attached Bathroom", "Hot Water", "Common Room"],
-    contact: "Warden: +91 98765 43210",
-    image: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&q=80&w=800",
-    coordinates: { lat: 11.36004037050205, lng: 77.82953868192307 },
-  },
-  {
-    id: "2",
-    name: "Madurai House",
-    type: "Players Accommodation",
-    address: "K.S. Rangasamy College of Technology Campus",
-    distance: "Near Main Pharmacy Block",
-    checkIn: "12:00 PM",
-    checkOut: "11:00 AM",
-    facilities: ["Wi-Fi", "Attached Bathroom", "Hot Water", "Common Room"],
-    contact: "Warden: +91 98765 43211",
-    image: "https://images.unsplash.com/photo-1596276020587-8044fe049813?auto=format&fit=crop&q=80&w=800",
-    coordinates: { lat: 11.35998028859094, lng: 77.82956194880981 },
-  },
-  {
-    id: "3",
-    name: "Nilgiri House",
-    type: "Players Accommodation",
-    address: "K.S. Rangasamy College of Technology Campus",
-    distance: "Opposite to MBA Block",
-    checkIn: "12:00 PM",
-    checkOut: "11:00 AM",
-    facilities: ["Wi-Fi", "Attached Bathroom", "Hot Water", "Common Room"],
-    contact: "Warden: +91 98765 43212",
-    image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&q=80&w=800",
-    coordinates: { lat: 11.359631109467923, lng: 77.83079053186427 },
-  },
-  {
-    id: "4",
-    name: "Teachers House",
-    type: "Players Accommodation",
-    address: "Staff Quarters, KSRCT Campus",
-    distance: "Behind Main Admin Block",
-    checkIn: "12:00 PM",
-    checkOut: "11:00 AM",
-    facilities: ["Wi-Fi", "Attached Bathroom", "Hot Water", "Common Room"],
-    contact: "In-charge: +91 98765 43213",
-    image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=800",
-    mapQuery: "K.S. Rangasamy College of Technology, Tiruchengode",
-  },
-];
+const LOCAL_ACCOMMODATION_KEY = "local_accommodations_v1";
 
 const getDirectionsUrl = (acc: AccommodationItem) => {
   const destination = acc.coordinates
@@ -127,20 +61,6 @@ const AccommodationCard = ({ acc }: { acc: AccommodationItem }) => {
         </div>
       </div>
 
-      <div className="mb-5">
-        <p className="text-sm font-semibold text-foreground mb-2">Facilities</p>
-        <div className="flex flex-wrap gap-2">
-          {(acc.facilities ?? []).map((facility) => (
-            <span
-              key={facility}
-              className="text-xs bg-background/50 border border-border/50 text-foreground px-2 py-1 rounded-md"
-            >
-              {facility}
-            </span>
-          ))}
-        </div>
-      </div>
-
       <div className="flex gap-3">
         <Button variant="outline" className={`flex-1 transition-colors ${isManager
           ? ""
@@ -173,19 +93,29 @@ const AccommodationCard = ({ acc }: { acc: AccommodationItem }) => {
 };
 
 const Accommodation = () => {
-  const { accommodation } = useData();
-  const displayAccommodations =
-    accommodation && accommodation.length > 0 && accommodation[0]?.image
-      ? accommodation
-      : accommodations;
+  const [items] = useState<AccommodationItem[]>(() => {
+    try {
+      const saved = localStorage.getItem(LOCAL_ACCOMMODATION_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // ignore invalid localStorage
+    }
+    return [];
+  });
+  const displayAccommodations = items;
 
   return (
     <AppLayout>
       <div className="p-4 space-y-4">
-        <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-          <Building className="h-6 w-6 text-primary" />
-          Accommodation
-        </h1>
+        <div className="flex items-center justify-between gap-2">
+          <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
+            <Building className="h-6 w-6 text-primary" />
+            Accommodation
+          </h1>
+        </div>
 
         <div className="p-6 mb-6 rounded-2xl bg-secondary/5 border border-secondary/10">
           <p className="text-sm text-muted-foreground italic font-medium leading-relaxed text-justify">
