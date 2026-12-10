@@ -290,53 +290,6 @@ const Accommodation = () => {
             </div>
           </Card>
 
-          <Card className="glass-card p-6 border-primary/20">
-            <h2 className="text-xl font-bold font-serif text-foreground mb-4 flex items-center gap-2">
-              <Building className="h-5 w-5 text-primary" />
-              Approx Accommodation Strength (Day-wise)
-            </h2>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-border/60 text-muted-foreground">
-                    <th className="py-2 px-3">S.No</th>
-                    <th className="py-2 px-3">Date</th>
-                    <th className="py-2 px-3 text-center">Grounds</th>
-                    <th className="py-2 px-3 text-center">Teams</th>
-                    <th className="py-2 px-3 text-center">Players</th>
-                    <th className="py-2 px-3 text-center">Managers</th>
-                    <th className="py-2 px-3 text-center">Total</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border/40">
-                  {[
-                    [1, "17.12.2026", 13, 52, 832, 104, 936],
-                    [2, "18.12.2026", 13, 52, 832, 104, 936],
-                    [3, "19.12.2026", 11, 44, 704, 88, 792],
-                    [4, "20.12.2026", 8, 64, 1024, 128, 1152],
-                    [5, "21.12.2026", 8, 48, 768, 96, 864],
-                    [6, "22.12.2026", 8, 32, 512, 64, 576],
-                    [7, "23.12.2026", 4, 16, 256, 32, 288],
-                    [8, "24.12.2026", 2, 8, 128, 16, 144],
-                    [9, "25.12.2026", 2, 8, 128, 16, 144],
-                    [10, "26.12.2026", 2, 4, 64, 8, 72],
-                    [11, "27.12.2026", 2, 4, 64, 8, 72],
-                  ].map((row) => (
-                    <tr key={row[0]} className="">
-                      <td className="py-2 px-3">{row[0]}</td>
-                      <td className="py-2 px-3 font-medium">{row[1]}</td>
-                      <td className="py-2 px-3 text-center">{row[2]}</td>
-                      <td className="py-2 px-3 text-center">{row[3]}</td>
-                      <td className="py-2 px-3 text-center">{row[4]}</td>
-                      <td className="py-2 px-3 text-center">{row[5]}</td>
-                      <td className="py-2 px-3 text-center font-bold text-primary">{row[6]}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Card>
-
         </div>
       </div>
     </AppLayout >

@@ -277,8 +277,9 @@ export default function ManageGallery() {
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-6">
-              <div
-                className={`border-2 border-dashed rounded-xl p-6 text-center transition-colors cursor-pointer ${
+              <label
+                htmlFor="gallery-file-upload"
+                className={`block border-2 border-dashed rounded-xl p-6 text-center transition-colors cursor-pointer ${
                   isDragging
                     ? "border-primary bg-primary/5"
                     : "border-border"
@@ -298,13 +299,13 @@ export default function ManageGallery() {
                     processFiles(e.dataTransfer.files);
                   }
                 }}
-                onClick={() => fileInputRef.current?.click()}
               >
                 <input
+                  id="gallery-file-upload"
                   type="file"
                   multiple
                   ref={fileInputRef}
-                  className="hidden"
+                  className="sr-only"
                   accept="image/jpeg,image/png,image/webp"
                   onChange={handleFileSelect}
                 />
@@ -320,7 +321,7 @@ export default function ManageGallery() {
                     Select multiple JPG, PNG, or WebP images
                   </p>
                 </div>
-              </div>
+              </label>
 
               {selectedFiles.length > 0 && (
                 <div className="space-y-2">

@@ -36,6 +36,21 @@ const Schedule = () => {
     });
   }, [matches, searchQuery]);
 
+  const resolveTeamName = (teamName?: string): string => {
+    if (!teamName) return "";
+    const winnerMatch = teamName.match(/Winner of Match (\d+)/i);
+    if (winnerMatch) {
+      const matchNo = Number(winnerMatch[1]);
+      const sourceMatch = matches.find(
+        (m) => m.matchNumber === matchNo || m.match_number === matchNo
+      );
+      if (sourceMatch && sourceMatch.winner) {
+        return resolveTeamName(sourceMatch.winner);
+      }
+    }
+    return teamName;
+  };
+
   return (
     <AppLayout>
       <div className="p-4 space-y-4 pb-20">
@@ -167,7 +182,7 @@ const Schedule = () => {
                               🏏
                             </div>
                             <span className="font-bold text-xs sm:text-base text-foreground leading-tight">
-                              {match.team1}
+                              {resolveTeamName(match.team1)}
                               {t1Pool && (
                                 <span className="text-muted-foreground font-normal text-[10px] sm:text-xs ml-1">
                                   ({t1Pool})
@@ -186,7 +201,7 @@ const Schedule = () => {
                               🏏
                             </div>
                             <span className="font-bold text-xs sm:text-base text-foreground leading-tight">
-                              {match.team2}
+                              {resolveTeamName(match.team2)}
                               {t2Pool && (
                                 <span className="text-muted-foreground font-normal text-xs ml-1">
                                   ({t2Pool})

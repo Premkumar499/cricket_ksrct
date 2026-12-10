@@ -1,4 +1,4 @@
-import uuid
+bimport uuid
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
@@ -334,6 +334,19 @@ async def update_match_score_and_advance_bracket(
                             "was_updated": slot_updated,
                         }
                     )
+            if changed:
+                dm.version += 1
+    else:
+        for dm in downstreams:
+            if dm.status != "UPCOMING":
+                continue
+            changed = False
+            if dm.source_match1_id == target.id and dm.team1_id is not None:
+                dm.team1_id = None
+                changed = True
+            if dm.source_match2_id == target.id and dm.team2_id is not None:
+                dm.team2_id = None
+                changed = True
             if changed:
                 dm.version += 1
 

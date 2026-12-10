@@ -185,8 +185,10 @@ const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: ApiMatch[] }) =>
                         </span>
                       )}
                     </div>
-                    {match.result && (
-                      <p className="text-xs text-secondary font-semibold pt-1">🏆 {match.result}</p>
+                    {(match.result || match.winner) && (
+                      <p className="text-xs text-secondary font-semibold pt-1">
+                        🏆 {match.result || `${match.winner} won`}
+                      </p>
                     )}
                   </div>
                 </div>
