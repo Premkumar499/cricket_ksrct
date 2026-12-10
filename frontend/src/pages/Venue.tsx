@@ -128,12 +128,12 @@ const Venue = () => {
           )}
         </div>
 
-        <Card className="p-5 bg-primary/5 border border-primary/20 backdrop-blur-sm rounded-xl mb-6">
-          <div className="flex items-start gap-3">
-            <Info className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
-            <div className="space-y-2">
-              <h3 className="font-bold text-lg text-foreground">Venue Instructions</h3>
-              <ul className="list-disc pl-5 space-y-1 text-sm text-foreground/80 text-justify">
+        <Card className="p-3.5 sm:p-5 bg-primary/5 border border-primary/20 backdrop-blur-sm rounded-xl mb-4 sm:mb-6">
+          <div className="flex items-start gap-2.5 sm:gap-3">
+            <Info className="h-4 w-4 sm:h-5 sm:w-5 text-primary mt-0.5 sm:mt-1 flex-shrink-0" />
+            <div className="space-y-1.5 sm:space-y-2">
+              <h3 className="font-bold text-base sm:text-lg text-foreground">Venue Instructions</h3>
+              <ul className="list-disc pl-4 sm:pl-5 space-y-1 text-xs sm:text-sm text-foreground/80 text-justify">
                 <li>Matches are to be played on matting wickets only.</li>
                 <li>
                   Teams are required to report to their respective sessions at least 45 minutes

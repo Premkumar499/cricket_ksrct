@@ -2,7 +2,10 @@ export interface Team {
     id: string;
     name: string;
     shortName: string;
+    short_name?: string;
     logo: string; // Emoji or URL
+    logo_url?: string | null;
+    pool?: string;
     captain?: string;
     players?: string[];
     stats?: {

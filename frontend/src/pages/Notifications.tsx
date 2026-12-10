@@ -9,15 +9,15 @@ const Notifications = () => {
 
   return (
     <AppLayout>
-      <div className="container mx-auto px-4 py-8 animate-fade-in">
-        <div className="flex items-center gap-3 mb-8">
-          <div className="bg-primary/10 p-3 rounded-full">
-            <Megaphone className="h-6 w-6 text-primary" />
+      <div className="container mx-auto px-4 py-4 sm:py-8 animate-fade-in">
+        <div className="flex items-center gap-2.5 sm:gap-3 mb-4 sm:mb-8">
+          <div className="bg-primary/10 p-2 sm:p-3 rounded-full">
+            <Megaphone className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
           </div>
-          <h1 className="text-3xl font-bold text-gray-900">Notifications</h1>
+          <h1 className="text-xl sm:text-3xl font-bold text-gray-900">Notifications</h1>
         </div>
 
-        <div className="space-y-4 max-w-4xl mx-auto">
+        <div className="space-y-3 sm:space-y-4 max-w-4xl mx-auto">
           {announcements.map((notification) => (
             <Card
               key={notification.id}
@@ -29,23 +29,23 @@ const Notifications = () => {
                   : "border-l-blue-500"
               } shadow-sm transition-shadow`}
             >
-              <CardContent className="p-6">
-                <div className="flex justify-between items-start mb-2">
+              <CardContent className="p-4 sm:p-6">
+                <div className="flex justify-between items-start mb-1.5 sm:mb-2">
                   <div className="flex gap-2 items-center">
                     <Badge
                       variant="secondary"
-                      className="bg-blue-100 text-blue-700 capitalize"
+                      className="bg-blue-100 text-blue-700 capitalize text-[10px] sm:text-xs px-2 py-0.5"
                     >
                       {notification.type}
                     </Badge>
-                    <span className="text-xs text-muted-foreground flex items-center gap-1">
+                    <span className="text-[11px] sm:text-xs text-muted-foreground flex items-center gap-1">
                       <Calendar className="h-3 w-3" />
                       {new Date(notification.timestamp).toLocaleString()}
                     </span>
                   </div>
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">{notification.title}</h3>
-                <p className="text-gray-600 leading-relaxed text-justify whitespace-pre-line">
+                <h3 className="text-sm sm:text-lg font-semibold text-gray-900 mb-1 sm:mb-2">{notification.title}</h3>
+                <p className="text-xs sm:text-base text-gray-600 leading-relaxed text-justify whitespace-pre-line">
                   {notification.message}
                 </p>
               </CardContent>

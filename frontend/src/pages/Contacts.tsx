@@ -87,10 +87,10 @@ const Contacts = () => {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-foreground mb-4 font-serif">Organizing Committee</h2>
-          <div className="space-y-3">
+          <h2 className="text-base sm:text-lg font-bold text-foreground mb-2.5 sm:mb-4 font-serif">Organizing Committee</h2>
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
             {organizingCommittee.map((contact) => (
-              <div key={contact.phone} className="glass-card p-4 transition-colors">
+              <div key={contact.phone} className="glass-card p-2.5 sm:p-4 transition-colors">
                 <ContactCard contact={contact} />
               </div>
             ))}
@@ -98,10 +98,10 @@ const Contacts = () => {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-foreground mb-4 font-serif">Support Services</h2>
-          <div className="space-y-3">
+          <h2 className="text-base sm:text-lg font-bold text-foreground mb-2.5 sm:mb-4 font-serif">Support Services</h2>
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
             {supportServices.map((contact) => (
-              <div key={contact.phone} className="glass-card p-4 transition-colors">
+              <div key={contact.phone} className="glass-card p-2.5 sm:p-4 transition-colors">
                 <ContactCard contact={contact} />
               </div>
             ))}

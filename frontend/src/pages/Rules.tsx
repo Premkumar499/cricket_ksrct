@@ -44,6 +44,54 @@ const FALLBACK_RULES = [
     items: [
       "Reporting: Participation in the Managers' Meeting is required on 16.12.2026 (Wednesday) at 11:00 AM at Conference Hall - KSRCT.",
       "Time Management: Teams are required to report at least 45 minutes before the scheduled start time.",
+      "Discipline: All players and officials must maintain strict discipline on and off the field throughout the tournament.",
+    ],
+  },
+  {
+    id: "accommodation",
+    icon_name: "Home",
+    title: "II. Accommodation Guidelines",
+    items: [
+      "Hostel accommodation will be provided for participating teams and managers from 15.12.2026 evening onwards.",
+      "Teams must vacate the accommodation rooms promptly after their final match.",
+      "Any damage to hostel property will be charged to the respective university team.",
+    ],
+  },
+  {
+    id: "transport",
+    icon_name: "Bus",
+    title: "III. Transport & Travel",
+    items: [
+      "Pick-up from Erode Railway Station or Tiruchengode Bus Stand can be arranged upon prior request.",
+      "Free transportation will be provided between the accommodation venue and match grounds.",
+    ],
+  },
+  {
+    id: "food",
+    icon_name: "Coffee",
+    title: "IV. Food & Refreshments",
+    items: [
+      "Boarding arrangements are available on a payment basis at the KSRCT Mess / Dining Hall.",
+      "Food tokens must be obtained in advance at the venue (Breakfast: Rs. 100/-, Lunch: Rs. 150/-, Dinner: Rs. 100/-).",
+    ],
+  },
+  {
+    id: "match-rules",
+    icon_name: "Gavel",
+    title: "V. Match & Ground Rules",
+    items: [
+      "All matches will be played on matting wickets using 4-piece cricket balls (SF Yarker / SG).",
+      "Matches will be conducted in two sessions: Forenoon (8:00 AM) and Afternoon (1:00 PM).",
+      "Umpires' decisions are final and binding; protests, if any, must be submitted in writing within 1 hour of match completion.",
+    ],
+  },
+  {
+    id: "eligibility",
+    icon_name: "FileText",
+    title: "VI. Eligibility & Documents",
+    items: [
+      "Teams must submit the AIU Eligibility Proforma, University ID cards, and bona fide certificates during registration.",
+      "Only bona fide full-time students meeting AIU age and academic eligibility criteria are permitted to participate.",
     ],
   },
 ];

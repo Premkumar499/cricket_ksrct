@@ -79,7 +79,7 @@ const Schedule = () => {
                   autoFocus
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="University, match #, or pool..."
+                  placeholder="University or match #..."
                   className="pl-9 pr-9 h-10 rounded-full bg-white/95 border-primary/30 shadow-sm focus-visible:ring-primary/40 text-sm"
                 />
                 <button
@@ -137,8 +137,8 @@ const Schedule = () => {
                     className="block relative overflow-hidden rounded-xl glass-card border border-border/50 shadow-sm transition-all duration-300 group"
                   >
                     <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
-                    <div className="p-4 flex flex-col gap-4">
-                      <div className="flex justify-between items-center text-xs text-muted-foreground">
+                    <div className="p-3 sm:p-4 flex flex-col gap-2 sm:gap-4">
+                      <div className="flex justify-between items-center text-[11px] sm:text-xs text-muted-foreground">
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-primary">
                             MATCH {mNum}
@@ -162,32 +162,32 @@ const Schedule = () => {
                         </div>
                       </div>
 
-                      <div className="flex flex-col gap-3">
-                        <div className="flex justify-between items-center">
-                          <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-lg shadow-inner">
+                      <div className="flex flex-col gap-2 sm:gap-3">
+                        <div className="flex justify-between items-center gap-2">
+                          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                            <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-blue-100 flex items-center justify-center text-sm sm:text-lg shadow-inner shrink-0">
                               🏏
                             </div>
-                            <span className="font-bold text-foreground">
+                            <span className="font-bold text-xs sm:text-base text-foreground leading-tight">
                               {match.team1}
                               {t1Pool && (
-                                <span className="text-muted-foreground font-normal text-xs ml-1">
+                                <span className="text-muted-foreground font-normal text-[10px] sm:text-xs ml-1">
                                   ({t1Pool})
                                 </span>
                               )}
                             </span>
                           </div>
-                          <span className="font-mono font-bold text-primary">
+                          <span className="font-mono font-bold text-xs sm:text-base text-primary shrink-0">
                             {match.team1Score || "-"}
                           </span>
                         </div>
 
-                        <div className="flex justify-between items-center">
-                          <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-lg shadow-inner">
+                        <div className="flex justify-between items-center gap-2">
+                          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                            <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-red-100 flex items-center justify-center text-sm sm:text-lg shadow-inner shrink-0">
                               🏏
                             </div>
-                            <span className="font-bold text-foreground">
+                            <span className="font-bold text-xs sm:text-base text-foreground leading-tight">
                               {match.team2}
                               {t2Pool && (
                                 <span className="text-muted-foreground font-normal text-xs ml-1">

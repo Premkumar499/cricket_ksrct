@@ -29,17 +29,17 @@ const PoolTeamList = ({
           </Badge>
         </div>
       </CardHeader>
-      <CardContent className="pt-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <CardContent className="p-3 sm:p-6 pt-3 sm:pt-4">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3">
           {teams.map((team, index) => (
             <div
               key={`${poolName}-${index}`}
-              className="flex items-center gap-3 p-3 rounded-lg bg-card/60 border border-border/50"
+              className="flex items-center gap-1.5 sm:gap-3 p-2 sm:p-3 rounded-lg bg-card/60 border border-border/50"
             >
-              <span className="flex items-center justify-center min-w-[1.5rem] h-6 rounded-full bg-secondary/10 text-secondary font-bold text-xs font-mono px-1">
+              <span className="flex items-center justify-center min-w-[1.25rem] h-5 sm:min-w-[1.5rem] sm:h-6 rounded-full bg-secondary/10 text-secondary font-bold text-[10px] sm:text-xs font-mono px-1 shrink-0">
                 {startIndex + index}
               </span>
-              <span className="font-medium text-sm text-foreground/90">{team}</span>
+              <span className="font-medium text-[11px] sm:text-sm text-foreground/90 leading-tight">{team}</span>
             </div>
           ))}
         </div>

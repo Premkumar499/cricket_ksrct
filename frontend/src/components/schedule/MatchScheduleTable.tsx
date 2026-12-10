@@ -8,9 +8,9 @@ import {
 } from "@/components/ui/table";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { useData } from "@/context/DataContext";
+import { useData, type ApiMatch } from "@/context/DataContext";
 
-const MatchCell = ({ match, className }: { match?: Record<string, unknown>; className?: string }) => {
+const MatchCell = ({ match, className }: { match?: ApiMatch; className?: string }) => {
   const isClickable = Boolean(match);
   const mNum = match?.matchNumber ?? match?.id;
 
@@ -36,11 +36,11 @@ const MatchCell = ({ match, className }: { match?: Record<string, unknown>; clas
       {match ? (
         match.stage ? (
           <div className="leading-tight">
-            <div>{match.stage}</div>
-            <div>{mNum}</div>
+            <div>{String(match.stage)}</div>
+            <div>{String(mNum ?? "")}</div>
           </div>
         ) : (
-          mNum
+          String(mNum ?? "")
         )
       ) : (
         "—"
@@ -68,20 +68,20 @@ const MatchScheduleTable = () => {
 
   return (
     <Card className="glass-card border-border/50 shadow-sm overflow-hidden mb-6">
-      <CardHeader className="bg-primary/5 pb-4 border-b border-border/50">
-        <CardTitle className="text-lg font-bold text-primary">Match Schedule Matrix</CardTitle>
+      <CardHeader className="bg-primary/5 py-3 px-4 sm:py-4 sm:px-6 border-b border-border/50">
+        <CardTitle className="text-base sm:text-lg font-bold text-primary">Match Schedule Matrix</CardTitle>
       </CardHeader>
       <CardContent className="p-0">
         <div className="overflow-x-auto">
-          <Table>
+          <Table className="text-xs sm:text-sm">
             <TableHeader>
               <TableRow className="bg-muted/50">
-                <TableHead className="hf-cell min-w-[110px] font-bold text-primary">
+                <TableHead className="hf-cell min-w-[85px] sm:min-w-[110px] px-2.5 py-2 sm:px-4 sm:py-3 font-bold text-primary">
                   Dates
                 </TableHead>
-                <TableHead className="hf-cell font-bold text-primary">Session</TableHead>
+                <TableHead className="hf-cell px-2 py-2 sm:px-4 sm:py-3 font-bold text-primary">Session</TableHead>
                 {Array.from({ length: maxCols }, (_, idx) => (
-                  <TableHead key={idx} className="hf-cell text-center font-bold text-foreground">
+                  <TableHead key={idx} className="hf-cell px-2 py-2 sm:px-4 sm:py-3 text-center font-bold text-foreground">
                     M{idx + 1}
                   </TableHead>
                 ))}
@@ -90,10 +90,10 @@ const MatchScheduleTable = () => {
             <TableBody>
               {rows.map((row) => (
                 <TableRow key={`${row.date}-${row.session}`}>
-                  <TableCell className="font-bold bg-muted/20 whitespace-nowrap">
+                  <TableCell className="font-bold bg-muted/20 whitespace-nowrap px-2.5 py-2 sm:px-4 sm:py-3">
                     {row.date}
                   </TableCell>
-                  <TableCell>{row.session === "Morning" ? "FN" : "AN"}</TableCell>
+                  <TableCell className="px-2 py-2 sm:px-4 sm:py-3">{row.session === "Morning" ? "FN" : "AN"}</TableCell>
                   {Array.from({ length: maxCols }, (_, idx) => (
                     <MatchCell key={idx} match={row.matches[idx]} />
                   ))}

@@ -15,7 +15,9 @@ export default function TournamentStats() {
   const { tournament, teams } = useData();
   const totalTeams = tournament?.total_teams || teams.length || 142;
   const stateBreakdown =
-    tournament?.state_breakdown?.length > 0 ? tournament.state_breakdown : defaultStateBreakdown;
+    (tournament?.state_breakdown?.length ?? 0) > 0
+      ? (tournament?.state_breakdown ?? defaultStateBreakdown)
+      : defaultStateBreakdown;
   const statesCount = tournament?.states_represented || stateBreakdown.length || 6;
 
   return (

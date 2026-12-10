@@ -148,6 +148,31 @@ def register_exception_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(Exception)
     async def handle_unexpected_error(request: Request, exc: Exception) -> Response:
+        from sqlalchemy.exc import OperationalError
+        from sqlalchemy.exc import TimeoutError as SATimeoutError
+
+        is_transient_db = isinstance(
+            exc,
+            (OperationalError, SATimeoutError, TimeoutError, ConnectionRefusedError),
+        ) or "PostgresConnectionError" in type(exc).__name__ or "InterfaceError" in type(exc).__name__
+
+        if is_transient_db:
+            logger.warning(
+                "transient_database_unavailable",
+                path=request.url.path,
+                method=request.method,
+                exc_type=type(exc).__name__,
+                exc_msg=str(exc),
+            )
+            return _json_resp(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                content=_error_payload(
+                    "SERVICE_UNAVAILABLE",
+                    "Database service is temporarily unavailable. Please retry shortly.",
+                ),
+                headers={"Retry-After": "5"},
+            )
+
         logger.error(
             "unhandled_server_exception",
             path=request.url.path,

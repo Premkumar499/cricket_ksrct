@@ -12,7 +12,7 @@ from app.core.exceptions import ConflictError, NotFoundError
 from app.integrations.cache import CacheService
 from app.modules.audit.router import add_audit_log
 from app.modules.matches.models import TeamStanding
-from app.modules.teams.models import Team, TeamPlayer
+from app.modules.teams.models import Team
 from app.modules.tournaments.models import Tournament
 from app.modules.users.models import User
 from app.utils.etag import envelope, respond_with_etag
@@ -52,7 +52,7 @@ class TeamUpdateInput(BaseModel):
 
 
 def _serialize_team(team: Team) -> dict[str, Any]:
-    player_names = [p.full_name for p in (team.players or [])]
+    player_names: list[str] = []
     return {
         "id": str(team.id),
         "tournament_id": str(team.tournament_id),

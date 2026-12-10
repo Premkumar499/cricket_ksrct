@@ -7,7 +7,7 @@ from app.modules.feedback.models import FeedbackSubmission
 from app.modules.gallery.models import GalleryItem
 from app.modules.logistics.models import Accommodation, Contact, FoodSpot, TransportRoute
 from app.modules.matches.models import Match, TeamStanding
-from app.modules.teams.models import Team, TeamPlayer
+from app.modules.teams.models import Team
 from app.modules.tournaments.models import Tournament
 from app.modules.users.models import User
 from app.modules.venues.models import Venue
@@ -19,7 +19,6 @@ __all__ = [
     "Tournament",
     "Venue",
     "Team",
-    "TeamPlayer",
     "Match",
     "TeamStanding",
     "Announcement",

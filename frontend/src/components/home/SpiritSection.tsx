@@ -16,17 +16,17 @@ const SpiritSection = () => {
               The Spirit of the South Zone
             </h2>
             <div className="h-1 w-20 bg-indigo-500 rounded-full mb-6"></div>
-            <p className="text-gray-700 leading-relaxed text-lg text-justify">
+            <p className="text-gray-700 leading-relaxed text-xs sm:text-sm md:text-base text-justify">
               Reflecting the dynamic landscape of South India, this tournament unites the illustrious states of Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, and Telangana. The glowing contours of our region symbolize the burning competitive spirit of every participating university. Here in Tiruchengode, geographical boundaries fade as a shared passion for cricket takes center stage, bringing together the finest athletic talent for a celebration of unity and excellence.
             </p>
           </div>
 
           <div className="p-6 bg-white/40 dark:bg-black/20 backdrop-blur-md rounded-2xl border border-white/20 dark:border-white/10 shadow-sm">
             <h3 className="text-xl font-semibold text-indigo-900 mb-3">Official Welcome Note</h3>
-            <p className="text-gray-700 italic font-medium">
+            <p className="text-gray-700 italic font-medium text-xs sm:text-sm md:text-base">
               "A Warm Welcome to the South Zone Contingents"
             </p>
-            <p className="text-gray-600 mt-2 text-sm leading-relaxed text-justify">
+            <p className="text-gray-600 mt-2 text-xs sm:text-sm leading-relaxed text-justify">
               Anna University and K.S. Rangasamy College of Technology are honored to host teams from across South India. We deeply value the presence of every player and official, dedicating ourselves to ensuring you enjoy the renowned hospitality of Tamil Nadu. May your time here be defined by memorable camaraderie and spirited competition.
             </p>
           </div>
@@ -55,8 +55,8 @@ const SpiritSection = () => {
                 <li key={index} className="flex items-start gap-3">
                   <div className="mt-1.5 h-2 w-2 rounded-full bg-orange-500 shrink-0" />
                   <div className="text-justify">
-                    <span className="font-medium text-gray-900">{item.title}:</span>{" "}
-                    <span className="text-gray-600 text-sm">{item.text}</span>
+                    <span className="font-medium text-gray-900 text-xs sm:text-sm md:text-base">{item.title}:</span>{" "}
+                    <span className="text-gray-600 text-xs sm:text-sm">{item.text}</span>
                   </div>
                 </li>
               ))}

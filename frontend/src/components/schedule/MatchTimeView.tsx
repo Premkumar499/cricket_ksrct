@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils";
 import MatchScheduleTable from "@/components/schedule/MatchScheduleTable";
 import { SESSIONS } from "@/data/scheduleData";
 import { TEAM_POOLS } from "@/data/teamsData";
-import { useData } from "@/context/DataContext";
+import { useData, type ApiMatch } from "@/context/DataContext";
 
-const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: Record<string, unknown>[] }) => {
+const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: ApiMatch[] }) => {
   const { matches: ctxMatches } = useData();
   const allMatches = scheduleMatches || ctxMatches;
 

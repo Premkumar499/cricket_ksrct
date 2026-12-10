@@ -18,8 +18,8 @@ const Teams = () => {
 
   return (
     <AppLayout>
-      <div className="p-4 space-y-4">
-        <h1 className="text-2xl font-bold text-foreground">
+      <div className="p-3 sm:p-4 space-y-3 sm:space-y-4">
+        <h1 className="text-lg sm:text-2xl font-bold text-foreground">
           Participating Teams ({filteredTeams.length})
         </h1>
 
@@ -33,7 +33,7 @@ const Teams = () => {
           />
         </div>
 
-        <div className="flex flex-col gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
           {filteredTeams.map((team) => (
             <TeamCard
               key={team.id}

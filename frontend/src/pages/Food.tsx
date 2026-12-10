@@ -4,9 +4,34 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Utensils, Clock, MapPin, Leaf, AlertCircle, Navigation } from "lucide-react";
 import { useData } from "@/context/DataContext";
 
+const DEFAULT_OFFICIAL_MEALS = [
+  {
+    id: "meal-breakfast",
+    meal: "Breakfast",
+    time: "07:00 AM – 09:00 AM",
+    venue: "KSRCT Mess / Dining Hall",
+    cost: "Rs. 100/- (Cash only)",
+  },
+  {
+    id: "meal-lunch",
+    meal: "Lunch",
+    time: "12:00 PM – 02:30 PM",
+    venue: "KSRCT Mess / Dining Hall",
+    cost: "Rs. 150/- (Cash only)",
+  },
+  {
+    id: "meal-dinner",
+    meal: "Dinner",
+    time: "07:30 PM – 09:30 PM",
+    venue: "KSRCT Mess / Dining Hall",
+    cost: "Rs. 100/- (Cash only)",
+  },
+];
+
 const Food = () => {
   const { foodSpots } = useData();
-  const officialMeals = foodSpots.filter((f) => f.category === "OFFICIAL_MEAL");
+  const apiOfficialMeals = foodSpots.filter((f) => f.category === "OFFICIAL_MEAL");
+  const officialMeals = apiOfficialMeals.length > 0 ? apiOfficialMeals : DEFAULT_OFFICIAL_MEALS;
   const nearbyPlaces = foodSpots.filter(
     (f) => !f.category || f.category === "NEARBY_RESTAURANT"
   );

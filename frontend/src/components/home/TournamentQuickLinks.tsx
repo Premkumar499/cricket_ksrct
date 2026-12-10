@@ -72,14 +72,14 @@ const TournamentQuickLinks = () => {
             </div>
             <div className="flex-1 space-y-2">
               <h3 className="text-xl md:text-2xl font-bold text-foreground">Tournament Updates</h3>
-              <p className="text-muted-foreground text-sm md:text-base max-w-2xl leading-relaxed text-justify">
+              <p className="text-muted-foreground text-xs sm:text-sm md:text-base max-w-2xl leading-relaxed text-justify">
                 A dedicated WhatsApp group has been created for the tournament to provide further details and updates. 
                 All participants and officials are encouraged to join for real-time information.
               </p>
             </div>
             <Button 
-              size="lg" 
-              className="bg-green-600 text-white shadow-lg transition-all duration-300 min-w-[200px] gap-2 h-12 rounded-xl"
+              size="default" 
+              className="bg-green-600 text-white shadow-lg transition-all duration-300 min-w-[180px] sm:min-w-[200px] gap-2 h-10 sm:h-12 text-sm sm:text-base rounded-xl"
               onClick={() => window.open("https://chat.whatsapp.com/HEJ7diAJAc12i0IzdfeCm7?s=cl&p=a&iam=2", "_blank", "noopener,noreferrer")}
             >
               Join WhatsApp Group
@@ -89,7 +89,7 @@ const TournamentQuickLinks = () => {
         </motion.div>
 
         {/* Organizers Section (Centered Row) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4">
           {organizerLinks.map((link, index) => (
              <motion.div
                 key={link.label}
@@ -97,15 +97,17 @@ const TournamentQuickLinks = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="h-full"
+                className={`h-full ${
+                  index === 2 ? "col-span-2 md:col-span-1 mx-auto w-[calc(50%-0.3125rem)] md:w-full" : ""
+                }`}
               >
                 <Link to={link.path} className="block h-full group">
-                  <div className={`h-full bg-white/40 dark:bg-black/20 dark: backdrop-blur-md border border-white/20 dark:border-white/10 ${link.border} p-3.5 sm:p-4 rounded-xl transition-all duration-300 shadow-sm flex flex-row items-center justify-center gap-3 text-left`}>
-                    <div className={`p-2.5 sm:p-3 rounded-full transition-all duration-300 ${link.bg}`}>
-                      <link.icon className={`w-5 h-5 sm:w-6 sm:h-6 ${link.color}`} />
+                  <div className={`h-full bg-white/40 dark:bg-black/20 dark: backdrop-blur-md border border-white/20 dark:border-white/10 ${link.border} p-2.5 sm:p-4 rounded-xl transition-all duration-300 shadow-sm flex flex-row items-center justify-center gap-2 sm:gap-3 text-left`}>
+                    <div className={`p-2 sm:p-3 rounded-full transition-all duration-300 ${link.bg} shrink-0`}>
+                      <link.icon className={`w-4 h-4 sm:w-6 sm:h-6 ${link.color}`} />
                     </div>
                     <div>
-                      <span className={`block font-bold text-sm sm:text-base text-foreground/90 transition-colors`}>
+                      <span className={`block font-bold text-xs sm:text-sm md:text-base text-foreground/90 transition-colors`}>
                         {link.label}
                       </span>
                       <span className="text-[10px] sm:text-xs text-muted-foreground font-medium uppercase tracking-wider">Official Partner</span>
@@ -133,7 +135,7 @@ const TournamentQuickLinks = () => {
                     <div className={`p-3 rounded-full transition-all duration-300 ${link.bg}`}>
                       <link.icon className={`w-6 h-6 ${link.color}`} />
                     </div>
-                    <span className={`font-semibold text-sm md:text-base text-foreground/80} transition-colors`}>
+                    <span className={`font-semibold text-xs sm:text-sm md:text-base text-foreground/80 transition-colors`}>
                       {link.label}
                     </span>
                   </div>

@@ -17,26 +17,15 @@ interface TeamCardProps {
 
 const TeamCard = ({ team }: TeamCardProps) => {
   return (
-    <Card className="bg-card/60 backdrop-blur-lg border border-white/20 shadow-lg p-0 overflow-hidden h-full">
-      <div className="p-5 flex items-start gap-4 relative">
-        <div className="w-16 h-16 bg-gradient-to-br from-primary to-primary/80 rounded-2xl flex items-center justify-center shadow-lg">
-          <span className="text-xl font-bold text-primary-foreground font-serif">{team.shortName}</span>
+    <Card className="bg-card/60 backdrop-blur-lg border border-white/20 shadow-lg p-0 overflow-hidden h-full flex flex-col justify-between">
+      <div className="p-2.5 sm:p-5 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-4 relative">
+        <div className="w-10 h-10 sm:w-16 sm:h-16 bg-gradient-to-br from-primary to-primary/80 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-lg shrink-0">
+          <span className="text-sm sm:text-xl font-bold text-primary-foreground font-serif">{team.shortName}</span>
         </div>
 
-        <div className="flex-1 z-10">
-          <h3 className="font-bold text-lg text-foreground">{team.name}</h3>
-          <p className="text-sm text-muted-foreground font-medium leading-tight mt-1">{team.university}</p>
-        </div>
-      </div>
-
-      <div className="bg-muted/50 px-5 py-3 grid grid-cols-2 gap-4 text-xs font-medium border-t border-border/50">
-        <div className="flex items-center gap-2 text-foreground/80">
-          <User className="h-3.5 w-3.5 text-accent" />
-          <span className="truncate">Mgr: {team.manager}</span>
-        </div>
-        <div className="flex items-center gap-2 text-foreground/80">
-          <Users className="h-3.5 w-3.5 text-accent" />
-          <span>{team.playerCount} Players</span>
+        <div className="flex-1 z-10 min-w-0">
+          <h3 className="font-bold text-xs sm:text-lg text-foreground leading-tight">{team.name}</h3>
+          <p className="text-[10px] sm:text-sm text-muted-foreground font-medium leading-tight mt-0.5 sm:mt-1">{team.university}</p>
         </div>
       </div>
     </Card>

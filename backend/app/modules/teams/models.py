@@ -41,29 +41,3 @@ class Team(Base, TimestampMixin):
     manager_name: Mapped[str | None] = mapped_column(String(120), nullable=True)
     manager_phone: Mapped[str | None] = mapped_column(String(32), nullable=True)
     coach_name: Mapped[str | None] = mapped_column(String(120), nullable=True)
-
-    players: Mapped[list["TeamPlayer"]] = relationship(
-        "TeamPlayer",
-        back_populates="team",
-        cascade="all, delete-orphan",
-        lazy="selectin",
-    )
-
-
-class TeamPlayer(Base, TimestampMixin):
-    __tablename__ = "team_players"
-    __table_args__ = (Index("ix_team_players_team_id", "team_id"),)
-
-    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    team_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True),
-        ForeignKey("teams.id", ondelete="CASCADE"),
-        nullable=False,
-    )
-    full_name: Mapped[str] = mapped_column(String(120), nullable=False)
-    jersey_number: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
-    playing_role: Mapped[str | None] = mapped_column(String(64), nullable=True)
-    aiu_number_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
-    is_captain: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
-
-    team: Mapped["Team"] = relationship("Team", back_populates="players")

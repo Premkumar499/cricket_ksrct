@@ -16,6 +16,7 @@ from app.db.session import build_engine, build_session_factory, ensure_sqlite_sc
 from app.integrations.cache import CacheService
 from app.integrations.storage import LocalMediaStorage
 from app.middleware.observability import ObservabilityMiddleware
+from app.middleware.rate_limit import RateLimitMiddleware
 from app.modules.events.broker import EventBroker
 from app.utils.idempotency import IdempotencyStore
 
@@ -83,6 +84,7 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
     )
 
     app.add_middleware(ObservabilityMiddleware)
+    app.add_middleware(RateLimitMiddleware)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,

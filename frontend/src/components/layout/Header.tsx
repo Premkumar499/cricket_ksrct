@@ -29,9 +29,9 @@ const Header = () => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ type: "spring", stiffness: 100, damping: 20 }}
-      className="sticky top-0 z-40 glass w-full flex flex-col"
+      className="sticky top-0 z-40 glass w-full flex flex-col pt-[max(env(safe-area-inset-top),0.75rem)] md:pt-0"
     >
-      <div className="flex items-center justify-between px-3 md:px-4 py-2 md:py-3 max-w-7xl mx-auto relative h-14 md:h-20 w-full">
+      <div className="flex items-center justify-between px-3 md:px-4 py-2.5 md:py-3 max-w-7xl mx-auto relative h-16 md:h-20 w-full">
         
         {/* Left Side: Mobile Menu Trigger */}
         <div className="flex items-center z-50">

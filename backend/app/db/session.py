@@ -77,8 +77,10 @@ def build_engine(settings: Settings) -> AsyncEngine:
     return create_async_engine(
         settings.database_url,
         pool_pre_ping=True,
-        pool_size=settings.db_pool_size,
-        max_overflow=settings.db_max_overflow,
+        pool_size=max(settings.db_pool_size, 10),
+        max_overflow=min(settings.db_max_overflow, 10),
+        pool_timeout=5.0,
+        pool_use_lifo=True,
         pool_recycle=settings.db_pool_recycle,
         echo=settings.debug,
         connect_args=connect_args,

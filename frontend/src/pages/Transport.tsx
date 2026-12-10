@@ -48,28 +48,23 @@ const Transport = () => {
 
         <div className="space-y-4">
           <h2 className="text-lg font-bold text-foreground font-serif">Transportation Arrangements</h2>
-          <div className="grid gap-4 md:grid-cols-1">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
             {transportArrangements.map((item, index) => (
-              <Card key={index} className="glass-card p-4 transition-colors overflow-hidden">
-                <div className="flex items-start gap-4 z-10 relative">
-                  <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+              <Card
+                key={index}
+                className={`glass-card p-3 sm:p-4 transition-colors overflow-hidden ${
+                  index === 2 ? "col-span-2 lg:col-span-1 mx-auto w-[calc(50%-0.3125rem)] lg:w-full" : ""
+                }`}
+              >
+                <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2 sm:gap-4 z-10 relative">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
                     {item.icon}
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-bold text-foreground mb-1">{item.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-3 text-justify">
+                    <h3 className="font-bold text-xs sm:text-base text-foreground mb-1 leading-tight">{item.title}</h3>
+                    <p className="text-[11px] sm:text-sm text-muted-foreground leading-snug sm:leading-relaxed">
                       {item.description}
                     </p>
-                    {item.image && (
-                      <div className="relative h-48 w-full rounded-xl overflow-hidden mt-3 shadow-md transition-shadow">
-                        <img
-                          src={item.image}
-                          alt={`${item.title} location`}
-                          className="w-full h-full object-cover transition-transform duration-500"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
-                      </div>
-                    )}
                   </div>
                 </div>
               </Card>
@@ -82,12 +77,12 @@ const Transport = () => {
             <Info className="h-5 w-5 text-primary" />
             Instructions
           </h2>
-          <Card className="glass-card p-5">
-            <ul className="space-y-3">
+          <Card className="glass-card p-3 sm:p-5">
+            <ul className="grid grid-cols-2 lg:grid-cols-1 gap-2 sm:gap-3">
               {instructions.map((instruction, index) => {
                 const [label, content] = instruction.split(": ");
                 return (
-                  <li key={index} className="flex items-start gap-4 text-sm md:text-base text-foreground/90 bg-primary/5 p-4 rounded-xl border border-primary/10">
+                  <li key={index} className="flex items-start gap-2 sm:gap-4 text-[11px] sm:text-sm md:text-base text-foreground/90 bg-primary/5 p-2.5 sm:p-4 rounded-xl border border-primary/10">
                     <div className="mt-1.5 w-2 h-2 rounded-full bg-primary flex-shrink-0" />
                     <div className="flex-1 space-y-1">
                       <span className="block font-bold text-primary uppercase tracking-wide text-xs md:text-sm">
@@ -109,17 +104,22 @@ const Transport = () => {
             <Phone className="h-5 w-5 text-primary" />
             Transport In-charges
           </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
             {coordinators.map((coordinator, index) => (
-              <Card key={index} className="glass-card p-4 flex flex-col justify-between">
+              <Card
+                key={index}
+                className={`glass-card p-3 sm:p-4 flex flex-col justify-between ${
+                  index === 2 ? "col-span-2 lg:col-span-1 mx-auto w-[calc(50%-0.3125rem)] lg:w-full" : ""
+                }`}
+              >
                 <div>
-                  <h3 className="font-bold text-foreground text-lg">{coordinator.name}</h3>
-                  <p className="text-sm text-muted-foreground mb-4">{coordinator.role}</p>
+                  <h3 className="font-bold text-foreground text-xs sm:text-lg leading-tight">{coordinator.name}</h3>
+                  <p className="text-[11px] sm:text-sm text-muted-foreground mt-0.5 mb-2.5 sm:mb-4 leading-snug">{coordinator.role}</p>
                 </div>
                 {coordinator.phone && (
-                  <Button variant="outline" className="w-full group" asChild>
+                  <Button variant="outline" size="sm" className="w-full h-8 sm:h-9 text-xs sm:text-sm group" asChild>
                     <a href={`tel:+91${coordinator.phone}`}>
-                      <Phone className="h-4 w-4 mr-2 transition-colors" />
+                      <Phone className="h-3 w-3 sm:h-4 sm:w-4 mr-1.5 sm:mr-2 transition-colors" />
                       {coordinator.phone}
                     </a>
                   </Button>
