@@ -245,7 +245,7 @@ export default function ManageMatches() {
                   </div>
                   <div className="flex gap-2 self-end sm:self-center">
                     <Button variant="outline" size="sm" onClick={() => openEditDialog(match)}>
-                      Update Score / Ground
+                      Update Match / Ground
                     </Button>
                     <Button
                       variant="ghost"
@@ -454,47 +454,6 @@ export default function ManageMatches() {
                     )}
                   </SelectContent>
                 </Select>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4 border-t pt-4">
-                <div className="space-y-2">
-                  <Label className="truncate block">{editingMatch.team1} Score</Label>
-                  <Input
-                    value={scoreForm.team1_score_display}
-                    onChange={(e) =>
-                      setScoreForm({ ...scoreForm, team1_score_display: e.target.value })
-                    }
-                    placeholder="e.g. 148/7 (20.0)"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label className="truncate block">{editingMatch.team2} Score</Label>
-                  <Input
-                    value={scoreForm.team2_score_display}
-                    onChange={(e) =>
-                      setScoreForm({ ...scoreForm, team2_score_display: e.target.value })
-                    }
-                    placeholder="e.g. 152/4 (18.4)"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <Label>Result Summary</Label>
-                <Input
-                  value={scoreForm.result_summary}
-                  onChange={(e) => setScoreForm({ ...scoreForm, result_summary: e.target.value })}
-                  placeholder="e.g. Annamalai University won by 6 wickets"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label>Player of the Match</Label>
-                <Input
-                  value={scoreForm.player_of_match}
-                  onChange={(e) => setScoreForm({ ...scoreForm, player_of_match: e.target.value })}
-                  placeholder="Player Name"
-                />
               </div>
 
               <DialogFooter className="gap-2">

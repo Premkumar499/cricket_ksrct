@@ -9,7 +9,7 @@ const menuItems = [
   { label: "Tourist Attractions", path: "/discover" },
   { label: "Organizing Committee", path: "/committee" },
   { label: "Match Schedule", path: "/schedule" },
-  { label: "Results & Points", path: "/results" },
+  { label: "Match Results", path: "/results" },
   { label: "Venue & Ground", path: "/venue" },
   { label: "Teams", path: "/teams" },
   { label: "Accommodation", path: "/accommodation" },

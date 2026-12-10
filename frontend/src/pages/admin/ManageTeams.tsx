@@ -229,15 +229,13 @@ export default function ManageTeams() {
               <TableHead>Badge</TableHead>
               <TableHead>Name</TableHead>
               <TableHead>Pool</TableHead>
-              <TableHead>Short</TableHead>
-              <TableHead>Captain</TableHead>
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {teams.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
+                <TableCell colSpan={4} className="text-center py-8 text-muted-foreground">
                   No teams found. Add one to get started.
                 </TableCell>
               </TableRow>
@@ -259,8 +257,6 @@ export default function ManageTeams() {
                   </TableCell>
                   <TableCell className="font-medium">{team.name}</TableCell>
                   <TableCell>{team.pool ? `Pool ${String(team.pool).replace("Pool ", "")}` : "-"}</TableCell>
-                  <TableCell>{team.shortName || team.short_name}</TableCell>
-                  <TableCell>{team.captain || team.captain_name || "-"}</TableCell>
                   <TableCell className="text-right space-x-2">
                     <Button variant="ghost" size="icon" onClick={() => handleEdit(team)}>
                       <Edit className="h-4 w-4" />

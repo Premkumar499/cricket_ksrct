@@ -23,7 +23,7 @@ const TournamentQuickLinks = () => {
   const quickLinks = [
     // Match Information - Blue/Cyan Theme
     { label: "Match Schedule", path: "/schedule", icon: CalendarDays, color: "text-blue-600", bg: "bg-blue-100", border: "" },
-    { label: "Results & Points", path: "/results", icon: Trophy, color: "text-blue-600", bg: "bg-blue-100", border: "" },
+    { label: "Match Results", path: "/results", icon: Trophy, color: "text-blue-600", bg: "bg-blue-100", border: "" },
     { label: "Venue & Ground", path: "/venue", icon: MapPin, color: "text-cyan-600", bg: "bg-cyan-100", border: "" },
     { label: "Teams", path: "/teams", icon: Users, color: "text-indigo-600", bg: "bg-indigo-100", border: "" },
 
