@@ -4,6 +4,12 @@ import AppLayout from "@/components/layout/AppLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
   MapPin,
   Navigation,
   Image as ImageIcon,
@@ -34,6 +40,7 @@ const Venue = () => {
     mapLink: string;
   }>({ name: "", description: "", address: "", mapLink: "" });
   const [uploadingVenueId, setUploadingVenueId] = useState<string | null>(null);
+  const [previewImage, setPreviewImage] = useState<{ src: string; name: string } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleAddNew = async () => {
@@ -165,11 +172,11 @@ const Venue = () => {
             ref={fileInputRef}
             className="hidden"
             onChange={handleFileChange}
-            accept="image/jpeg,image/png,image/webp"
+            accept="image/*"
           />
         )}
 
-        <div className="space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {venues.map((venue) => {
             const imgSrc = resolveMediaUrl(venue.image_url || venue.image);
             const mapHref = venue.mapLink || venue.map_link;
@@ -201,9 +208,15 @@ const Venue = () => {
 
                 <div
                   className={`w-full h-48 bg-secondary/5 border-b border-border/50 flex flex-col items-center justify-center text-muted-foreground transition-colors relative ${
-                    isAdmin ? "cursor-pointer" : ""
+                    imgSrc || isAdmin ? "cursor-pointer" : ""
                   }`}
-                  onClick={() => handleImageClick(venue.id)}
+                  onClick={() => {
+                    if (isAdmin) {
+                      handleImageClick(venue.id);
+                    } else if (imgSrc) {
+                      setPreviewImage({ src: imgSrc, name: venue.name });
+                    }
+                  }}
                 >
                   {imgSrc ? (
                     <img
@@ -299,6 +312,30 @@ const Venue = () => {
             );
           })}
         </div>
+
+        <Dialog
+          open={Boolean(previewImage)}
+          onOpenChange={(open) => {
+            if (!open) setPreviewImage(null);
+          }}
+        >
+          <DialogContent className="max-w-2xl p-4 sm:p-6">
+            <DialogHeader>
+              <DialogTitle className="pr-8 truncate">
+                {previewImage?.name || "Venue Photo"}
+              </DialogTitle>
+            </DialogHeader>
+            {previewImage && (
+              <div className="max-h-[70vh] overflow-hidden rounded-lg bg-muted/30 flex items-center justify-center">
+                <img
+                  src={previewImage.src}
+                  alt={previewImage.name}
+                  className="max-h-[70vh] w-auto object-contain"
+                />
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
 
       <DeleteConfirmModal

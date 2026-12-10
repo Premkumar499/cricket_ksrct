@@ -306,7 +306,7 @@ export default function ManageGallery() {
                   multiple
                   ref={fileInputRef}
                   className="sr-only"
-                  accept="image/jpeg,image/png,image/webp"
+                  accept="image/*"
                   onChange={handleFileSelect}
                 />
 
@@ -318,7 +318,7 @@ export default function ManageGallery() {
                     Click to upload or drag and drop
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    Select multiple JPG, PNG, or WebP images
+                    Select multiple images (any format)
                   </p>
                 </div>
               </label>
