@@ -166,13 +166,7 @@ async def create_team(
         manager_phone=payload.manager_phone,
         coach_name=payload.coach_name,
     )
-    for p_name in [p.strip() for p in payload.players if p.strip()]:
-        team.players.append(
-            TeamPlayer(
-                full_name=p_name,
-                is_captain=(payload.captain_name is not None and p_name == payload.captain_name),
-            )
-        )
+    # Note: players relationship removed in simplified schema
     db.add(team)
     try:
         await db.flush()
@@ -228,14 +222,8 @@ async def update_team(
         team.logo_url = payload.logo_url if payload.logo_url and payload.logo_url != "🏏" else None
 
     if payload.players is not None:
-        team.players.clear()
-        for p_name in [p.strip() for p in payload.players if p.strip()]:
-            team.players.append(
-                TeamPlayer(
-                    full_name=p_name,
-                    is_captain=(team.captain_name is not None and p_name == team.captain_name),
-                )
-            )
+        # Note: players relationship removed in simplified schema
+        pass
 
     add_audit_log(
         db,
