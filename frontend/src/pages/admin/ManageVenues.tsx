@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { DeleteConfirmModal } from "@/components/ui/delete-confirm-modal";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useData } from "@/context/DataContext";
@@ -16,6 +17,8 @@ export default function ManageVenues() {
   const navigate = useNavigate();
   const [isAdding, setIsAdding] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -75,13 +78,21 @@ export default function ManageVenues() {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this venue?")) return;
+  const handleDelete = (id: string) => {
+    setDeleteTargetId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTargetId) return;
+    setIsDeleting(true);
     try {
-      await deleteVenue(id);
+      await deleteVenue(deleteTargetId);
       toast.success("Venue deleted");
+      setDeleteTargetId(null);
     } catch (err: unknown) {
       toast.error((err instanceof Error ? err.message : undefined) || "Failed to delete venue");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -213,6 +224,15 @@ export default function ManageVenues() {
           </CardContent>
         </Card>
       )}
+
+      <DeleteConfirmModal
+        open={Boolean(deleteTargetId)}
+        onOpenChange={(open) => !open && setDeleteTargetId(null)}
+        onConfirm={confirmDelete}
+        title="Delete Venue?"
+        description="Are you sure you want to delete this venue? This action cannot be undone."
+        isLoading={isDeleting}
+      />
     </div>
   );
 }

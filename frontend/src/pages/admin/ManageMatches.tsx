@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { DeleteConfirmModal } from "@/components/ui/delete-confirm-modal";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useData, type ApiMatch } from "@/context/DataContext";
@@ -29,6 +30,8 @@ export default function ManageMatches() {
   const navigate = useNavigate();
   const [isAdding, setIsAdding] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [search, setSearch] = useState("");
   const [editingMatch, setEditingMatch] = useState<ApiMatch | null>(null);
   const [isEditOpen, setIsEditOpen] = useState(false);
@@ -156,13 +159,21 @@ export default function ManageMatches() {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this match?")) return;
+  const handleDelete = (id: string) => {
+    setDeleteTargetId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTargetId) return;
+    setIsDeleting(true);
     try {
-      await deleteMatch(id);
+      await deleteMatch(deleteTargetId);
       toast.success("Match deleted");
+      setDeleteTargetId(null);
     } catch (err: unknown) {
       toast.error((err instanceof Error ? err.message : undefined) || "Cannot delete match");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -468,6 +479,15 @@ export default function ManageMatches() {
           )}
         </DialogContent>
       </Dialog>
+
+      <DeleteConfirmModal
+        open={Boolean(deleteTargetId)}
+        onOpenChange={(open) => !open && setDeleteTargetId(null)}
+        onConfirm={confirmDelete}
+        title="Delete Match?"
+        description="Are you sure you want to delete this match? This action cannot be undone."
+        isLoading={isDeleting}
+      />
     </div>
   );
 }
