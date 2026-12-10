@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     debug: bool = False
 
     # Database
-    database_url: str = "postgresql+asyncpg://sziu_user:sziu_dev_password@localhost:5433/sziu_cricket"
+    database_url: str = f"sqlite+aiosqlite:///{(Path(__file__).resolve().parents[2] / 'offline.db').as_posix()}"
     db_pool_size: int = 5
     db_max_overflow: int = 5
     db_pool_recycle: int = 1800

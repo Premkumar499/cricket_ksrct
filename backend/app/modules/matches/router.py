@@ -9,6 +9,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
+from sqlalchemy.orm.exc import StaleDataError
 
 from app.api.dependencies import get_cache, get_db, get_event_broker, require_roles
 from app.core.exceptions import ConflictError, NotFoundError, ValidationDomainError
@@ -399,6 +400,13 @@ async def update_match_schedule(
     saved_id = m.id
     try:
         await db.commit()
+    except StaleDataError as exc:
+        await db.rollback()
+        raise ConflictError(
+            "CONCURRENT_MODIFICATION",
+            "Match was modified by another administrator. Refresh and retry.",
+            details={"expected_version": payload.version},
+        ) from exc
     except IntegrityError as exc:
         await db.rollback()
         raise ConflictError(

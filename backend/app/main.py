@@ -12,7 +12,7 @@ from app.core.config import Settings, get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging, get_logger
 from app.core.telemetry import setup_telemetry
-from app.db.session import build_engine, build_session_factory
+from app.db.session import build_engine, build_session_factory, ensure_sqlite_schema
 from app.integrations.cache import CacheService
 from app.integrations.storage import LocalMediaStorage
 from app.middleware.observability import ObservabilityMiddleware
@@ -32,6 +32,10 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI):
         engine = build_engine(settings)
         session_factory = build_session_factory(engine)
+        if settings.database_url.startswith("sqlite"):
+            async with engine.begin() as connection:
+                await connection.run_sync(ensure_sqlite_schema)
+            logger.info("offline_database_ready", database_url=settings.database_url)
         redis_client: Redis | None = None
         if settings.redis_url:
             try:

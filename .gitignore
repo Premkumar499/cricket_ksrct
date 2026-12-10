@@ -24,6 +24,7 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 backend/media/
+backend/offline.db
 
 # Environment variables
 .env

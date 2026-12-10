@@ -71,6 +71,7 @@ class Match(Base, TimestampMixin):
             postgresql_where=text(
                 "venue_id IS NOT NULL AND status NOT IN ('ABANDONED', 'SCRATCHED')"
             ),
+            sqlite_where=text("venue_id IS NOT NULL AND status NOT IN ('ABANDONED', 'SCRATCHED')"),
         ),
     )
 
@@ -136,6 +137,7 @@ class Match(Base, TimestampMixin):
     result_summary: Mapped[str | None] = mapped_column(String(255), nullable=True)
     player_of_match: Mapped[str | None] = mapped_column(String(120), nullable=True)
     version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    __mapper_args__ = {"version_id_col": version, "version_id_generator": False}
 
     # lazy="select" keeps FOR UPDATE queries on the matches table free of LEFT OUTER JOINs.
     # PostgreSQL rejects "FOR UPDATE cannot be applied to the nullable side of an outer join".

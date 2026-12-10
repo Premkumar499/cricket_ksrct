@@ -17,6 +17,16 @@ Full-stack tournament platform organized by **Anna University Sports Board (AUSB
 
 ## Quick Start (Local Development)
 
+### Offline SQLite (no Docker required)
+```bash
+cd backend
+uv sync --all-groups
+.venv/Scripts/python.exe scripts/seed_tournament_2026.py
+.venv/Scripts/uvicorn.exe app.main:app --reload --port 8000
+```
+The backend uses `backend/offline.db` from `backend/.env`. To switch back to PostgreSQL,
+set `DATABASE_URL=postgresql+asyncpg://...` and run through Alembic.
+
 ### 1. Start PostgreSQL 16 & Redis 7
 ```bash
 docker compose up -d postgres redis

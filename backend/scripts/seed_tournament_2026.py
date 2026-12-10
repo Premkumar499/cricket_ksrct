@@ -39,7 +39,7 @@ from app.db.registry import (
     User,
     Venue,
 )
-from app.db.session import build_engine, build_session_factory
+from app.db.session import build_engine, build_session_factory, ensure_sqlite_schema
 
 
 def _derive_short_name(name: str) -> str:
@@ -498,12 +498,18 @@ async def seed_all(session: AsyncSession) -> dict[str, int]:
         )
 
     await session.commit()
-    return {"teams": len(teams_by_name), "matches": len(matches_by_num)}
+    return {
+        "teams": len({team.id for team in teams_by_name.values()}),
+        "matches": len(matches_by_num),
+    }
 
 
 async def main() -> None:
     settings = get_settings()
     engine = build_engine(settings)
+    if settings.database_url.startswith("sqlite"):
+        async with engine.begin() as connection:
+            await connection.run_sync(ensure_sqlite_schema)
     factory = build_session_factory(engine)
     async with factory() as session:
         counts = await seed_all(session)

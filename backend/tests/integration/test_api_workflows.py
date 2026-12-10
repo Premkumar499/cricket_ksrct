@@ -3,6 +3,9 @@ from io import BytesIO
 
 import httpx
 from PIL import Image
+from sqlalchemy import select
+
+from app.modules.audit.models import AuditLog
 
 
 async def test_health_and_correlation_headers(client: httpx.AsyncClient):
@@ -36,7 +39,7 @@ async def test_tournament_teams_and_etag_304(client: httpx.AsyncClient):
     assert any("ANNA UNIVERSITY" in n for n in names)
 
 
-async def test_auth_refresh_rotation(client: httpx.AsyncClient):
+async def test_auth_refresh_rotation(client: httpx.AsyncClient, app_instance):
     from app.core.config import get_settings
 
     settings = get_settings()
@@ -49,6 +52,14 @@ async def test_auth_refresh_rotation(client: httpx.AsyncClient):
     )
     assert login_res.status_code == 200
     first_refresh = login_res.json()["data"]["refresh_token"]
+    async with app_instance.state.session_factory() as session:
+        audit_log = await session.scalar(
+            select(AuditLog)
+            .where(AuditLog.action == "AUTH_LOGIN_SUCCESS")
+            .order_by(AuditLog.id.desc())
+        )
+    assert audit_log is not None
+    assert audit_log.id > 0
 
     rot_res = await client.post(
         "/api/v1/auth/refresh", json={"refresh_token": first_refresh}

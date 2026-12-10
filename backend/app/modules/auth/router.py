@@ -169,7 +169,10 @@ async def refresh_access_token(
         response.delete_cookie(settings.refresh_cookie_name, path="/api/v1/auth")
         raise UnauthorizedError("REFRESH_TOKEN_REVOKED", "Session revoked due to token reuse")
 
-    if stored.expires_at < now:
+    expires_at = stored.expires_at
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=UTC)
+    if expires_at < now:
         stored.revoked_at = now
         await db.commit()
         raise UnauthorizedError("REFRESH_TOKEN_EXPIRED", "Refresh token expired")

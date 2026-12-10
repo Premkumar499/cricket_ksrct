@@ -5,6 +5,7 @@ from typing import Any
 from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
+from sqlalchemy.orm.exc import StaleDataError
 
 from app.core.exceptions import ConflictError, ForbiddenError, NotFoundError, ValidationDomainError
 from app.core.telemetry import TOURNAMENT_SCORE_UPDATES_TOTAL
@@ -336,7 +337,15 @@ async def update_match_score_and_advance_bracket(
             if changed:
                 dm.version += 1
 
-    await db.flush()
+    try:
+        await db.flush()
+    except StaleDataError as exc:
+        await db.rollback()
+        raise ConflictError(
+            "CONCURRENT_MODIFICATION",
+            "Match was updated by another user. Refresh and try again.",
+            details={"expected_version": payload.version},
+        ) from exc
     if affected_teams:
         await recompute_team_standings(db, target.tournament_id, affected_teams)
 
