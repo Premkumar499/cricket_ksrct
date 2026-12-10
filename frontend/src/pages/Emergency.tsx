@@ -11,7 +11,7 @@ const localHospitals = [
     distance: "2 km",
     phone: "+91 98765 00030",
     available24x7: true,
-    mapLink: "https://maps.app.goo.gl/UbX2dtHEHPKjLZx49",
+    mapLink: "https://maps.app.goo.gl/hDDyTLg1BZkv26oq9",
     type: "Multi-Specialty Hospital",
   },
   {
