@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { DeleteConfirmModal } from "@/components/ui/delete-confirm-modal";
 import AppLayout from "@/components/layout/AppLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -47,13 +48,24 @@ const Venue = () => {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!window.confirm("Are you sure you want to delete this venue?")) return;
+  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const handleDelete = (id: string) => {
+    setDeleteTargetId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTargetId) return;
+    setIsDeleting(true);
     try {
-      await deleteVenue(id);
+      await deleteVenue(deleteTargetId);
       toast.success("Venue deleted");
+      setDeleteTargetId(null);
     } catch (err: unknown) {
       toast.error((err instanceof Error ? err.message : undefined) || "Failed to delete venue");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -277,6 +289,15 @@ const Venue = () => {
           })}
         </div>
       </div>
+
+      <DeleteConfirmModal
+        open={Boolean(deleteTargetId)}
+        onOpenChange={(open) => !open && setDeleteTargetId(null)}
+        onConfirm={confirmDelete}
+        title="Delete Venue?"
+        description="Are you sure you want to delete this venue? This action cannot be undone."
+        isLoading={isDeleting}
+      />
     </AppLayout>
   );
 };

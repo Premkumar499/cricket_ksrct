@@ -2,11 +2,12 @@ import { useState, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useData } from "@/context/DataContext";
-import { ArrowLeft, Plus, Trash2, Upload, X } from "lucide-react";
+import { ArrowLeft, Check, Plus, Trash2, Upload, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { resolveMediaUrl } from "@/lib/apiClient";
+import { DeleteConfirmModal } from "@/components/ui/delete-confirm-modal";
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
@@ -18,6 +19,27 @@ interface QueuedFile {
 
 export default function ManageGallery() {
   const { galleryImages, uploadGalleryPhoto, deleteGalleryPhoto } = useData();
+  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
+  const [isBulkDeleteOpen, setIsBulkDeleteOpen] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const toggleSelect = (id: string) => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const selectAll = () => {
+    setSelectedIds(new Set(galleryImages.map((img) => img.id)));
+  };
+
+  const clearSelection = () => {
+    setSelectedIds(new Set());
+  };
   const navigate = useNavigate();
   const [isAdding, setIsAdding] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -110,13 +132,46 @@ export default function ManageGallery() {
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this photo?")) return;
+  const handleDelete = (id: string) => {
+    setDeleteTargetId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTargetId) return;
+    setIsDeleting(true);
     try {
-      await deleteGalleryPhoto(id);
+      await deleteGalleryPhoto(deleteTargetId);
+      setSelectedIds((prev) => {
+        const next = new Set(prev);
+        next.delete(deleteTargetId);
+        return next;
+      });
       toast.success("Photo deleted");
+      setDeleteTargetId(null);
     } catch (err: unknown) {
       toast.error((err instanceof Error ? err.message : undefined) || "Failed to delete photo");
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
+  const confirmBulkDelete = async () => {
+    const ids = Array.from(selectedIds);
+    if (ids.length === 0) return;
+    setIsDeleting(true);
+    try {
+      const results = await Promise.allSettled(ids.map((id) => deleteGalleryPhoto(id)));
+      const failed = results.filter((r) => r.status === "rejected").length;
+      const succeeded = ids.length - failed;
+      if (failed === 0) {
+        toast.success(`Deleted ${succeeded} ${succeeded === 1 ? "photo" : "photos"}`);
+      } else {
+        toast.error(`Deleted ${succeeded} photos, ${failed} failed`);
+      }
+      setSelectedIds(new Set());
+      setIsBulkDeleteOpen(false);
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -135,19 +190,67 @@ export default function ManageGallery() {
             <Plus className="h-4 w-4" /> Add New Photo
           </Button>
 
+          {selectedIds.size > 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-200 bg-blue-50/80 p-3">
+              <span className="text-sm font-semibold text-blue-900">
+                {selectedIds.size} Selected
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={selectAll}
+                  disabled={selectedIds.size === galleryImages.length}
+                >
+                  Select All
+                </Button>
+                <Button
+                  type="button"
+                  variant="destructive"
+                  size="sm"
+                  className="gap-1.5"
+                  onClick={() => setIsBulkDeleteOpen(true)}
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  Delete Selected
+                </Button>
+              </div>
+            </div>
+          )}
+
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {galleryImages.map((img) => (
+            {galleryImages.map((img) => {
+              const isSelected = selectedIds.has(img.id);
+              return (
               <Card
                 key={img.id}
-                className="overflow-hidden group relative bg-background border-border/60"
+                className={`overflow-hidden group relative bg-background transition-all ${
+                  isSelected
+                    ? "ring-2 ring-blue-600 border-blue-600 shadow-md"
+                    : "border-border/60"
+                }`}
               >
                 <div className="aspect-square relative">
                   <img
                     src={resolveMediaUrl(img.thumbnail_url || img.src || img.image_url)}
                     alt={img.caption}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500"
+                    onClick={() => toggleSelect(img.id)}
+                    className="h-full w-full object-cover transition-transform duration-500 cursor-pointer"
                   />
+                  <button
+                    type="button"
+                    onClick={() => toggleSelect(img.id)}
+                    aria-label={isSelected ? "Deselect photo" : "Select photo"}
+                    className={`absolute top-2 left-2 h-7 w-7 rounded-md border-2 flex items-center justify-center shadow z-10 transition-colors ${
+                      isSelected
+                        ? "bg-blue-600 border-blue-600 text-white"
+                        : "bg-white/90 border-slate-300 text-transparent hover:border-blue-500"
+                    }`}
+                  >
+                    <Check className="h-4 w-4 stroke-[3]" />
+                  </button>
                   <Button
                     variant="destructive"
                     size="icon"
@@ -164,7 +267,8 @@ export default function ManageGallery() {
                   )}
                 </div>
               </Card>
-            ))}
+              );
+            })}
           </div>
         </div>
       ) : (
@@ -295,6 +399,24 @@ export default function ManageGallery() {
           </CardContent>
         </Card>
       )}
+
+      <DeleteConfirmModal
+        open={Boolean(deleteTargetId)}
+        onOpenChange={(open) => !open && setDeleteTargetId(null)}
+        onConfirm={confirmDelete}
+        title="Delete Photo?"
+        description="Are you sure you want to delete this photo? This action cannot be undone."
+        isLoading={isDeleting}
+      />
+
+      <DeleteConfirmModal
+        open={isBulkDeleteOpen}
+        onOpenChange={setIsBulkDeleteOpen}
+        onConfirm={confirmBulkDelete}
+        title={`Delete ${selectedIds.size} ${selectedIds.size === 1 ? "photo" : "photos"}?`}
+        description="This action cannot be undone."
+        isLoading={isDeleting}
+      />
     </div>
   );
 }

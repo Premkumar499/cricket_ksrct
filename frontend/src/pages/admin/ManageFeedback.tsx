@@ -13,14 +13,24 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MessageSquare, CheckCircle2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 export default function ManageFeedback() {
   const { feedback, triageFeedback, deleteFeedback } = useData();
   const [pendingIds, setPendingIds] = useState<Set<string>>(new Set());
+  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
 
   const handleDelete = async (id: string) => {
     if (pendingIds.has(id)) return;
-    if (!confirm("Are you sure you want to delete this feedback?")) return;
     setPendingIds((prev) => new Set(prev).add(id));
     try {
       await deleteFeedback(id);
@@ -135,7 +145,7 @@ export default function ManageFeedback() {
                           size="icon"
                           className="h-8 w-8"
                           disabled={pendingIds.has(item.id)}
-                          onClick={() => handleDelete(item.id)}
+                          onClick={() => setDeleteTargetId(item.id)}
                           aria-label="Delete feedback"
                           title="Delete feedback"
                         >
@@ -150,6 +160,31 @@ export default function ManageFeedback() {
           </Table>
         </CardContent>
       </Card>
+
+      <AlertDialog open={Boolean(deleteTargetId)} onOpenChange={(open) => !open && setDeleteTargetId(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Feedback</AlertDialogTitle>
+            <AlertDialogDescription>
+              Are you sure you want to delete this feedback? This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => {
+                if (deleteTargetId) {
+                  handleDelete(deleteTargetId);
+                  setDeleteTargetId(null);
+                }
+              }}
+            >
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

@@ -22,12 +22,15 @@ import { Label } from "@/components/ui/label";
 import { Plus, Trash2, Edit } from "lucide-react";
 import { toast } from "sonner";
 import { resolveMediaUrl } from "@/lib/apiClient";
+import { DeleteConfirmModal } from "@/components/ui/delete-confirm-modal";
 
 export default function ManageTeams() {
   const { teams, createTeam, updateTeam, deleteTeam } = useData();
   const [isOpen, setIsOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [currentTeam, setCurrentTeam] = useState<Record<string, unknown>>({
     name: "",
     shortName: "",
@@ -91,13 +94,21 @@ export default function ManageTeams() {
     setIsOpen(true);
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this team?")) return;
+  const handleDelete = (id: string) => {
+    setDeleteTargetId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTargetId) return;
+    setIsDeleting(true);
     try {
-      await deleteTeam(id);
+      await deleteTeam(deleteTargetId);
       toast.success("Team deleted");
+      setDeleteTargetId(null);
     } catch (err: unknown) {
       toast.error((err instanceof Error ? err.message : undefined) || "Cannot delete team");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -129,11 +140,6 @@ export default function ManageTeams() {
             if (!open) resetForm();
           }}
         >
-          <DialogTrigger asChild>
-            <Button>
-              <Plus className="mr-2 h-4 w-4" /> Add Team
-            </Button>
-          </DialogTrigger>
           <DialogContent>
             <DialogHeader>
               <DialogTitle>{isEditing ? "Edit Team" : "Add New Team"}</DialogTitle>
@@ -148,18 +154,8 @@ export default function ManageTeams() {
                   placeholder="e.g. Anna University, Chennai"
                 />
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="shortName">Short Name</Label>
-                  <Input
-                    id="shortName"
-                    value={currentTeam.shortName}
-                    onChange={(e) => setCurrentTeam({ ...currentTeam, shortName: e.target.value })}
-                    placeholder="e.g. AUC"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="pool">Pool</Label>
+              <div className="space-y-2">
+                <Label htmlFor="pool">Pool</Label>
                   <select
                     id="pool"
                     value={currentTeam.pool}
@@ -172,48 +168,6 @@ export default function ManageTeams() {
                     <option value="D">Pool D</option>
                   </select>
                 </div>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="captain">Captain</Label>
-                  <Input
-                    id="captain"
-                    value={currentTeam.captain}
-                    onChange={(e) => setCurrentTeam({ ...currentTeam, captain: e.target.value })}
-                    placeholder="Captain Name"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="coach">Coach</Label>
-                  <Input
-                    id="coach"
-                    value={currentTeam.coach}
-                    onChange={(e) => setCurrentTeam({ ...currentTeam, coach: e.target.value })}
-                    placeholder="Coach Name"
-                  />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="manager">Team Manager</Label>
-                <Input
-                  id="manager"
-                  value={currentTeam.manager}
-                  onChange={(e) => setCurrentTeam({ ...currentTeam, manager: e.target.value })}
-                  placeholder="Manager Name"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="players">Player List (One per line)</Label>
-                <Textarea
-                  id="players"
-                  rows={5}
-                  value={currentTeam.players?.join("\n")}
-                  onChange={(e) =>
-                    setCurrentTeam({ ...currentTeam, players: e.target.value.split("\n") })
-                  }
-                  placeholder={"Player 1\nPlayer 2\n..."}
-                />
-              </div>
               <Button type="submit" className="w-full" disabled={submitting}>
                 {submitting ? "Saving..." : isEditing ? "Update Team" : "Create Team"}
               </Button>
@@ -229,15 +183,13 @@ export default function ManageTeams() {
               <TableHead>Badge</TableHead>
               <TableHead>Name</TableHead>
               <TableHead>Pool</TableHead>
-              <TableHead>Short</TableHead>
-              <TableHead>Captain</TableHead>
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {teams.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
+                <TableCell colSpan={4} className="text-center py-8 text-muted-foreground">
                   No teams found. Add one to get started.
                 </TableCell>
               </TableRow>
@@ -259,8 +211,6 @@ export default function ManageTeams() {
                   </TableCell>
                   <TableCell className="font-medium">{team.name}</TableCell>
                   <TableCell>{team.pool ? `Pool ${String(team.pool).replace("Pool ", "")}` : "-"}</TableCell>
-                  <TableCell>{team.shortName || team.short_name}</TableCell>
-                  <TableCell>{team.captain || team.captain_name || "-"}</TableCell>
                   <TableCell className="text-right space-x-2">
                     <Button variant="ghost" size="icon" onClick={() => handleEdit(team)}>
                       <Edit className="h-4 w-4" />
@@ -280,6 +230,15 @@ export default function ManageTeams() {
           </TableBody>
         </Table>
       </div>
+
+      <DeleteConfirmModal
+        open={Boolean(deleteTargetId)}
+        onOpenChange={(open) => !open && setDeleteTargetId(null)}
+        onConfirm={confirmDelete}
+        title="Delete Team?"
+        description="Are you sure you want to delete this team? This action cannot be undone."
+        isLoading={isDeleting}
+      />
     </div>
   );
 }

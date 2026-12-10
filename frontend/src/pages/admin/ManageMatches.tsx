@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { DeleteConfirmModal } from "@/components/ui/delete-confirm-modal";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useData, type ApiMatch } from "@/context/DataContext";
@@ -29,6 +30,8 @@ export default function ManageMatches() {
   const navigate = useNavigate();
   const [isAdding, setIsAdding] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [search, setSearch] = useState("");
   const [editingMatch, setEditingMatch] = useState<ApiMatch | null>(null);
   const [isEditOpen, setIsEditOpen] = useState(false);
@@ -156,13 +159,21 @@ export default function ManageMatches() {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this match?")) return;
+  const handleDelete = (id: string) => {
+    setDeleteTargetId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTargetId) return;
+    setIsDeleting(true);
     try {
-      await deleteMatch(id);
+      await deleteMatch(deleteTargetId);
       toast.success("Match deleted");
+      setDeleteTargetId(null);
     } catch (err: unknown) {
       toast.error((err instanceof Error ? err.message : undefined) || "Cannot delete match");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -245,7 +256,7 @@ export default function ManageMatches() {
                   </div>
                   <div className="flex gap-2 self-end sm:self-center">
                     <Button variant="outline" size="sm" onClick={() => openEditDialog(match)}>
-                      Update Score / Ground
+                      Update Match / Ground
                     </Button>
                     <Button
                       variant="ghost"
@@ -408,7 +419,6 @@ export default function ManageMatches() {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="upcoming">Upcoming</SelectItem>
-                      <SelectItem value="live">Live</SelectItem>
                       <SelectItem value="completed">Completed</SelectItem>
                     </SelectContent>
                   </Select>
@@ -456,47 +466,6 @@ export default function ManageMatches() {
                 </Select>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 border-t pt-4">
-                <div className="space-y-2">
-                  <Label className="truncate block">{editingMatch.team1} Score</Label>
-                  <Input
-                    value={scoreForm.team1_score_display}
-                    onChange={(e) =>
-                      setScoreForm({ ...scoreForm, team1_score_display: e.target.value })
-                    }
-                    placeholder="e.g. 148/7 (20.0)"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label className="truncate block">{editingMatch.team2} Score</Label>
-                  <Input
-                    value={scoreForm.team2_score_display}
-                    onChange={(e) =>
-                      setScoreForm({ ...scoreForm, team2_score_display: e.target.value })
-                    }
-                    placeholder="e.g. 152/4 (18.4)"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <Label>Result Summary</Label>
-                <Input
-                  value={scoreForm.result_summary}
-                  onChange={(e) => setScoreForm({ ...scoreForm, result_summary: e.target.value })}
-                  placeholder="e.g. Annamalai University won by 6 wickets"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label>Player of the Match</Label>
-                <Input
-                  value={scoreForm.player_of_match}
-                  onChange={(e) => setScoreForm({ ...scoreForm, player_of_match: e.target.value })}
-                  placeholder="Player Name"
-                />
-              </div>
-
               <DialogFooter className="gap-2">
                 <Button variant="outline" onClick={() => setIsEditOpen(false)}>
                   Cancel
@@ -509,6 +478,15 @@ export default function ManageMatches() {
           )}
         </DialogContent>
       </Dialog>
+
+      <DeleteConfirmModal
+        open={Boolean(deleteTargetId)}
+        onOpenChange={(open) => !open && setDeleteTargetId(null)}
+        onConfirm={confirmDelete}
+        title="Delete Match?"
+        description="Are you sure you want to delete this match? This action cannot be undone."
+        isLoading={isDeleting}
+      />
     </div>
   );
 }

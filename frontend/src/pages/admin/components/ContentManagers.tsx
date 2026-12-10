@@ -1,5 +1,6 @@
 import type { AccommodationItem, FoodSpotItem, TransportItem } from "@/types/api";
 import { useState } from "react";
+import { DeleteConfirmModal } from "@/components/ui/delete-confirm-modal";
 import { useData } from "@/context/DataContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -71,13 +72,24 @@ export function AccommodationManager() {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Delete this accommodation?")) return;
+  const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const handleDelete = (id: string) => {
+    setDeleteTargetId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteTargetId) return;
+    setIsDeleting(true);
     try {
-      await deleteAccommodation(id);
+      await deleteAccommodation(deleteTargetId);
       toast.success("Deleted");
+      setDeleteTargetId(null);
     } catch (err: unknown) {
       toast.error((err instanceof Error ? err.message : undefined) || "Failed to delete");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -121,6 +133,15 @@ export function AccommodationManager() {
           ))}
         </TableBody>
       </Table>
+
+      <DeleteConfirmModal
+        open={Boolean(deleteTargetId)}
+        onOpenChange={(open) => !open && setDeleteTargetId(null)}
+        onConfirm={confirmDelete}
+        title="Delete Accommodation?"
+        description="Are you sure you want to delete this accommodation? This action cannot be undone."
+        isLoading={isDeleting}
+      />
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent>
@@ -294,6 +315,8 @@ export function TransportManager() {
   const { transport, saveTransport, deleteTransport } = useData();
   const [editingItem, setEditingItem] = useState<TransportItem | null>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const [deleteTransportId, setDeleteTransportId] = useState<string | null>(null);
+  const [isDeletingTransport, setIsDeletingTransport] = useState(false);
 
   const [route, setRoute] = useState("");
   const [mode, setMode] = useState("");
@@ -365,12 +388,7 @@ export function TransportManager() {
                   variant="ghost"
                   size="icon"
                   className="text-destructive"
-                  onClick={async () => {
-                    if (confirm("Delete?")) {
-                      await deleteTransport(item.id);
-                      toast.success("Deleted");
-                    }
-                  }}
+                  onClick={() => setDeleteTransportId(item.id)}
                 >
                   <Trash2 className="h-4 w-4" />
                 </Button>
@@ -379,6 +397,25 @@ export function TransportManager() {
           ))}
         </TableBody>
       </Table>
+      <DeleteConfirmModal
+        open={Boolean(deleteTransportId)}
+        onOpenChange={(open) => !open && setDeleteTransportId(null)}
+        onConfirm={async () => {
+          if (!deleteTransportId) return;
+          setIsDeletingTransport(true);
+          try {
+            await deleteTransport(deleteTransportId);
+            toast.success("Deleted");
+            setDeleteTransportId(null);
+          } finally {
+            setIsDeletingTransport(false);
+          }
+        }}
+        title="Delete Transport Route?"
+        description="Are you sure you want to delete this transport route? This action cannot be undone."
+        isLoading={isDeletingTransport}
+      />
+
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent>
           <DialogHeader>
