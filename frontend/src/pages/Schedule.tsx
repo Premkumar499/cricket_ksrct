@@ -12,6 +12,7 @@ import { TEAM_POOLS } from "@/data/teamsData";
 
 const Schedule = () => {
   const { matches } = useData();
+  const [activeTab, setActiveTab] = useState("match-time");
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -57,7 +58,7 @@ const Schedule = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center justify-between gap-2">
             <h1 className="text-2xl font-bold text-foreground">Match Schedule</h1>
-            {!searchOpen && (
+            {activeTab !== "pools" && !searchOpen && (
               <Button
                 type="button"
                 variant="outline"
@@ -73,7 +74,7 @@ const Schedule = () => {
           </div>
 
           <div className="flex gap-2 items-center sm:justify-end">
-            {!searchOpen ? (
+            {activeTab !== "pools" && (!searchOpen ? (
               <Button
                 type="button"
                 variant="outline"
@@ -110,11 +111,11 @@ const Schedule = () => {
                   <X className="h-3.5 w-3.5" />
                 </button>
               </div>
-            )}
+            ))}
           </div>
         </div>
 
-        <Tabs defaultValue="match-time" className="w-full">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="w-full grid grid-cols-3 mb-6 h-auto p-1 bg-secondary/5 border border-border/40 backdrop-blur-sm rounded-xl">
             <TabsTrigger
               value="upcoming"

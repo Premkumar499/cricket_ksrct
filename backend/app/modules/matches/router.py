@@ -268,7 +268,7 @@ async def list_matches(
         }
 
     cached = await cache.get_or_set_json(cache_key, 10, _load)
-    return respond_with_etag(request, cached["items"], pagination=cached["pagination"], max_age=5)
+    return respond_with_etag(request, cached["items"], pagination=cached["pagination"], max_age=0)
 
 
 @router.get("/matches/{id_or_number}")
@@ -302,7 +302,7 @@ async def get_match(
         return serialize_match(m)
 
     data = await cache.get_or_set_json(cache_key, 10, _load)
-    return respond_with_etag(request, data, max_age=5)
+    return respond_with_etag(request, data, max_age=0)
 
 
 @router.post("/matches", status_code=status.HTTP_201_CREATED)
