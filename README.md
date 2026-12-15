@@ -86,3 +86,4 @@ fuser -k 8000/tcp 5173/tcp 5174/tcp 2>/dev/null || true
 cd backend-node && npm run dev
 
 
+cd frontend && npm run dev

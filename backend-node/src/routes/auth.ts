@@ -93,7 +93,17 @@ authRouter.post('/refresh', async (req, res) => {
     }
 
     const accessToken = signAccessToken(stored.user);
-    res.json({ access_token: accessToken, token_type: 'bearer' });
+    res.json({
+      access_token: accessToken,
+      token_type: 'bearer',
+      user: {
+        id: stored.user.id,
+        email: stored.user.email,
+        full_name: stored.user.fullName,
+        role: stored.user.role,
+        is_active: stored.user.isActive,
+      },
+    });
   } catch {
     return res.status(401).json({ detail: 'Invalid refresh token' });
   }

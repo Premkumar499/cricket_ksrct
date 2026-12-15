@@ -5,6 +5,24 @@ import { requireAuth, requireRole } from '../utils/auth';
 
 export const feedbackRouter = Router();
 
+function serializeFeedback(item: {
+  id: string;
+  submitter_name: string;
+  submitter_role: string;
+  message: string;
+  status: string;
+  createdAt: Date;
+}) {
+  return {
+    id: item.id,
+    name: item.submitter_name,
+    role: item.submitter_role,
+    message: item.message,
+    status: item.status,
+    created_at: item.createdAt.toISOString(),
+  };
+}
+
 const feedbackSchema = z.object({
   name: z.string().min(1).max(120),
   email: z.string().email().optional().or(z.literal('')),
@@ -21,23 +39,20 @@ feedbackRouter.post('/', async (req, res) => {
 
   const item = await prisma.feedbackSubmission.create({
     data: {
-      name: parsed.data.name,
-      email: parsed.data.email || null,
-      phone: parsed.data.phone || null,
-      role: parsed.data.role || null,
-      category: parsed.data.category,
-      rating: parsed.data.rating ?? null,
+      submitter_name: parsed.data.name.slice(0, 120),
+      submitter_role: (parsed.data.role || 'visitor').slice(0, 64),
       message: parsed.data.message,
+      status: 'NEW',
     },
   });
-  res.status(201).json(item);
+  res.status(201).json(serializeFeedback(item));
 });
 
 feedbackRouter.get('/', requireAuth, requireRole('admin', 'coordinator'), async (_req, res) => {
   const items = await prisma.feedbackSubmission.findMany({
     orderBy: { createdAt: 'desc' },
   });
-  res.json(items);
+  res.json(items.map(serializeFeedback));
 });
 
 feedbackRouter.patch('/:id', requireAuth, requireRole('admin', 'coordinator'), async (req, res) => {
@@ -49,7 +64,7 @@ feedbackRouter.patch('/:id', requireAuth, requireRole('admin', 'coordinator'), a
     where: { id: req.params.id },
     data,
   });
-  res.json(item);
+  res.json(serializeFeedback(item));
 });
 
 feedbackRouter.delete('/:id', requireAuth, requireRole('admin', 'coordinator'), async (req, res) => {

@@ -267,7 +267,7 @@ model accommodations {
   facilities         Json
   contact_label      String?  @db.VarChar(160)
   contact_phone      String?  @db.VarChar(64)
-  image_url          String?  @db.VarChar(512)
+  image_url          String?  @db.Text
   latitude           Decimal? @db.Decimal(11, 8)
   longitude          Decimal? @db.Decimal(11, 8)
   map_query          String?  @db.VarChar(255)

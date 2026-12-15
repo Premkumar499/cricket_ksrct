@@ -1,11 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AppLayout from "@/components/layout/AppLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Building, MapPin, Clock, Phone, Navigation, Info } from "lucide-react";
+import { apiRequest, resolveMediaUrl } from "@/lib/apiClient";
 import type { AccommodationItem } from "@/types/api";
-
-const LOCAL_ACCOMMODATION_KEY = "local_accommodations_v1";
 
 const getDirectionsUrl = (acc: AccommodationItem) => {
   const destination = acc.coordinates
@@ -16,6 +15,11 @@ const getDirectionsUrl = (acc: AccommodationItem) => {
 
 const AccommodationCard = ({ acc }: { acc: AccommodationItem }) => {
   const isManager = (acc.type ?? "").includes("Managers");
+  const [imgError, setImgError] = useState(false);
+  const imageSrc = resolveMediaUrl(acc.image);
+  useEffect(() => {
+    setImgError(false);
+  }, [imageSrc]);
   const phoneNumber = (acc.contact ?? "").replace(/[^+\d]/g, "");
   const directionsUrl = getDirectionsUrl(acc);
 
@@ -26,12 +30,19 @@ const AccommodationCard = ({ acc }: { acc: AccommodationItem }) => {
         : "border-border/60"
         }`}
     >
-      <div className="relative h-48 w-full mb-4 overflow-hidden rounded-xl">
-        <img
-          src={acc.image}
-          alt={acc.name}
-          className="h-full w-full object-cover transition-transform duration-500"
-        />
+      <div className="relative h-48 w-full mb-4 overflow-hidden rounded-xl bg-muted">
+        {imageSrc && !imgError ? (
+          <img
+            src={imageSrc}
+            alt={acc.name}
+            onError={() => setImgError(true)}
+            className="h-full w-full object-cover transition-transform duration-500"
+          />
+        ) : (
+          <div className="h-full w-full flex items-center justify-center bg-gradient-to-br from-primary/20 via-primary/10 to-secondary/20">
+            <Building className="h-12 w-12 text-primary/40" />
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         <div className="absolute bottom-3 left-3 right-3">
           <h3 className={`font-bold text-lg text-white font-serif shadow-sm`}>
@@ -93,18 +104,24 @@ const AccommodationCard = ({ acc }: { acc: AccommodationItem }) => {
 };
 
 const Accommodation = () => {
-  const [items] = useState<AccommodationItem[]>(() => {
-    try {
-      const saved = localStorage.getItem(LOCAL_ACCOMMODATION_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch {
-      // ignore invalid localStorage
-    }
-    return [];
-  });
+  const [items, setItems] = useState<AccommodationItem[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    apiRequest<AccommodationItem[]>("/logistics/accommodations")
+      .then((data) => {
+        if (active && Array.isArray(data)) {
+          setItems(data);
+        }
+      })
+      .catch(() => {
+        // ignore fetch errors on public page
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const displayAccommodations = items;
 
   return (

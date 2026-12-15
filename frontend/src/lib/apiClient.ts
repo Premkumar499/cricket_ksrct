@@ -85,7 +85,7 @@ async function performSingleFlightRefresh(): Promise<string | null> {
         return null;
       }
       const json = await resp.json();
-      const payload = json?.data;
+      const payload = json && "data" in json ? json.data : json;
       if (payload?.access_token) {
         setAuthTokens(payload.access_token, payload.refresh_token ?? null, payload.user ?? null);
         return payload.access_token as string;

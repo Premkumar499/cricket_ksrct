@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,24 +6,14 @@ import { Label } from "@/components/ui/label";
 import { Building, Plus, Pencil, Trash2, ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
+import { apiRequest } from "@/lib/apiClient";
 import type { AccommodationItem } from "@/types/api";
-
-const LOCAL_ACCOMMODATION_KEY = "local_accommodations_v1";
 
 export default function ManageAccommodation() {
   const navigate = useNavigate();
-  const [items, setItems] = useState<AccommodationItem[]>(() => {
-    try {
-      const saved = localStorage.getItem(LOCAL_ACCOMMODATION_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch {
-      // ignore invalid localStorage
-    }
-    return [];
-  });
+  const [items, setItems] = useState<AccommodationItem[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSaving, setIsSaving] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState({
@@ -38,14 +28,26 @@ export default function ManageAccommodation() {
     mapQuery: "K.S. Rangasamy College of Technology, Tiruchengode",
   });
 
-  const persistLocal = (next: AccommodationItem[]) => {
-    setItems(next);
-    try {
-      localStorage.setItem(LOCAL_ACCOMMODATION_KEY, JSON.stringify(next));
-    } catch {
-      toast.error("Image is too large for browser storage. Please use a smaller image (under ~2 MB).");
-    }
-  };
+  useEffect(() => {
+    let active = true;
+    apiRequest<AccommodationItem[]>("/logistics/accommodations")
+      .then((data) => {
+        if (active && Array.isArray(data)) {
+          setItems(data);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          toast.error("Failed to load accommodations");
+        }
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const openAdd = () => {
     setEditingId(null);
@@ -79,31 +81,51 @@ export default function ManageAccommodation() {
     setIsFormOpen(true);
   };
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name.trim()) {
       toast.error("Name is required");
       return;
     }
-    if (editingId) {
-      persistLocal(items.map((item) => (item.id === editingId ? { ...item, ...form } : item)));
-      toast.success("Accommodation updated");
-    } else {
-      const newItem: AccommodationItem = {
-        id: `local-${Date.now()}`,
-        ...form,
-        facilities: ["Wi-Fi", "Attached Bathroom", "Hot Water", "Common Room"],
-      };
-      persistLocal([newItem, ...items]);
-      toast.success("Accommodation added");
+    setIsSaving(true);
+    try {
+      if (editingId) {
+        const updated = await apiRequest<AccommodationItem>(
+          `/logistics/accommodations/${editingId}`,
+          { method: "PATCH", body: form }
+        );
+        setItems((prev) => prev.map((item) => (item.id === editingId ? updated : item)));
+        toast.success("Accommodation updated");
+      } else {
+        const created = await apiRequest<AccommodationItem>("/logistics/accommodations", {
+          method: "POST",
+          body: {
+            ...form,
+            facilities: ["Wi-Fi", "Attached Bathroom", "Hot Water", "Common Room"],
+          },
+        });
+        setItems((prev) => [created, ...prev]);
+        toast.success("Accommodation added");
+      }
+      setIsFormOpen(false);
+      setEditingId(null);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Failed to save accommodation";
+      toast.error(message);
+    } finally {
+      setIsSaving(false);
     }
-    setIsFormOpen(false);
-    setEditingId(null);
   };
 
-  const handleDelete = (id: string) => {
-    persistLocal(items.filter((item) => item.id !== id));
-    toast.success("Accommodation removed");
+  const handleDelete = async (id: string) => {
+    try {
+      await apiRequest(`/logistics/accommodations/${id}`, { method: "DELETE" });
+      setItems((prev) => prev.filter((item) => item.id !== id));
+      toast.success("Accommodation removed");
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Failed to remove accommodation";
+      toast.error(message);
+    }
   };
 
   return (
@@ -196,8 +218,12 @@ export default function ManageAccommodation() {
                 />
                 {form.image && (
                   <img
+                    key={form.image}
                     src={form.image}
                     alt="Preview"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
                     className="h-24 w-40 object-cover rounded-md border"
                   />
                 )}

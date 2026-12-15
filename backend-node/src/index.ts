@@ -33,7 +33,7 @@ app.use(
     exposedHeaders: ['ETag', 'Retry-After', 'X-Request-ID'],
   })
 );
-app.use(express.json({ limit: '5mb' }));
+app.use(express.json({ limit: '20mb' }));
 app.use(cookieParser());
 
 // Health routes
