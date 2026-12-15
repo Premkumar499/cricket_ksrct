@@ -1,0 +1,371 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Tournament {
+  id                    String         @id @default(uuid()) @db.Uuid
+  slug                  String         @unique(map: "ix_tournaments_slug") @db.VarChar(80)
+  name                  String         @db.VarChar(200)
+  organizing_university String         @db.VarChar(200)
+  host_institution      String         @db.VarChar(200)
+  location              String         @db.VarChar(200)
+  startDate             DateTime       @map("start_date") @db.Date
+  endDate               DateTime       @map("end_date") @db.Date
+  countdown_target      DateTime       @db.Timestamptz(6)
+  whatsapp_group_url    String?        @db.VarChar(512)
+  overs_by_stage        Json
+  isActive              Boolean        @map("is_active")
+  createdAt             DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  standings             TeamStanding[]
+
+  @@map("tournaments")
+}
+
+model Venue {
+  id           String   @id @default(uuid()) @db.Uuid
+  code         String   @unique(map: "ix_venues_code") @db.VarChar(16)
+  name         String   @db.VarChar(160)
+  address      String
+  description  String?
+  distance_km  Decimal? @db.Decimal(5, 2)
+  map_link     String?  @db.VarChar(512)
+  imageUrl     String?  @map("image_url") @db.VarChar(512)
+  facilities   Json
+  rules        Json
+  is_reserve   Boolean
+  displayOrder Int      @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("venues")
+}
+
+model Team {
+  id                                    String        @id @default(uuid()) @db.Uuid
+  tournamentId                          String        @map("tournament_id") @db.Uuid
+  seed_number                           Int           @db.SmallInt
+  name                                  String        @db.VarChar(200)
+  short_name                            String        @db.VarChar(16)
+  pool                                  String        @db.VarChar(2)
+  state_name                            String?       @db.VarChar(64)
+  logoUrl                               String?       @map("logo_url") @db.VarChar(512)
+  captain_name                          String?       @db.VarChar(120)
+  managerName                           String?       @map("manager_name") @db.VarChar(120)
+  managerPhone                          String?       @map("manager_phone") @db.VarChar(32)
+  coachName                             String?       @map("coach_name") @db.VarChar(120)
+  createdAt                             DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                             DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  matches_matches_team1_idToteams       Match[]       @relation("matches_team1_idToteams")
+  matches_matches_team2_idToteams       Match[]       @relation("matches_team2_idToteams")
+  matches_matches_winner_team_idToteams Match[]       @relation("matches_winner_team_idToteams")
+  standings                             TeamStanding?
+
+  @@unique([tournamentId, name], map: "uq_teams_tournament_name")
+  @@unique([tournamentId, seed_number], map: "uq_teams_tournament_seed")
+  @@index([tournamentId, pool, seed_number], map: "ix_teams_pool_seed")
+  @@map("teams")
+}
+
+model TeamStanding {
+  id           String     @id @default(uuid()) @db.Uuid
+  tournamentId String     @map("tournament_id") @db.Uuid
+  teamId       String     @unique @map("team_id") @db.Uuid
+  played       Int        @db.SmallInt
+  won          Int        @db.SmallInt
+  lost         Int        @db.SmallInt
+  tied         Int        @db.SmallInt
+  noResult     Int        @map("no_result") @db.SmallInt
+  points       Int        @db.SmallInt
+  runsScored   Int        @map("runs_scored")
+  oversFaced   Decimal    @map("overs_faced") @db.Decimal(7, 2)
+  runsConceded Int        @map("runs_conceded")
+  oversBowled  Decimal    @map("overs_bowled") @db.Decimal(7, 2)
+  nrr          Decimal    @db.Decimal(7, 3)
+  updatedAt    DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  team         Team       @relation(fields: [teamId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  tournament   Tournament @relation(fields: [tournamentId], references: [id], onUpdate: NoAction)
+
+  @@unique([tournamentId, teamId], map: "uq_standings_tournament_team")
+  @@index([tournamentId, points, nrr, won], map: "ix_standings_leaderboard")
+  @@map("team_standings")
+}
+
+model Match {
+  id                                              String        @id @default(uuid()) @db.Uuid
+  tournamentId                                    String        @map("tournament_id") @db.Uuid
+  matchNumber                                     Int           @map("match_number") @db.SmallInt
+  stage                                           String        @db.VarChar(16)
+  scheduled_date                                  DateTime      @db.Date
+  session                                         String        @db.VarChar(4)
+  scheduled_time                                  DateTime?     @db.Time(6)
+  overs_per_side                                  Int           @db.SmallInt
+  venueId                                         String?       @map("venue_id") @db.Uuid
+  team1_id                                        String?       @db.Uuid
+  team2_id                                        String?       @db.Uuid
+  source_match1_id                                String?       @db.Uuid
+  source_match1_outcome                           String?       @db.VarChar(10)
+  source_match2_id                                String?       @db.Uuid
+  source_match2_outcome                           String?       @db.VarChar(10)
+  team1_placeholder                               String?       @db.VarChar(120)
+  team2_placeholder                               String?       @db.VarChar(120)
+  status                                          String        @db.VarChar(16)
+  team1_runs                                      Int?          @db.SmallInt
+  team1_wickets                                   Int?          @db.SmallInt
+  team1_overs                                     Decimal?      @db.Decimal(4, 1)
+  team1_score_display                             String?       @db.VarChar(32)
+  team2_runs                                      Int?          @db.SmallInt
+  team2_wickets                                   Int?          @db.SmallInt
+  team2_overs                                     Decimal?      @db.Decimal(4, 1)
+  team2_score_display                             String?       @db.VarChar(32)
+  winner_team_id                                  String?       @db.Uuid
+  result_type                                     String?       @db.VarChar(16)
+  resultSummary                                   String?       @map("result_summary") @db.VarChar(255)
+  player_of_match                                 String?       @db.VarChar(120)
+  version                                         Int
+  createdAt                                       DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                                       DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  galleryItems                                    GalleryItem[]
+  matches_matches_source_match1_idTomatches       Match?        @relation("matches_source_match1_idTomatches", fields: [source_match1_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  other_matches_matches_source_match1_idTomatches Match[]       @relation("matches_source_match1_idTomatches")
+  matches_matches_source_match2_idTomatches       Match?        @relation("matches_source_match2_idTomatches", fields: [source_match2_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  other_matches_matches_source_match2_idTomatches Match[]       @relation("matches_source_match2_idTomatches")
+  teams_matches_team1_idToteams                   Team?         @relation("matches_team1_idToteams", fields: [team1_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  teams_matches_team2_idToteams                   Team?         @relation("matches_team2_idToteams", fields: [team2_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  teams_matches_winner_team_idToteams             Team?         @relation("matches_winner_team_idToteams", fields: [winner_team_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+
+  @@unique([tournamentId, matchNumber], map: "uq_matches_tournament_number")
+  @@index([tournamentId, scheduled_date, session, matchNumber], map: "ix_matches_schedule_lookup")
+  @@index([source_match1_id], map: "ix_matches_source1")
+  @@index([source_match2_id], map: "ix_matches_source2")
+  @@index([tournamentId, status, scheduled_date], map: "ix_matches_status")
+  @@map("matches")
+}
+
+model User {
+  id                    String               @id @default(uuid()) @db.Uuid
+  email                 String               @unique(map: "ix_users_email") @db.VarChar(255)
+  fullName              String               @map("full_name") @db.VarChar(120)
+  passwordHash          String               @map("password_hash") @db.VarChar(255)
+  role                  String               @db.VarChar(32)
+  assigned_venue_id     String?              @db.Uuid
+  failed_login_attempts Int
+  locked_until          DateTime?            @db.Timestamptz(6)
+  isActive              Boolean              @map("is_active")
+  createdAt             DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime             @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  announcements         Announcement[]
+  audit_logs            AuditLog[]
+  feedback_submissions  FeedbackSubmission[]
+  gallery_items         GalleryItem[]
+  refreshTokens         RefreshToken[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  family_id String    @db.Uuid
+  tokenHash String    @unique @map("token_hash") @db.VarChar(64)
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(6)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(6)
+  ipAddress String?   @map("ip_address") @db.VarChar(64)
+  userAgent String?   @map("user_agent") @db.VarChar(255)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([family_id], map: "ix_refresh_tokens_family")
+  @@index([userId], map: "ix_refresh_tokens_user_active")
+  @@map("refresh_tokens")
+}
+
+model Announcement {
+  id                String   @id @default(uuid()) @db.Uuid
+  title             String   @db.VarChar(200)
+  message           String
+  announcement_type String   @db.VarChar(16)
+  isPinned          Boolean  @map("is_pinned")
+  isPublished       Boolean  @map("is_published")
+  created_by        String?  @db.Uuid
+  publishedAt       DateTime @default(now()) @map("published_at") @db.Timestamptz(6)
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  users             User?    @relation(fields: [created_by], references: [id], onUpdate: NoAction)
+
+  @@index([isPublished, isPinned, publishedAt], map: "ix_announcements_feed")
+  @@map("announcements")
+}
+
+model GalleryItem {
+  id              String   @id @default(uuid()) @db.Uuid
+  category        String   @db.VarChar(24)
+  caption         String   @db.VarChar(255)
+  imageUrl        String   @map("image_url") @db.VarChar(512)
+  thumbnailUrl    String   @map("thumbnail_url") @db.VarChar(512)
+  file_size_bytes Int
+  mime_type       String   @db.VarChar(64)
+  matchId         String?  @map("match_id") @db.Uuid
+  uploaded_by     String?  @db.Uuid
+  displayOrder    Int      @map("display_order")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  match           Match?   @relation(fields: [matchId], references: [id], onUpdate: NoAction)
+  users           User?    @relation(fields: [uploaded_by], references: [id], onUpdate: NoAction)
+
+  @@index([category, displayOrder, createdAt], map: "ix_gallery_category_order")
+  @@map("gallery_items")
+}
+
+model FeedbackSubmission {
+  id             String    @id @default(uuid()) @db.Uuid
+  submitter_name String    @db.VarChar(120)
+  submitter_role String    @db.VarChar(64)
+  message        String
+  status         String    @db.VarChar(24)
+  adminNotes     String?   @map("admin_notes")
+  ip_hash        String?   @db.VarChar(64)
+  resolved_by    String?   @db.Uuid
+  resolved_at    DateTime? @db.Timestamptz(6)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  users          User?     @relation(fields: [resolved_by], references: [id], onUpdate: NoAction)
+
+  @@index([status, createdAt], map: "ix_feedback_status_created")
+  @@map("feedback_submissions")
+}
+
+model AuditLog {
+  id            BigInt   @id @default(autoincrement())
+  actor_user_id String?  @db.Uuid
+  action        String   @db.VarChar(80)
+  entityType    String   @map("entity_type") @db.VarChar(64)
+  entityId      String   @map("entity_id") @db.VarChar(80)
+  before_state  Json?
+  after_state   Json?
+  ipAddress     String?  @map("ip_address") @db.VarChar(64)
+  request_id    String?  @db.VarChar(64)
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  users         User?    @relation(fields: [actor_user_id], references: [id], onUpdate: NoAction)
+
+  @@index([action], map: "ix_audit_logs_action")
+  @@index([entityType, entityId, createdAt], map: "ix_audit_logs_entity_time")
+  @@map("audit_logs")
+}
+
+model accommodations {
+  id                 String   @id @db.Uuid
+  name               String   @db.VarChar(160)
+  accommodation_type String   @db.VarChar(64)
+  address            String
+  distance_info      String?  @db.VarChar(160)
+  check_in_time      String?  @db.VarChar(32)
+  check_out_time     String?  @db.VarChar(32)
+  facilities         Json
+  contact_label      String?  @db.VarChar(160)
+  contact_phone      String?  @db.VarChar(64)
+  image_url          String?  @db.VarChar(512)
+  latitude           Decimal? @db.Decimal(11, 8)
+  longitude          Decimal? @db.Decimal(11, 8)
+  map_query          String?  @db.VarChar(255)
+  display_order      Int
+  created_at         DateTime @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model alembic_version {
+  version_num String @id(map: "alembic_version_pkc") @db.VarChar(32)
+}
+
+model contacts {
+  id                      String   @id @db.Uuid
+  category                String   @db.VarChar(40)
+  name                    String   @db.VarChar(160)
+  role_or_type            String   @db.VarChar(200)
+  affiliation_or_location String?  @db.VarChar(255)
+  distance_info           String?  @db.VarChar(64)
+  phone                   String?  @db.VarChar(80)
+  email                   String?  @db.VarChar(160)
+  map_link                String?  @db.VarChar(512)
+  available_24x7          Boolean
+  is_highlighted          Boolean
+  display_order           Int
+  created_at              DateTime @default(now()) @db.Timestamptz(6)
+  updated_at              DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([category, display_order], map: "ix_contacts_category_order")
+}
+
+model food_spots {
+  id                String   @id @db.Uuid
+  category          String   @db.VarChar(32)
+  name              String   @db.VarChar(160)
+  food_type         String?  @db.VarChar(64)
+  cuisine_or_area   String?  @db.VarChar(160)
+  timing_info       String?  @db.VarChar(120)
+  venue_or_distance String?  @db.VarChar(160)
+  cost_display      String?  @db.VarChar(64)
+  rating            Decimal? @db.Decimal(2, 1)
+  map_link          String?  @db.VarChar(512)
+  display_order     Int
+  created_at        DateTime @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([category, display_order], map: "ix_food_spots_category")
+}
+
+model quick_links {
+  id            String   @id @db.Uuid
+  label         String   @db.VarChar(80)
+  path          String   @db.VarChar(200)
+  icon_name     String   @db.VarChar(64)
+  color_classes String   @db.VarChar(120)
+  section       String   @db.VarChar(24)
+  is_enabled    Boolean
+  display_order Int
+  created_at    DateTime @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model rule_sections {
+  id            String   @id @db.Uuid
+  slug          String   @unique(map: "ix_rule_sections_slug") @db.VarChar(64)
+  title         String   @db.VarChar(200)
+  icon_name     String   @db.VarChar(64)
+  items         Json
+  display_order Int
+  created_at    DateTime @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model tourist_places {
+  id            String   @id @db.Uuid
+  name          String   @db.VarChar(200)
+  location      String   @db.VarChar(255)
+  timings       String   @db.VarChar(200)
+  description   String
+  image_url     String?  @db.VarChar(512)
+  map_link      String?  @db.VarChar(512)
+  display_order Int
+  created_at    DateTime @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model transport_routes {
+  id            String   @id @db.Uuid
+  category      String   @db.VarChar(32)
+  title         String   @db.VarChar(160)
+  description   String?
+  mode          String?  @db.VarChar(64)
+  timings       Json
+  fare_inr      Int?
+  contact_name  String?  @db.VarChar(160)
+  contact_phone String?  @db.VarChar(64)
+  image_url     String?  @db.VarChar(512)
+  display_order Int
+  created_at    DateTime @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime @default(now()) @db.Timestamptz(6)
+}

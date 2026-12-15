@@ -1,0 +1,1958 @@
+{
+  "teams": [
+    {
+      "seed": 1,
+      "name": "VTU, BELGAM",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 2,
+      "name": "CENTRAL UNIVERSITY OF TAMIL NADU",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 3,
+      "name": "MALLA REDDY UNIVERSITY",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 4,
+      "name": "SREE SHANKARACHARYA UNIVERSITY OF SANSKRIT",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 5,
+      "name": "MANDYA UNIVERSITY KARNATAKA",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 6,
+      "name": "ANNAMALAI UNIVERSITY",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 7,
+      "name": "CENTRAL UNIVERSITY OF ANDHRA PRADESH",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 8,
+      "name": "GARDEN CITY UNIVERSITY",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 9,
+      "name": "GANDHI INSTITUTE OF TECHNOLOGY AND MANAGEMENT(GITAM)",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 10,
+      "name": "PERIYAR MANIAMMAI INSTITUTE OF SCIENCE & TECHNOLOGY",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 11,
+      "name": "MAHATMA GANDHI UNIVERSITY, KOTTAYAM",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 12,
+      "name": "BENGALURU NORTH UNIVERSITY",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 13,
+      "name": "BAGALKOT UNIVERSITY",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 14,
+      "name": "THE APOLLO UNIVERSITY, ANDHRA PRADESH",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 15,
+      "name": "BANGALORE UNIVERSITY",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 16,
+      "name": "KLE TECHNOLOGICAL UNIVERSITY",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 17,
+      "name": "SRI VENKATESWARA UNIVERSITY",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 18,
+      "name": "KRISTU JAYANTI (DEEMED TO BE UNIVERSITY)",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 19,
+      "name": "S R M INSTITUTE OF SCIENCE & TECHNOLOGY,TN",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 20,
+      "name": "PES UNIVERSITY",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 21,
+      "name": "KISHKINDA UNIVERSITY, KARNATAKA",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 22,
+      "name": "CENTRAL UNIVERSITY OF KARNATAKA",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 23,
+      "name": "DAVANGERE UNIVERSITY",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 24,
+      "name": "DR. NTR UNIVERSITY OF HEALTH SCIENCES",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 25,
+      "name": "SATAVAHANA UNIVERSITY",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 26,
+      "name": "KOPPAL UNIVERSITY",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 27,
+      "name": "ANURAG UNIVERSITY",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 28,
+      "name": "B S ABDUR RAHMAN CRESCENT INSTITUTE OF SCIENCE & TECH",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 29,
+      "name": "MAHATMA GANDHI UNIVERSITY, TELANGANA",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 30,
+      "name": "DAYANANDA SAGAR UNIVERSITY",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 31,
+      "name": "UNIVERSITY OF HYDERABAD",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 32,
+      "name": "VIJAYANAGARA SRI KRISHNADEVARAYA UNIVERSITY",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 33,
+      "name": "SR UNIVERSITY, WARANGAL",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 34,
+      "name": "THIRUVALLUVAR UNIVERSITY",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 35,
+      "name": "NATIONAL INSTITUTE OF FOOD TECHNOLOGY",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 36,
+      "name": "ST PETER\u2019S INSTITUTE OF HIGHER EDUCATION AND RESEARCH",
+      "pool": "Pool A"
+    },
+    {
+      "seed": 37,
+      "name": "SRI KRISHNADEVARAYA UNIVERSITY",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 38,
+      "name": "CHETTINAD ACADEMY OF RESEARCH & EDUCATION",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 39,
+      "name": "MOHAN BABU UNIVERSITY",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 40,
+      "name": "CENTURION UNIVERSITY OF TECH & MANAGEMENT",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 41,
+      "name": "JAWAHARLAL NEHRU TECHNOLOGICAL UNIVERSITY , ANANTAPUR",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 42,
+      "name": "ACHARYA NAGARJUNA UNIVERSITY",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 43,
+      "name": "CENTRAL UNIVERSITY OF KERALA",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 44,
+      "name": "SRI CHANDRASEKHARENDRA SARASWATHI VISWA MAHAVIDYALAYA",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 45,
+      "name": "KUVEMPU UNIVERSITY",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 46,
+      "name": "KAKATIYA UNIVERSITY",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 47,
+      "name": "JSS ACADEMY OF HIGHER EDUCATION & RESEARCH",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 48,
+      "name": "JSS SCIENCE AND TECHNOLOGY UNIVERSITY",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 49,
+      "name": "TUMKUR UNIVERSITY",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 50,
+      "name": "MADURAI KAMARAJ UNIVERSITY",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 51,
+      "name": "ANDHRA UNIVERSITY",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 52,
+      "name": "UNIVERSITY OF MADRAS",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 53,
+      "name": "VIT-AP UNIVERSITY",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 54,
+      "name": "JAIN (DEEMED TO BE UNIVERSITY)",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 55,
+      "name": "JAWAHARLAL NEHRU TECHNOLOGICAL UNIVERSITY, KAKINADA",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 56,
+      "name": "SHIV NADAR UNIVERSITY, CHENNAI",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 57,
+      "name": "KARNATAKA STATE LAW UNIVERSITY",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 58,
+      "name": "JAWAHARLAL NEHRU TECHNOLOGICAL UNIVERSITY, HYDERABAD",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 59,
+      "name": "ALAGAPPA UNIVERSITY",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 60,
+      "name": "DR. MANMOHAN SINGH BENGALURU CITY UNIVERSITY",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 61,
+      "name": "HASSAN UNIVERSITY",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 62,
+      "name": "RAJIV GANDHI UNIVERSITY OF HEALTH SCIENCES",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 63,
+      "name": "KANNUR UNIVERSITY",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 64,
+      "name": "KITTURU RANI CHANNAMMA UNIVERSITY",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 65,
+      "name": "DR B R AMBEDKAR UNIVERSITY, SRIKAKULAM",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 66,
+      "name": "HINDUSTAN INSTITUTE OF TECHNOLOGY & SCIENCE",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 67,
+      "name": "VELLORE INSTITUTE OF TECHNOLOGY, VELLORE",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 68,
+      "name": "KRISHNA UNIVERSITY",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 69,
+      "name": "MADANAPALLE INSTITUTE OF TECHNOLOGY & SCIENCE",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 70,
+      "name": "ST ALOYSIUS (DEEMED TO BE UNIVERSITY)",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 71,
+      "name": "REVA UNIVERSITY",
+      "pool": "Pool B"
+    },
+    {
+      "seed": 72,
+      "name": "ANNA UNIVERSITY, CHENNAI",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 73,
+      "name": "JEPPIAAR UNIVERSITY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 74,
+      "name": "KERALA AGRICULTURAL UNIVERSITY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 75,
+      "name": "A P J ABDUL KALAM TECHNOLOGICAL UNIVERSITY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 76,
+      "name": "CHANAKYA UNIVERSITY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 77,
+      "name": "VIKRAMA SIMHAPURI UNIVERSITY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 78,
+      "name": "SRI VENKATESWARA INSTITUTE OF MEDICAL SCIENCES UNIVERSITY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 79,
+      "name": "VEL TECH DR. RANGARAJAN & DR. SAGUNTHALA R&D INST OF SCIENCE & TECH",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 80,
+      "name": "PRESIDENCY UNIVERSITY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 81,
+      "name": "NITTE (DEEMED TO BE UNIVERSITY)",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 82,
+      "name": "KERALA UNIVERSITY OF FISHERIES AND OCEAN STUDIES",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 83,
+      "name": "UNIVERSITY OF AGRICULTURAL SCIENCES, DHARWAD",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 84,
+      "name": "CLUSTER UNIVERSITY, AP",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 85,
+      "name": "UNIVERSITY OF AGRICULTURAL SCIENCES, BANGALORE",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 86,
+      "name": "UNIVERSITY OF MYSORE",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 87,
+      "name": "ST. JOSEPH'S UNIVERSITY, KARNATAKA",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 88,
+      "name": "SATHYABAMA INSTITUTE OF SCIENCE & TECHNOLOGY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 89,
+      "name": "ALLIANCE UNIVERSITY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 90,
+      "name": "RAMAKRISHNA MISSION VIVEKANANDA EDUCATIONAL AND RESEARCH INST",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 91,
+      "name": "GODAVARI GLOBAL UNIVERSITY, AP",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 92,
+      "name": "COCHIN UNIVERSITY OF SCIENCE & TECHNOLOGY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 93,
+      "name": "VELS INSTITUTE OF SCIENCE",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 94,
+      "name": "MANONMANIAM SUNDARANAR UNIVERSITY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 95,
+      "name": "DHANALAKSHMI SRINIVASAN UNIVERSITY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 96,
+      "name": "BHARATHIDASAN UNIVERSITY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 97,
+      "name": "AMRITA VISHWA VIDYAPEETHAM",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 98,
+      "name": "UNIVERSITY OF KERALA",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 99,
+      "name": "KALASALINGAM ACADEMY OF RESEARCH & EDUCATION",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 100,
+      "name": "ADIKAVI SRI MAHARSHI VALMIKI UNIVERSITY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 101,
+      "name": "VIGNAN\u2019S DEEMED TO BE UNIVERSITY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 102,
+      "name": "RAYALASEEMA UNIVERSITY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 103,
+      "name": "BHARATHIAR UNIVERSITY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 104,
+      "name": "ST. JOSEPH UNIVERSITY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 105,
+      "name": "KARNATAK UNIVERSITY DHARWAD",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 106,
+      "name": "SRI RAMACHANDRA INSTITUTE OF HIGHER EDUCATION AND RESEARCH",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 107,
+      "name": "TAMIL NADU PHYSICAL EDUCATION AND SPORTS UNIVERSITY",
+      "pool": "Pool C"
+    },
+    {
+      "seed": 108,
+      "name": "CHRIST (DEEMED TO BE UNIVERSITY)",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 109,
+      "name": "TELANGANA UNIVERSITY",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 110,
+      "name": "PERIYAR UNIVERSITY",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 111,
+      "name": "CMR UNIVERSITY",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 112,
+      "name": "GURU NANAK UNIVERSITY",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 113,
+      "name": "KARUNYA INSTITUTE OF TECHNOLOGY & SCIENCES",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 114,
+      "name": "SASTRA DEEMED UNIVERSITY",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 115,
+      "name": "DR M G R EDUCATIONAL AND RESEARCH INSTITUTE",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 116,
+      "name": "MANGALORE UNIVERSITY",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 117,
+      "name": "UNIVERSITY OF CALICUT",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 118,
+      "name": "SAVEETHA INSTITUTE OF MEDICAL &TECHNICAL SCIENCES",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 119,
+      "name": "K L UNIVERSITY",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 120,
+      "name": "JAWAHARLAL NEHRU TECHNOLOGICAL UNIVERSITY GURAJADA VIZIANAGARAM",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 121,
+      "name": "PONDICHERRY UNIVERSITY",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 122,
+      "name": "MANIPAL ACADEMY OF HIGHER EDUCATION",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 123,
+      "name": "CHAITANYA UNIVERSITY",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 124,
+      "name": "SHRI DHARMASTHALA MANJUNATHESHWARA UNIVERSITY",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 125,
+      "name": "KARPAGAM ACADEMY OF HIGHER",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 126,
+      "name": "THE TAMIL NADU DR. AMBEDKAR LAW UNIVERSITY",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 127,
+      "name": "ADITYA UNIVERSITY",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 128,
+      "name": "SIDDHARTHA ACADEMY OF HIGHER EDUCATION",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 129,
+      "name": "TAKSHASHILA UNIVERSITY, TAMIL NADU",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 130,
+      "name": "RAJIV GANDHI UNIVERSITY OF KNOWLEDGE TECHNOLOGIES",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 131,
+      "name": "RV UNIVERSITY",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 132,
+      "name": "S R M UNIVERSITY - AP",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 133,
+      "name": "ACADEMY OF MARITIME EDUCATION AND TRAINING",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 134,
+      "name": "CHINMAYA VISHWAVIDYAPEETH",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 135,
+      "name": "MAULANA AZAD NATIONAL URDU UNIVERSITY",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 136,
+      "name": "VINAYAKA MISSION\u2019S RESEARCH FOUNDATION",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 137,
+      "name": "KSNUAHS, KARNATAKA",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 138,
+      "name": "GULBARGA UNIVERSITY",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 139,
+      "name": "PALAMURU UNIVERSITY",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 140,
+      "name": "ADIKAVI NANNAYA UNIVERSITY",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 141,
+      "name": "SAPTHAGIRI NPS UNIVERSITY",
+      "pool": "Pool D"
+    },
+    {
+      "seed": 142,
+      "name": "OSMANIA UNIVERSITY",
+      "pool": "Pool D"
+    }
+  ],
+  "matches": [
+    {
+      "id": 1,
+      "pool": "Pool A",
+      "date": "17.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "MANDYA UNIVERSITY KARNATAKA",
+      "team2": "ANNAMALAI UNIVERSITY"
+    },
+    {
+      "id": 2,
+      "pool": "Pool A",
+      "date": "17.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "THE APOLLO UNIVERSITY, ANDHRA PRADESH",
+      "team2": "BANGALORE UNIVERSITY"
+    },
+    {
+      "id": 3,
+      "pool": "Pool A",
+      "date": "17.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "DAVANGERE UNIVERSITY",
+      "team2": "DR. NTR UNIVERSITY OF HEALTH SCIENCES"
+    },
+    {
+      "id": 4,
+      "pool": "Pool B",
+      "date": "17.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "CENTURION UNIVERSITY OF TECH & MANAGEMENT",
+      "team2": "JAWAHARLAL NEHRU TECHNOLOGICAL UNIVERSITY , ANANTAPUR"
+    },
+    {
+      "id": 5,
+      "pool": "Pool B",
+      "date": "17.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "KARNATAKA STATE LAW UNIVERSITY",
+      "team2": "JAWAHARLAL NEHRU TECHNOLOGICAL UNIVERSITY, HYDERABAD"
+    },
+    {
+      "id": 6,
+      "pool": "Pool C",
+      "date": "17.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "CHANAKYA UNIVERSITY",
+      "team2": "VIKRAMA SIMHAPURI UNIVERSITY"
+    },
+    {
+      "id": 7,
+      "pool": "Pool C",
+      "date": "17.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "UNIVERSITY OF AGRICULTURAL SCIENCES, BANGALORE",
+      "team2": "UNIVERSITY OF MYSORE"
+    },
+    {
+      "id": 8,
+      "pool": "Pool C",
+      "date": "17.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "MANONMANIAM SUNDARANAR UNIVERSITY",
+      "team2": "DHANALAKSHMI SRINIVASAN UNIVERSITY"
+    },
+    {
+      "id": 9,
+      "pool": "Pool D",
+      "date": "17.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "CMR UNIVERSITY",
+      "team2": "GURU NANAK UNIVERSITY"
+    },
+    {
+      "id": 10,
+      "pool": "Pool D",
+      "date": "17.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "SIDDHARTHA ACADEMY OF HIGHER EDUCATION",
+      "team2": "TAKSHASHILA UNIVERSITY, TAMIL NADU"
+    },
+    {
+      "id": 11,
+      "pool": "Pool A",
+      "date": "17.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "CENTRAL UNIVERSITY OF TAMIL NADU",
+      "team2": "MALLA REDDY UNIVERSITY"
+    },
+    {
+      "id": 12,
+      "pool": "Pool B",
+      "date": "17.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "SRI KRISHNADEVARAYA UNIVERSITY",
+      "team2": "CHETTINAD ACADEMY OF RESEARCH & EDUCATION"
+    },
+    {
+      "id": 13,
+      "pool": "Pool A",
+      "date": "17.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "CENTRAL UNIVERSITY OF ANDHRA PRADESH",
+      "team2": "GARDEN CITY UNIVERSITY"
+    },
+    {
+      "id": 14,
+      "pool": "Pool A",
+      "date": "17.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "GANDHI INSTITUTE OF TECHNOLOGY AND MANAGEMENT(GITAM)",
+      "team2": "PERIYAR MANIAMMAI INSTITUTE OF SCIENCE & TECHNOLOGY"
+    },
+    {
+      "id": 15,
+      "pool": "Pool A",
+      "date": "17.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "MAHATMA GANDHI UNIVERSITY, KOTTAYAM",
+      "team2": "BENGALURU NORTH UNIVERSITY"
+    },
+    {
+      "id": 16,
+      "pool": "Pool B",
+      "date": "17.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "ACHARYA NAGARJUNA UNIVERSITY",
+      "team2": "CENTRAL UNIVERSITY OF KERALA"
+    },
+    {
+      "id": 17,
+      "pool": "Pool A",
+      "date": "17.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "KLE TECHNOLOGICAL UNIVERSITY",
+      "team2": "SRI VENKATESWARA UNIVERSITY"
+    },
+    {
+      "id": 18,
+      "pool": "Pool A",
+      "date": "17.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "KRISTU JAYANTI (DEEMED TO BE UNIVERSITY)",
+      "team2": "S R M INSTITUTE OF SCIENCE & TECHNOLOGY,TN"
+    },
+    {
+      "id": 19,
+      "pool": "Pool A",
+      "date": "17.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "PES UNIVERSITY",
+      "team2": "KISHKINDA UNIVERSITY, KARNATAKA"
+    },
+    {
+      "id": 20,
+      "pool": "Pool B",
+      "date": "17.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "SRI CHANDRASEKHARENDRA SARASWATHI VISWA MAHAVIDYALAYA",
+      "team2": "KUVEMPU UNIVERSITY"
+    },
+    {
+      "id": 21,
+      "pool": "Pool A",
+      "date": "17.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "SATAVAHANA UNIVERSITY",
+      "team2": "KOPPAL UNIVERSITY"
+    },
+    {
+      "id": 22,
+      "pool": "Pool A",
+      "date": "17.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "ANURAG UNIVERSITY",
+      "team2": "B S ABDUR RAHMAN CRESCENT INSTITUTE OF SCIENCE & TECH"
+    },
+    {
+      "id": 23,
+      "pool": "Pool A",
+      "date": "17.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "MAHATMA GANDHI UNIVERSITY, TELANGANA",
+      "team2": "DAYANANDA SAGAR UNIVERSITY"
+    },
+    {
+      "id": 24,
+      "pool": "Pool A",
+      "date": "17.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "UNIVERSITY OF HYDERABAD",
+      "team2": "VIJAYANAGARA SRI KRISHNADEVARAYA UNIVERSITY"
+    },
+    {
+      "id": 25,
+      "pool": "Pool A",
+      "date": "17.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "SR UNIVERSITY, WARANGAL",
+      "team2": "THIRUVALLUVAR UNIVERSITY"
+    },
+    {
+      "id": 26,
+      "pool": "Pool A",
+      "date": "17.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "NATIONAL INSTITUTE OF FOOD TECHNOLOGY",
+      "team2": "ST PETER\u2019S INSTITUTE OF HIGHER EDUCATION AND RESEARCH"
+    },
+    {
+      "id": 27,
+      "pool": "Pool A",
+      "date": "18.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "SREE SHANKARACHARYA UNIVERSITY OF SANSKRIT",
+      "team2": "Winner of Match 1"
+    },
+    {
+      "id": 28,
+      "pool": "Pool B",
+      "date": "18.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "MOHAN BABU UNIVERSITY",
+      "team2": "Winner of Match 4"
+    },
+    {
+      "id": 29,
+      "pool": "Pool A",
+      "date": "18.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "BAGALKOT UNIVERSITY",
+      "team2": "Winner of Match 2"
+    },
+    {
+      "id": 30,
+      "pool": "Pool A",
+      "date": "18.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "CENTRAL UNIVERSITY OF KARNATAKA",
+      "team2": "Winner of Match 3"
+    },
+    {
+      "id": 31,
+      "pool": "Pool B",
+      "date": "18.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "KAKATIYA UNIVERSITY",
+      "team2": "JSS ACADEMY OF HIGHER EDUCATION & RESEARCH"
+    },
+    {
+      "id": 32,
+      "pool": "Pool B",
+      "date": "18.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "JSS SCIENCE AND TECHNOLOGY UNIVERSITY",
+      "team2": "TUMKUR UNIVERSITY"
+    },
+    {
+      "id": 33,
+      "pool": "Pool B",
+      "date": "18.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "MADURAI KAMARAJ UNIVERSITY",
+      "team2": "ANDHRA UNIVERSITY"
+    },
+    {
+      "id": 34,
+      "pool": "Pool B",
+      "date": "18.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "UNIVERSITY OF MADRAS",
+      "team2": "VIT-AP UNIVERSITY"
+    },
+    {
+      "id": 35,
+      "pool": "Pool B",
+      "date": "18.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "JAIN (DEEMED TO BE UNIVERSITY)",
+      "team2": "JAWAHARLAL NEHRU TECHNOLOGICAL UNIVERSITY, KAKINADA"
+    },
+    {
+      "id": 36,
+      "pool": "Pool B",
+      "date": "18.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "SHIV NADAR UNIVERSITY, CHENNAI",
+      "team2": "Winner of Match 5"
+    },
+    {
+      "id": 37,
+      "pool": "Pool B",
+      "date": "18.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "ALAGAPPA UNIVERSITY",
+      "team2": "DR. MANMOHAN SINGH BENGALURU CITY UNIVERSITY"
+    },
+    {
+      "id": 38,
+      "pool": "Pool B",
+      "date": "18.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "HASSAN UNIVERSITY",
+      "team2": "RAJIV GANDHI UNIVERSITY OF HEALTH SCIENCES"
+    },
+    {
+      "id": 39,
+      "pool": "Pool B",
+      "date": "18.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "KANNUR UNIVERSITY",
+      "team2": "KITTURU RANI CHANNAMMA UNIVERSITY"
+    },
+    {
+      "id": 40,
+      "pool": "Pool B",
+      "date": "18.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "DR B R AMBEDKAR UNIVERSITY, SRIKAKULAM",
+      "team2": "HINDUSTAN INSTITUTE OF TECHNOLOGY & SCIENCE"
+    },
+    {
+      "id": 41,
+      "pool": "Pool B",
+      "date": "18.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "VELLORE INSTITUTE OF TECHNOLOGY, VELLORE",
+      "team2": "KRISHNA UNIVERSITY"
+    },
+    {
+      "id": 42,
+      "pool": "Pool B",
+      "date": "18.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "MADANAPALLE INSTITUTE OF TECHNOLOGY & SCIENCE",
+      "team2": "ST ALOYSIUS (DEEMED TO BE UNIVERSITY)"
+    },
+    {
+      "id": 43,
+      "pool": "Pool C",
+      "date": "18.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "JEPPIAAR UNIVERSITY",
+      "team2": "KERALA AGRICULTURAL UNIVERSITY"
+    },
+    {
+      "id": 44,
+      "pool": "Pool C",
+      "date": "18.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "A P J ABDUL KALAM TECHNOLOGICAL UNIVERSITY",
+      "team2": "Winner of Match 6"
+    },
+    {
+      "id": 45,
+      "pool": "Pool C",
+      "date": "18.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "SRI VENKATESWARA INSTITUTE OF MEDICAL SCIENCES UNIVERSITY",
+      "team2": "VEL TECH DR. RANGARAJAN & DR. SAGUNTHALA R&D INST OF SCIENCE & TECH"
+    },
+    {
+      "id": 46,
+      "pool": "Pool C",
+      "date": "18.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "PRESIDENCY UNIVERSITY",
+      "team2": "NITTE (DEEMED TO BE UNIVERSITY)"
+    },
+    {
+      "id": 47,
+      "pool": "Pool C",
+      "date": "18.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "KERALA UNIVERSITY OF FISHERIES AND OCEAN STUDIES",
+      "team2": "UNIVERSITY OF AGRICULTURAL SCIENCES, DHARWAD"
+    },
+    {
+      "id": 48,
+      "pool": "Pool C",
+      "date": "18.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "CLUSTER UNIVERSITY, AP",
+      "team2": "Winner of Match 7"
+    },
+    {
+      "id": 49,
+      "pool": "Pool C",
+      "date": "18.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "ST. JOSEPH'S UNIVERSITY, KARNATAKA",
+      "team2": "SATHYABAMA INSTITUTE OF SCIENCE & TECHNOLOGY"
+    },
+    {
+      "id": 50,
+      "pool": "Pool C",
+      "date": "18.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "ALLIANCE UNIVERSITY",
+      "team2": "RAMAKRISHNA MISSION VIVEKANANDA EDUCATIONAL AND RESEARCH INST"
+    },
+    {
+      "id": 51,
+      "pool": "Pool C",
+      "date": "18.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "GODAVARI GLOBAL UNIVERSITY, AP",
+      "team2": "COCHIN UNIVERSITY OF SCIENCE & TECHNOLOGY"
+    },
+    {
+      "id": 52,
+      "pool": "Pool C",
+      "date": "18.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "VELS INSTITUTE OF SCIENCE",
+      "team2": "Winner of Match 8"
+    },
+    {
+      "id": 53,
+      "pool": "Pool C",
+      "date": "19.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "BHARATHIDASAN UNIVERSITY",
+      "team2": "AMRITA VISHWA VIDYAPEETHAM"
+    },
+    {
+      "id": 54,
+      "pool": "Pool C",
+      "date": "19.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "UNIVERSITY OF KERALA",
+      "team2": "KALASALINGAM ACADEMY OF RESEARCH & EDUCATION"
+    },
+    {
+      "id": 55,
+      "pool": "Pool C",
+      "date": "19.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "ADIKAVI SRI MAHARSHI VALMIKI UNIVERSITY",
+      "team2": "VIGNAN\u2019S DEEMED TO BE UNIVERSITY"
+    },
+    {
+      "id": 56,
+      "pool": "Pool C",
+      "date": "19.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "RAYALASEEMA UNIVERSITY",
+      "team2": "BHARATHIAR UNIVERSITY"
+    },
+    {
+      "id": 57,
+      "pool": "Pool C",
+      "date": "19.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "ST. JOSEPH UNIVERSITY",
+      "team2": "KARNATAK UNIVERSITY DHARWAD"
+    },
+    {
+      "id": 58,
+      "pool": "Pool C",
+      "date": "19.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "SRI RAMACHANDRA INSTITUTE OF HIGHER EDUCATION AND RESEARCH",
+      "team2": "TAMIL NADU PHYSICAL EDUCATION AND SPORTS UNIVERSITY"
+    },
+    {
+      "id": 59,
+      "pool": "Pool D",
+      "date": "19.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "CHRIST (DEEMED TO BE UNIVERSITY)",
+      "team2": "TELANGANA UNIVERSITY"
+    },
+    {
+      "id": 60,
+      "pool": "Pool D",
+      "date": "19.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "PERIYAR UNIVERSITY",
+      "team2": "Winner of Match 9"
+    },
+    {
+      "id": 61,
+      "pool": "Pool D",
+      "date": "19.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "KARUNYA INSTITUTE OF TECHNOLOGY & SCIENCES",
+      "team2": "SASTRA DEEMED UNIVERSITY"
+    },
+    {
+      "id": 62,
+      "pool": "Pool D",
+      "date": "19.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "DR M G R EDUCATIONAL AND RESEARCH INSTITUTE",
+      "team2": "MANGALORE UNIVERSITY"
+    },
+    {
+      "id": 63,
+      "pool": "Pool D",
+      "date": "19.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "UNIVERSITY OF CALICUT",
+      "team2": "SAVEETHA INSTITUTE OF MEDICAL &TECHNICAL SCIENCES"
+    },
+    {
+      "id": 64,
+      "pool": "Pool D",
+      "date": "19.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "K L UNIVERSITY",
+      "team2": "JAWAHARLAL NEHRU TECHNOLOGICAL UNIVERSITY GURAJADA VIZIANAGARAM"
+    },
+    {
+      "id": 65,
+      "pool": "Pool D",
+      "date": "19.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "PONDICHERRY UNIVERSITY",
+      "team2": "MANIPAL ACADEMY OF HIGHER EDUCATION"
+    },
+    {
+      "id": 66,
+      "pool": "Pool D",
+      "date": "19.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "CHAITANYA UNIVERSITY",
+      "team2": "SHRI DHARMASTHALA MANJUNATHESHWARA UNIVERSITY"
+    },
+    {
+      "id": 67,
+      "pool": "Pool D",
+      "date": "19.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "KARPAGAM ACADEMY OF HIGHER",
+      "team2": "THE TAMIL NADU DR. AMBEDKAR LAW UNIVERSITY"
+    },
+    {
+      "id": 68,
+      "pool": "Pool D",
+      "date": "19.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "ADITYA UNIVERSITY",
+      "team2": "Winner of Match 10"
+    },
+    {
+      "id": 69,
+      "pool": "Pool D",
+      "date": "19.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "RAJIV GANDHI UNIVERSITY OF KNOWLEDGE TECHNOLOGIES",
+      "team2": "RV UNIVERSITY"
+    },
+    {
+      "id": 70,
+      "pool": "Pool D",
+      "date": "19.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "S R M UNIVERSITY - AP",
+      "team2": "ACADEMY OF MARITIME EDUCATION AND TRAINING"
+    },
+    {
+      "id": 71,
+      "pool": "Pool D",
+      "date": "19.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "CHINMAYA VISHWAVIDYAPEETH",
+      "team2": "MAULANA AZAD NATIONAL URDU UNIVERSITY"
+    },
+    {
+      "id": 72,
+      "pool": "Pool D",
+      "date": "19.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "VINAYAKA MISSION\u2019S RESEARCH FOUNDATION",
+      "team2": "KSNUAHS, KARNATAKA"
+    },
+    {
+      "id": 73,
+      "pool": "Pool D",
+      "date": "19.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "GULBARGA UNIVERSITY",
+      "team2": "PALAMURU UNIVERSITY"
+    },
+    {
+      "id": 74,
+      "pool": "Pool D",
+      "date": "19.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "ADIKAVI NANNAYA UNIVERSITY",
+      "team2": "SAPTHAGIRI NPS UNIVERSITY"
+    },
+    {
+      "id": 75,
+      "pool": "Pool A",
+      "date": "20.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 11",
+      "team2": "Winner of Match 27"
+    },
+    {
+      "id": 76,
+      "pool": "Pool A",
+      "date": "20.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 13",
+      "team2": "Winner of Match 14"
+    },
+    {
+      "id": 77,
+      "pool": "Pool A",
+      "date": "20.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 15",
+      "team2": "Winner of Match 29"
+    },
+    {
+      "id": 78,
+      "pool": "Pool A",
+      "date": "20.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 17",
+      "team2": "Winner of Match 18"
+    },
+    {
+      "id": 79,
+      "pool": "Pool A",
+      "date": "20.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 19",
+      "team2": "Winner of Match 30"
+    },
+    {
+      "id": 80,
+      "pool": "Pool A",
+      "date": "20.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 21",
+      "team2": "Winner of Match 22"
+    },
+    {
+      "id": 81,
+      "pool": "Pool A",
+      "date": "20.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 23",
+      "team2": "Winner of Match 24"
+    },
+    {
+      "id": 82,
+      "pool": "Pool A",
+      "date": "20.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 25",
+      "team2": "Winner of Match 26"
+    },
+    {
+      "id": 83,
+      "pool": "Pool B",
+      "date": "20.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 12",
+      "team2": "Winner of Match 28"
+    },
+    {
+      "id": 84,
+      "pool": "Pool B",
+      "date": "20.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 16",
+      "team2": "Winner of Match 20"
+    },
+    {
+      "id": 85,
+      "pool": "Pool B",
+      "date": "20.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 31",
+      "team2": "Winner of Match 32"
+    },
+    {
+      "id": 86,
+      "pool": "Pool B",
+      "date": "20.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 33",
+      "team2": "Winner of Match 34"
+    },
+    {
+      "id": 87,
+      "pool": "Pool B",
+      "date": "20.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 35",
+      "team2": "Winner of Match 36"
+    },
+    {
+      "id": 88,
+      "pool": "Pool B",
+      "date": "20.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 37",
+      "team2": "Winner of Match 38"
+    },
+    {
+      "id": 89,
+      "pool": "Pool B",
+      "date": "20.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 39",
+      "team2": "Winner of Match 40"
+    },
+    {
+      "id": 90,
+      "pool": "Pool B",
+      "date": "20.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 41",
+      "team2": "Winner of Match 42"
+    },
+    {
+      "id": 91,
+      "pool": "Pool C",
+      "date": "21.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 43",
+      "team2": "Winner of Match 44"
+    },
+    {
+      "id": 92,
+      "pool": "Pool C",
+      "date": "21.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 45",
+      "team2": "Winner of Match 46"
+    },
+    {
+      "id": 93,
+      "pool": "Pool C",
+      "date": "21.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 47",
+      "team2": "Winner of Match 48"
+    },
+    {
+      "id": 94,
+      "pool": "Pool C",
+      "date": "21.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 49",
+      "team2": "Winner of Match 50"
+    },
+    {
+      "id": 95,
+      "pool": "Pool C",
+      "date": "21.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 51",
+      "team2": "Winner of Match 52"
+    },
+    {
+      "id": 96,
+      "pool": "Pool C",
+      "date": "21.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 53",
+      "team2": "Winner of Match 54"
+    },
+    {
+      "id": 97,
+      "pool": "Pool C",
+      "date": "21.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 55",
+      "team2": "Winner of Match 56"
+    },
+    {
+      "id": 98,
+      "pool": "Pool C",
+      "date": "21.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 57",
+      "team2": "Winner of Match 58"
+    },
+    {
+      "id": 99,
+      "pool": "Pool D",
+      "date": "21.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 59",
+      "team2": "Winner of Match 60"
+    },
+    {
+      "id": 100,
+      "pool": "Pool D",
+      "date": "21.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 61",
+      "team2": "Winner of Match 62"
+    },
+    {
+      "id": 101,
+      "pool": "Pool D",
+      "date": "21.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 63",
+      "team2": "Winner of Match 64"
+    },
+    {
+      "id": 102,
+      "pool": "Pool D",
+      "date": "21.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 65",
+      "team2": "Winner of Match 66"
+    },
+    {
+      "id": 103,
+      "pool": "Pool D",
+      "date": "21.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 67",
+      "team2": "Winner of Match 68"
+    },
+    {
+      "id": 104,
+      "pool": "Pool D",
+      "date": "21.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 69",
+      "team2": "Winner of Match 70"
+    },
+    {
+      "id": 105,
+      "pool": "Pool D",
+      "date": "21.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 71",
+      "team2": "Winner of Match 72"
+    },
+    {
+      "id": 106,
+      "pool": "Pool D",
+      "date": "21.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 73",
+      "team2": "Winner of Match 74"
+    },
+    {
+      "id": 107,
+      "pool": "Pool A",
+      "date": "22.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 75",
+      "team2": "Winner of Match 76"
+    },
+    {
+      "id": 108,
+      "pool": "Pool A",
+      "date": "22.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 77",
+      "team2": "Winner of Match 78"
+    },
+    {
+      "id": 109,
+      "pool": "Pool A",
+      "date": "22.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 79",
+      "team2": "Winner of Match 80"
+    },
+    {
+      "id": 110,
+      "pool": "Pool A",
+      "date": "22.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 81",
+      "team2": "Winner of Match 82"
+    },
+    {
+      "id": 111,
+      "pool": "Pool B",
+      "date": "22.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 83",
+      "team2": "Winner of Match 84"
+    },
+    {
+      "id": 112,
+      "pool": "Pool B",
+      "date": "22.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 85",
+      "team2": "Winner of Match 86"
+    },
+    {
+      "id": 113,
+      "pool": "Pool B",
+      "date": "22.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 87",
+      "team2": "Winner of Match 88"
+    },
+    {
+      "id": 114,
+      "pool": "Pool B",
+      "date": "22.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 89",
+      "team2": "Winner of Match 90"
+    },
+    {
+      "id": 115,
+      "pool": "Pool C",
+      "date": "22.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 91",
+      "team2": "Winner of Match 92"
+    },
+    {
+      "id": 116,
+      "pool": "Pool C",
+      "date": "22.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 93",
+      "team2": "Winner of Match 94"
+    },
+    {
+      "id": 117,
+      "pool": "Pool C",
+      "date": "22.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 95",
+      "team2": "Winner of Match 96"
+    },
+    {
+      "id": 118,
+      "pool": "Pool C",
+      "date": "22.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 97",
+      "team2": "Winner of Match 98"
+    },
+    {
+      "id": 119,
+      "pool": "Pool D",
+      "date": "22.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 99",
+      "team2": "Winner of Match 100"
+    },
+    {
+      "id": 120,
+      "pool": "Pool D",
+      "date": "22.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 101",
+      "team2": "Winner of Match 102"
+    },
+    {
+      "id": 121,
+      "pool": "Pool D",
+      "date": "22.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 103",
+      "team2": "Winner of Match 104"
+    },
+    {
+      "id": 122,
+      "pool": "Pool D",
+      "date": "22.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 105",
+      "team2": "Winner of Match 106"
+    },
+    {
+      "id": 123,
+      "pool": "Pool A",
+      "date": "23.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 107",
+      "team2": "Winner of Match 108"
+    },
+    {
+      "id": 124,
+      "pool": "Pool A",
+      "date": "23.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 109",
+      "team2": "Winner of Match 110"
+    },
+    {
+      "id": 125,
+      "pool": "Pool B",
+      "date": "23.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 111",
+      "team2": "Winner of Match 112"
+    },
+    {
+      "id": 126,
+      "pool": "Pool B",
+      "date": "23.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 113",
+      "team2": "Winner of Match 114"
+    },
+    {
+      "id": 127,
+      "pool": "Pool C",
+      "date": "23.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 115",
+      "team2": "Winner of Match 116"
+    },
+    {
+      "id": 128,
+      "pool": "Pool C",
+      "date": "23.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 117",
+      "team2": "Winner of Match 118"
+    },
+    {
+      "id": 129,
+      "pool": "Pool D",
+      "date": "23.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 119",
+      "team2": "Winner of Match 120"
+    },
+    {
+      "id": 130,
+      "pool": "Pool D",
+      "date": "23.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 121",
+      "team2": "Winner of Match 122"
+    },
+    {
+      "id": 131,
+      "pool": "Pool A",
+      "date": "24.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 123",
+      "team2": "Winner of Match 124"
+    },
+    {
+      "id": 132,
+      "pool": "Pool B",
+      "date": "24.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 125",
+      "team2": "Winner of Match 126"
+    },
+    {
+      "id": 133,
+      "pool": "Pool C",
+      "date": "24.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 127",
+      "team2": "Winner of Match 128"
+    },
+    {
+      "id": 134,
+      "pool": "Pool D",
+      "date": "24.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 129",
+      "team2": "Winner of Match 130"
+    },
+    {
+      "id": 135,
+      "pool": "Pool A",
+      "date": "25.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "VTU, BELGAM",
+      "team2": "Winner of Match 131"
+    },
+    {
+      "id": 136,
+      "pool": "Pool B",
+      "date": "25.12.2026",
+      "session": "Morning",
+      "sessionCode": "FN",
+      "team1": "Winner of Match 132",
+      "team2": "REVA UNIVERSITY"
+    },
+    {
+      "id": 137,
+      "pool": "Pool C",
+      "date": "25.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "ANNA UNIVERSITY, CHENNAI",
+      "team2": "Winner of Match 133"
+    },
+    {
+      "id": 138,
+      "pool": "Pool D",
+      "date": "25.12.2026",
+      "session": "Afternoon",
+      "sessionCode": "AN",
+      "team1": "Winner of Match 134",
+      "team2": "OSMANIA UNIVERSITY"
+    }
+  ]
+}
