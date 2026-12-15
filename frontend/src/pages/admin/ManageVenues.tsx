@@ -1,9 +1,9 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { DeleteConfirmModal } from "@/components/ui/delete-confirm-modal";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useData } from "@/context/data-context";
-import { ArrowLeft, Plus, Trash2, MapPin, Upload, X, Pencil } from "lucide-react";
+import { ArrowLeft, Plus, Trash2, MapPin, Pencil } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,9 +20,6 @@ export default function ManageVenues() {
   const [submitting, setSubmitting] = useState(false);
   const [deleteTargetId, setDeleteTargetId] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -31,31 +28,11 @@ export default function ManageVenues() {
     mapLink: "",
   });
 
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (file.type && !file.type.startsWith("image/")) {
-      toast.error("Please upload an image file");
-      return;
-    }
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    setSelectedFile(file);
-    setPreviewUrl(URL.createObjectURL(file));
-  };
-
-  const clearSelectedFile = () => {
-    setSelectedFile(null);
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    setPreviewUrl(null);
-    if (fileInputRef.current) fileInputRef.current.value = "";
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
     setSubmitting(true);
     try {
-      let targetId = editingVenueId;
       if (editingVenueId) {
         await apiRequest(`/venues/${editingVenueId}`, {
           method: "PATCH",
@@ -67,25 +44,18 @@ export default function ManageVenues() {
           },
         });
       } else {
-        const created = await createVenue({
+        await createVenue({
           name: formData.name,
           address: formData.address,
           description: formData.description || null,
           image_url: null,
           map_link: formData.mapLink || "https://maps.google.com",
         });
-        targetId = created?.id ?? null;
-      }
-      if (selectedFile && targetId) {
-        const fd = new FormData();
-        fd.append("file", selectedFile);
-        await apiRequest(`/venues/${targetId}/image`, { method: "POST", formData: fd });
       }
       await queryClient.invalidateQueries({ queryKey: ["venues"] });
       setIsAdding(false);
       setEditingVenueId(null);
       setFormData({ name: "", address: "", description: "", mapLink: "" });
-      clearSelectedFile();
       toast.success(editingVenueId ? "Venue updated successfully" : "Venue added successfully");
     } catch (err: unknown) {
       toast.error((err instanceof Error ? err.message : undefined) || "Failed to add venue");
@@ -150,7 +120,6 @@ export default function ManageVenues() {
                           description: venue.description || "",
                           mapLink: venue.map_link || venue.mapLink || "",
                         });
-                        clearSelectedFile();
                         setIsAdding(true);
                       }}
                     >
@@ -199,40 +168,6 @@ export default function ManageVenues() {
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 />
-              </div>
-              <div className="space-y-2">
-                <Label>Venue Image (Optional)</Label>
-                <input
-                  type="file"
-                  ref={fileInputRef}
-                  className="hidden"
-                  accept="image/*"
-                  onChange={handleFileSelect}
-                />
-                {previewUrl ? (
-                  <div className="relative inline-block">
-                    <img src={previewUrl} alt="Venue preview" className="h-32 w-48 object-cover rounded-lg border" />
-                    <Button
-                      type="button"
-                      variant="destructive"
-                      size="icon"
-                      className="absolute -top-2 -right-2 h-6 w-6 rounded-full"
-                      onClick={clearSelectedFile}
-                    >
-                      <X className="h-3 w-3" />
-                    </Button>
-                  </div>
-                ) : (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="w-full justify-start gap-2"
-                    onClick={() => fileInputRef.current?.click()}
-                  >
-                    <Upload className="h-4 w-4" />
-                    Upload Venue Image (Any Format)
-                  </Button>
-                )}
               </div>
               <div className="space-y-2">
                 <Label>Map Link (Optional)</Label>

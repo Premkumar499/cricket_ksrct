@@ -41,9 +41,20 @@ feedbackRouter.get('/', requireAuth, requireRole('admin', 'coordinator'), async 
 });
 
 feedbackRouter.patch('/:id', requireAuth, requireRole('admin', 'coordinator'), async (req, res) => {
+  const body = req.body || {};
+  const data: Record<string, unknown> = {};
+  if (body.status !== undefined) data.status = String(body.status);
+
   const item = await prisma.feedbackSubmission.update({
     where: { id: req.params.id },
-    data: req.body,
+    data,
   });
   res.json(item);
+});
+
+feedbackRouter.delete('/:id', requireAuth, requireRole('admin', 'coordinator'), async (req, res) => {
+  await prisma.feedbackSubmission.delete({
+    where: { id: req.params.id },
+  });
+  res.status(204).send();
 });

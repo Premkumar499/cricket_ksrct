@@ -46,7 +46,15 @@ teamsRouter.post('/', requireAuth, requireRole('admin', 'coordinator'), async (r
 });
 
 teamsRouter.patch('/:id', requireAuth, requireRole('admin', 'coordinator'), async (req, res) => {
-  const team = await prisma.team.update({ where: { id: req.params.id }, data: req.body });
+  const body = req.body || {};
+  const data: Record<string, unknown> = {};
+  if (body.name !== undefined) data.name = String(body.name);
+  if (body.short_name !== undefined) data.short_name = String(body.short_name);
+  if (body.shortName !== undefined) data.short_name = String(body.shortName);
+  if (body.pool !== undefined) data.pool = String(body.pool);
+  if (body.seed_number !== undefined) data.seed_number = Number(body.seed_number);
+
+  const team = await prisma.team.update({ where: { id: req.params.id }, data });
   res.json(team);
 });
 

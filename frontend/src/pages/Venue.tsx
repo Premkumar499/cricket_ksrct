@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { DeleteConfirmModal } from "@/components/ui/delete-confirm-modal";
 import AppLayout from "@/components/layout/AppLayout";
 import { Card } from "@/components/ui/card";
@@ -12,8 +12,6 @@ import {
 import {
   MapPin,
   Navigation,
-  Image as ImageIcon,
-  Upload,
   Edit2,
   Trash2,
   Plus,
@@ -26,10 +24,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { useData } from "@/context/data-context";
 import type { VenueItem } from "@/types/api";
-import { resolveMediaUrl } from "@/lib/apiClient";
 
 const Venue = () => {
-  const { venues, createVenue, updateVenue, uploadVenuePhoto, deleteVenue } = useData();
+  const { venues, createVenue, updateVenue, deleteVenue } = useData();
   const isAdmin = false;
 
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -39,9 +36,6 @@ const Venue = () => {
     address: string;
     mapLink: string;
   }>({ name: "", description: "", address: "", mapLink: "" });
-  const [uploadingVenueId, setUploadingVenueId] = useState<string | null>(null);
-  const [previewImage, setPreviewImage] = useState<{ src: string; name: string } | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleAddNew = async () => {
     try {
@@ -113,27 +107,6 @@ const Venue = () => {
     }
   };
 
-  const handleImageClick = (id: string) => {
-    if (!isAdmin) return;
-    setUploadingVenueId(id);
-    fileInputRef.current?.click();
-  };
-
-  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file && uploadingVenueId !== null) {
-      try {
-        await uploadVenuePhoto(uploadingVenueId, file);
-        toast.success("Ground photo uploaded");
-      } catch (err: unknown) {
-        toast.error((err instanceof Error ? err.message : undefined) || "Failed to upload ground photo");
-      } finally {
-        setUploadingVenueId(null);
-      }
-    }
-    if (event.target) event.target.value = "";
-  };
-
   return (
     <AppLayout>
       <div className="p-4 space-y-8 pb-20">
@@ -166,19 +139,8 @@ const Venue = () => {
           </div>
         </Card>
 
-        {isAdmin && (
-          <input
-            type="file"
-            ref={fileInputRef}
-            className="hidden"
-            onChange={handleFileChange}
-            accept="image/*"
-          />
-        )}
-
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {venues.map((venue) => {
-            const imgSrc = resolveMediaUrl(venue.image_url || venue.image);
             const mapHref = venue.mapLink || venue.map_link;
             return (
               <Card
@@ -205,43 +167,6 @@ const Venue = () => {
                     </Button>
                   </div>
                 )}
-
-                <div
-                  className={`w-full h-48 bg-secondary/5 border-b border-border/50 flex flex-col items-center justify-center text-muted-foreground transition-colors relative ${
-                    imgSrc || isAdmin ? "cursor-pointer" : ""
-                  }`}
-                  onClick={() => {
-                    if (isAdmin) {
-                      handleImageClick(venue.id);
-                    } else if (imgSrc) {
-                      setPreviewImage({ src: imgSrc, name: venue.name });
-                    }
-                  }}
-                >
-                  {imgSrc ? (
-                    <img
-                      src={imgSrc}
-                      alt={venue.name}
-                      loading="lazy"
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <>
-                      <ImageIcon className="h-10 w-10 mb-2 opacity-50" />
-                      <span className="text-sm font-medium flex items-center gap-2">
-                        Photo to be uploaded {isAdmin && <Upload className="h-3 w-3" />}
-                      </span>
-                    </>
-                  )}
-
-                  {isAdmin && imgSrc && (
-                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 transition-opacity">
-                      <span className="text-white font-medium flex items-center gap-2">
-                        <Upload className="h-4 w-4" /> Change Photo
-                      </span>
-                    </div>
-                  )}
-                </div>
 
                 <div className="p-4 relative">
                   {editingId === venue.id ? (
@@ -312,30 +237,6 @@ const Venue = () => {
             );
           })}
         </div>
-
-        <Dialog
-          open={Boolean(previewImage)}
-          onOpenChange={(open) => {
-            if (!open) setPreviewImage(null);
-          }}
-        >
-          <DialogContent className="max-w-2xl p-4 sm:p-6">
-            <DialogHeader>
-              <DialogTitle className="pr-8 truncate">
-                {previewImage?.name || "Venue Photo"}
-              </DialogTitle>
-            </DialogHeader>
-            {previewImage && (
-              <div className="max-h-[70vh] overflow-hidden rounded-lg bg-muted/30 flex items-center justify-center">
-                <img
-                  src={previewImage.src}
-                  alt={previewImage.name}
-                  className="max-h-[70vh] w-auto object-contain"
-                />
-              </div>
-            )}
-          </DialogContent>
-        </Dialog>
       </div>
 
       <DeleteConfirmModal

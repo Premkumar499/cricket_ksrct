@@ -3,42 +3,64 @@ import { Toaster as Sonner, toast } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { useEffect, lazy, Suspense } from "react";
+import { useEffect, lazy, Suspense, ComponentType } from "react";
 import Index from "./pages/Index";
 import { AuthProvider } from "./context/AuthContext";
 import { DataProvider } from "./context/DataContext";
+import ErrorBoundary from "./components/ErrorBoundary";
 
-const AnnaUniversity = lazy(() => import("./pages/AnnaUniversity"));
-const KsrctPage = lazy(() => import("./pages/KsrctPage"));
-const Schedule = lazy(() => import("./pages/Schedule"));
-const Venue = lazy(() => import("./pages/Venue"));
-const Teams = lazy(() => import("./pages/Teams"));
-const Results = lazy(() => import("./pages/Results"));
-const Discover = lazy(() => import("./pages/Discover"));
-const Accommodation = lazy(() => import("./pages/Accommodation"));
-const Food = lazy(() => import("./pages/Food"));
-const Transport = lazy(() => import("./pages/Transport"));
-const Contacts = lazy(() => import("./pages/Contacts"));
-const Emergency = lazy(() => import("./pages/Emergency"));
-const Rules = lazy(() => import("./pages/Rules"));
-const Gallery = lazy(() => import("./pages/Gallery"));
-const Feedback = lazy(() => import("./pages/Feedback"));
-const Notifications = lazy(() => import("./pages/Notifications"));
-const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
-const Committee = lazy(() => import("./pages/Committee"));
-const More = lazy(() => import("./pages/More"));
-const NotFound = lazy(() => import("./pages/NotFound"));
+const lazyWithRetry = <T extends ComponentType<any>>(
+  importer: () => Promise<{ default: T }>
+) =>
+  lazy(async () => {
+    const storageKey = `retry-lazy-${window.location.pathname}`;
+    const hasRetried = sessionStorage.getItem(storageKey);
 
-const AdminLogin = lazy(() => import("@/pages/admin/Login"));
-const AdminLayout = lazy(() => import("@/layouts/AdminLayout"));
-const AdminDashboard = lazy(() => import("@/pages/admin/Dashboard"));
-const AdminMatches = lazy(() => import("@/pages/admin/ManageMatches"));
-const AdminTeams = lazy(() => import("@/pages/admin/ManageTeams"));
-const AdminVenues = lazy(() => import("@/pages/admin/ManageVenues"));
-const AdminAccommodation = lazy(() => import("@/pages/admin/ManageAccommodation"));
-const AdminAnnouncements = lazy(() => import("@/pages/admin/ManageAnnouncements"));
-const AdminGallery = lazy(() => import("@/pages/admin/ManageGallery"));
-const AdminFeedback = lazy(() => import("@/pages/admin/ManageFeedback"));
+    try {
+      const component = await importer();
+      sessionStorage.removeItem(storageKey);
+      return component;
+    } catch (error) {
+      if (!hasRetried) {
+        sessionStorage.setItem(storageKey, "true");
+        window.location.reload();
+        return new Promise<{ default: T }>(() => {});
+      }
+      throw error;
+    }
+  });
+
+const AnnaUniversity = lazyWithRetry(() => import("./pages/AnnaUniversity"));
+const KsrctPage = lazyWithRetry(() => import("./pages/KsrctPage"));
+const Schedule = lazyWithRetry(() => import("./pages/Schedule"));
+const Venue = lazyWithRetry(() => import("./pages/Venue"));
+const Teams = lazyWithRetry(() => import("./pages/Teams"));
+const Results = lazyWithRetry(() => import("./pages/Results"));
+const Discover = lazyWithRetry(() => import("./pages/Discover"));
+const Accommodation = lazyWithRetry(() => import("./pages/Accommodation"));
+const Food = lazyWithRetry(() => import("./pages/Food"));
+const Transport = lazyWithRetry(() => import("./pages/Transport"));
+const Contacts = lazyWithRetry(() => import("./pages/Contacts"));
+const Emergency = lazyWithRetry(() => import("./pages/Emergency"));
+const Rules = lazyWithRetry(() => import("./pages/Rules"));
+const Gallery = lazyWithRetry(() => import("./pages/Gallery"));
+const Feedback = lazyWithRetry(() => import("./pages/Feedback"));
+const Notifications = lazyWithRetry(() => import("./pages/Notifications"));
+const PrivacyPolicy = lazyWithRetry(() => import("./pages/PrivacyPolicy"));
+const Committee = lazyWithRetry(() => import("./pages/Committee"));
+const More = lazyWithRetry(() => import("./pages/More"));
+const NotFound = lazyWithRetry(() => import("./pages/NotFound"));
+
+const AdminLogin = lazyWithRetry(() => import("@/pages/admin/Login"));
+const AdminLayout = lazyWithRetry(() => import("@/layouts/AdminLayout"));
+const AdminDashboard = lazyWithRetry(() => import("@/pages/admin/Dashboard"));
+const AdminMatches = lazyWithRetry(() => import("@/pages/admin/ManageMatches"));
+const AdminTeams = lazyWithRetry(() => import("@/pages/admin/ManageTeams"));
+const AdminVenues = lazyWithRetry(() => import("@/pages/admin/ManageVenues"));
+const AdminAccommodation = lazyWithRetry(() => import("@/pages/admin/ManageAccommodation"));
+const AdminAnnouncements = lazyWithRetry(() => import("@/pages/admin/ManageAnnouncements"));
+const AdminGallery = lazyWithRetry(() => import("@/pages/admin/ManageGallery"));
+const AdminFeedback = lazyWithRetry(() => import("@/pages/admin/ManageFeedback"));
 
 const PageLoader = () => (
   <div className="min-h-[60vh] flex items-center justify-center">
@@ -105,7 +127,8 @@ const App = () => {
             <Sonner />
             <BrowserRouter>
               <ScrollToTop />
-              <Suspense fallback={<PageLoader />}>
+              <ErrorBoundary>
+                <Suspense fallback={<PageLoader />}>
                 <Routes>
                   <Route path="/" element={<Index />} />
                   <Route path="/schedule" element={<Schedule />} />
@@ -145,7 +168,8 @@ const App = () => {
 
                   <Route path="*" element={<NotFound />} />
                 </Routes>
-              </Suspense>
+                </Suspense>
+              </ErrorBoundary>
             </BrowserRouter>
           </DataProvider>
         </AuthProvider>

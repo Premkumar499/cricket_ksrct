@@ -229,7 +229,7 @@ export default function ManageGallery() {
               >
                 <div className="aspect-square relative">
                   <img
-                    src={resolveMediaUrl(img.thumbnail_url || img.src || img.image_url)}
+                    src={resolveMediaUrl((img as any).thumbnailUrl || img.thumbnail_url || img.src || (img as any).imageUrl || img.image_url)}
                     alt={img.caption}
                     loading="lazy"
                     onClick={() => toggleSelect(img.id)}

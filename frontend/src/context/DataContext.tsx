@@ -128,9 +128,11 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   });
 
   const invalidateMatches = () => {
-    queryClient.invalidateQueries({ queryKey: ["matches"] });
-    queryClient.invalidateQueries({ queryKey: ["match"] });
-    queryClient.invalidateQueries({ queryKey: ["standings"] });
+    return Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["matches"] }),
+      queryClient.invalidateQueries({ queryKey: ["match"] }),
+      queryClient.invalidateQueries({ queryKey: ["standings"] }),
+    ]);
   };
 
   // --- Match Actions ---

@@ -63,10 +63,11 @@ export default function ManageMatches() {
   });
 
   const openEditDialog = (match: ApiMatch) => {
+    const rawVenueId = (match as ApiMatch & { venueId?: string | null }).venueId ?? match.venue_id;
     setEditingMatch(match);
     setScoreForm({
-      status: match.status || "upcoming",
-      venue_id: match.venue_id && match.venue_id.toLowerCase() !== "tbd" ? match.venue_id : "tbd",
+      status: match.status ? match.status.toLowerCase() : "upcoming",
+      venue_id: rawVenueId && rawVenueId.toLowerCase() !== "tbd" ? rawVenueId : "tbd",
       team1_id: match.team1_id || "tbd",
       team2_id: match.team2_id || "tbd",
       winner_team_id: match.winner_team_id || "none",
@@ -146,8 +147,9 @@ export default function ManageMatches() {
         return;
       }
 
+      const existingVenueId = (editingMatch as ApiMatch & { venueId?: string | null }).venueId ?? editingMatch.venue_id ?? null;
       const scheduleChanged =
-        desiredVenueId !== (editingMatch.venue_id || null) ||
+        desiredVenueId !== existingVenueId ||
         desiredTeam1Id !== (editingMatch.team1_id || null) ||
         desiredTeam2Id !== (editingMatch.team2_id || null);
 
@@ -167,7 +169,9 @@ export default function ManageMatches() {
         team1_score_display: scoreForm.team1_score_display || null,
         team2_score_display: scoreForm.team2_score_display || null,
         winner_team_id:
-          scoreForm.winner_team_id && scoreForm.winner_team_id !== "none"
+          scoreForm.status !== "upcoming" &&
+          scoreForm.winner_team_id &&
+          scoreForm.winner_team_id !== "none"
             ? scoreForm.winner_team_id
             : null,
         result_summary: scoreForm.result_summary || null,
@@ -443,7 +447,13 @@ export default function ManageMatches() {
                   <Label>Match Status</Label>
                   <Select
                     value={scoreForm.status}
-                    onValueChange={(val) => setScoreForm({ ...scoreForm, status: val })}
+                    onValueChange={(val) =>
+                      setScoreForm({
+                        ...scoreForm,
+                        status: val,
+                        winner_team_id: val === "upcoming" ? "none" : scoreForm.winner_team_id,
+                      })
+                    }
                   >
                     <SelectTrigger>
                       <SelectValue />
