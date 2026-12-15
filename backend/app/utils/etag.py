@@ -28,7 +28,7 @@ def respond_with_etag(
     if_none_match = request.headers.get("If-None-Match")
     headers = {
         "ETag": etag,
-        "Cache-Control": f"public, max-age={max_age}, must-revalidate",
+        "Cache-Control": "no-cache, must-revalidate",
     }
     if if_none_match and etag in [tag.strip() for tag in if_none_match.split(",")]:
         return Response(status_code=status.HTTP_304_NOT_MODIFIED, headers=headers)

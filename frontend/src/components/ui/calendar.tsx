@@ -44,8 +44,12 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
         ...classNames,
       }}
       components={{
-        IconLeft: ({ className }) => <ChevronLeft className={cn("h-4 w-4", className)} />,
-        IconRight: ({ className }) => <ChevronRight className={cn("h-4 w-4", className)} />,
+        Chevron: ({ orientation, className }) =>
+          orientation === "left" ? (
+            <ChevronLeft className={cn("h-4 w-4", className)} />
+          ) : (
+            <ChevronRight className={cn("h-4 w-4", className)} />
+          ),
       }}
       {...props}
     />

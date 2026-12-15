@@ -142,6 +142,24 @@ async def triage_feedback(
     return envelope(_serialize_fb(fb))
 
 
+@router.post("/bulk-delete")
+async def bulk_delete_feedback(
+    payload: dict[str, list[uuid.UUID]],
+    actor: User = Depends(require_roles("TOURNAMENT_ADMIN", "SUPER_ADMIN")),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    ids = payload.get("ids") or []
+    if not ids:
+        return envelope({"deleted": 0})
+    from sqlalchemy import delete
+
+    result = await db.execute(
+        delete(FeedbackSubmission).where(FeedbackSubmission.id.in_(ids))
+    )
+    await db.commit()
+    return envelope({"deleted": result.rowcount or 0})
+
+
 @router.delete("/{feedback_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_feedback(
     feedback_id: uuid.UUID,

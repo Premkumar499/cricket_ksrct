@@ -13,7 +13,7 @@ const Results = () => {
       matchNumber: m.matchNumber || m.match_number || 0,
       team1: m.team1 || "Team 1",
       team2: m.team2 || "Team 2",
-      venue: m.venue || "TBD",
+      venue: m.venue || "Ground Not Selected",
       date: m.date,
       time: m.time,
       status: m.status,

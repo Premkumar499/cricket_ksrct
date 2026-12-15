@@ -209,6 +209,9 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
 
   const deleteVenue = async (id: string) => {
     await apiRequest(`/venues/${id}`, { method: "DELETE" });
+    queryClient.setQueryData<Array<{ id: string }>>(["venues"], (old) =>
+      old ? old.filter((v) => v.id !== id) : old,
+    );
     invalidateVenues();
   };
 

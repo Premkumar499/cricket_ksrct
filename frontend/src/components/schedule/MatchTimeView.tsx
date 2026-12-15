@@ -148,7 +148,7 @@ const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: ApiMatch[] }) =>
                     </div>
                     <div className="flex flex-col items-end gap-1">
                       <span className="text-primary font-bold text-base text-right leading-none">
-                        Ground : {match.venue}
+                        Ground : {match.venue && match.venue !== "TBD" ? match.venue : "Ground Not Selected"}
                       </span>
                       <span className="text-xs text-muted-foreground font-medium text-right">
                         {match.date} • {SESSIONS.find((s) => s.id === match.session)?.time}

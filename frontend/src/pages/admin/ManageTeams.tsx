@@ -165,20 +165,6 @@ export default function ManageTeams() {
                   placeholder="e.g. Anna University, Chennai"
                 />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="pool">Pool</Label>
-                  <select
-                    id="pool"
-                    value={currentTeam.pool}
-                    onChange={(e) => setCurrentTeam({ ...currentTeam, pool: e.target.value })}
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                  >
-                    <option value="A">Pool A</option>
-                    <option value="B">Pool B</option>
-                    <option value="C">Pool C</option>
-                    <option value="D">Pool D</option>
-                  </select>
-                </div>
               <Button type="submit" className="w-full" disabled={submitting}>
                 {submitting ? "Saving..." : isEditing ? "Update Team" : "Create Team"}
               </Button>

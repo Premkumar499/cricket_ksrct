@@ -66,7 +66,7 @@ export default function ManageMatches() {
     setEditingMatch(match);
     setScoreForm({
       status: match.status || "upcoming",
-      venue_id: match.venue_id || "tbd",
+      venue_id: match.venue_id && match.venue_id.toLowerCase() !== "tbd" ? match.venue_id : "tbd",
       team1_id: match.team1_id || "tbd",
       team2_id: match.team2_id || "tbd",
       winner_team_id: match.winner_team_id || "none",
@@ -279,7 +279,7 @@ export default function ManageMatches() {
                       {match.team2} {match.team2Score ? `(${match.team2Score})` : ""}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      {match.date} • {match.session || match.time} • Ground: {match.venue}
+                      {match.date} • {match.session || match.time} • Ground: {match.venue && match.venue !== "TBD" ? match.venue : "Ground Not Selected"}
                     </p>
                     {match.result && (
                       <p className="text-xs text-primary font-semibold">🏆 {match.result}</p>
@@ -400,7 +400,7 @@ export default function ManageMatches() {
                     <SelectValue placeholder="Assign Ground" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="tbd">TBD (Assign Later)</SelectItem>
+                    <SelectItem value="tbd">Ground Not Selected</SelectItem>
                     {venues.map((v) => (
                       <SelectItem key={v.id} value={v.id}>
                         {v.name}
@@ -465,7 +465,7 @@ export default function ManageMatches() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="tbd">TBD</SelectItem>
+                      <SelectItem value="tbd">Ground Not Selected</SelectItem>
                       {venues.map((v) => (
                         <SelectItem key={v.id} value={v.id}>
                           {v.name}
@@ -487,7 +487,7 @@ export default function ManageMatches() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="tbd">TBD</SelectItem>
+                      <SelectItem value="tbd">Ground Not Selected</SelectItem>
                       {teams.map((t) => (
                         <SelectItem key={t.id} value={t.id}>
                           {t.name}
@@ -506,7 +506,7 @@ export default function ManageMatches() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="tbd">TBD</SelectItem>
+                      <SelectItem value="tbd">Ground Not Selected</SelectItem>
                       {teams.map((t) => (
                         <SelectItem key={t.id} value={t.id}>
                           {t.name}
@@ -521,7 +521,13 @@ export default function ManageMatches() {
                 <Label>Match Winner (Auto-advances Knockout Bracket on Completed)</Label>
                 <Select
                   value={scoreForm.winner_team_id}
-                  onValueChange={(val) => setScoreForm({ ...scoreForm, winner_team_id: val })}
+                  onValueChange={(val) =>
+                    setScoreForm({
+                      ...scoreForm,
+                      winner_team_id: val,
+                      status: val === "none" ? "upcoming" : "completed",
+                    })
+                  }
                 >
                   <SelectTrigger>
                     <SelectValue placeholder="Select Winner" />

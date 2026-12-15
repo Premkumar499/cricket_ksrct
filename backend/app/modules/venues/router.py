@@ -223,7 +223,14 @@ async def delete_venue(
         before_state={"name": venue.name},
     )
     await db.delete(venue)
-    await db.commit()
+    try:
+        await db.commit()
+    except IntegrityError as exc:
+        await db.rollback()
+        raise ConflictError(
+            "VENUE_IN_USE",
+            "Cannot delete venue because it is referenced by existing matches or users.",
+        ) from exc
     if old_url:
         await storage.delete_by_url(old_url)
     await cache.invalidate_prefix("cache:v1:venues:", "cache:v1:matches:")

@@ -40,7 +40,11 @@ export default function ManageAccommodation() {
 
   const persistLocal = (next: AccommodationItem[]) => {
     setItems(next);
-    localStorage.setItem(LOCAL_ACCOMMODATION_KEY, JSON.stringify(next));
+    try {
+      localStorage.setItem(LOCAL_ACCOMMODATION_KEY, JSON.stringify(next));
+    } catch {
+      toast.error("Image is too large for browser storage. Please use a smaller image (under ~2 MB).");
+    }
   };
 
   const openAdd = () => {
@@ -83,7 +87,7 @@ export default function ManageAccommodation() {
     }
     if (editingId) {
       persistLocal(items.map((item) => (item.id === editingId ? { ...item, ...form } : item)));
-      toast.success("Accommodation updated locally");
+      toast.success("Accommodation updated");
     } else {
       const newItem: AccommodationItem = {
         id: `local-${Date.now()}`,
@@ -91,7 +95,7 @@ export default function ManageAccommodation() {
         facilities: ["Wi-Fi", "Attached Bathroom", "Hot Water", "Common Room"],
       };
       persistLocal([newItem, ...items]);
-      toast.success("Accommodation added locally");
+      toast.success("Accommodation added");
     }
     setIsFormOpen(false);
     setEditingId(null);
@@ -99,7 +103,7 @@ export default function ManageAccommodation() {
 
   const handleDelete = (id: string) => {
     persistLocal(items.filter((item) => item.id !== id));
-    toast.success("Accommodation removed locally");
+    toast.success("Accommodation removed");
   };
 
   return (
